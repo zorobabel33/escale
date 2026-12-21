@@ -5,18 +5,26 @@ flights, places to visit, a plan for each day and the weather. It speaks English
 
 ## Start it
 
+Python 3.12 (tested on Windows 11, the versions are pinned in `requirements.txt`).
+
+Windows:
+
 ```
+py -3.12 -m venv venv
+venv\Scripts\python -m pip install -r requirements.txt
+venv\Scripts\python -m streamlit run app.py
+```
+
+macOS / Linux:
+
+```
+python3.12 -m venv venv
+venv/bin/python -m pip install -r requirements.txt
 venv/bin/python -m streamlit run app.py
 ```
 
-On a new computer (python 3.11), first:
-
-```
-python3.11 -m venv venv
-venv/bin/pip install -r requirements.txt
-```
-
-`venv/bin/python chat_cli.py` is the same bot in the terminal.
+The site opens on http://localhost:8501 (`http://localhost:8501/?demo=1` replays a demo conversation).
+`python chat_cli.py` (with the venv python) is the same bot in the terminal.
 
 ## Files
 
