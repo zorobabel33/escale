@@ -1,0 +1,250 @@
+% Escale: report of the Chatbots & Recommender systems project
+% Compile with pdfLaTeX on Overleaf (upload the whole "report" folder, the figures are in figures/)
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=1.8cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\setlist{itemsep=1pt,topsep=3pt}
+\setlength{\parskip}{3pt}
+\captionsetup{font=small}
+\newcommand{\code}[1]{\texttt{\small #1}}
+
+\title{\textbf{Escale: a travel agent chatbot that thinks in seasons}}
+\author{DJAFRI Adria \and BOGNINOU Tolomey\\[2pt]
+\small Chatbots \& Recommender systems, final project, January 2027}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-1.5em}
+
+\begin{abstract}
+\noindent
+Planning holidays means opening many tabs: a blog to know where it is warm in February, a weather site, a hotel site, a flight comparator, a map and a guide. Escale is a chatbot that does this work in one conversation, in English, French or Spanish. The user gives dates or wishes (``a week of sun in February for two, 1200 euros''), and the bot proposes destinations that are good \emph{at this time of the year}, for example ``in winter, rather Marrakech or Seville''. When a destination is chosen, it prepares hotel searches on Booking, Trivago, Hotels.com and Airbnb with the filters already in the link, flight searches, places that match the tastes of the user (coffee shops, history, nightlife\dots), a plan for each day where the indoor visits go on the rainy days, and the weather. The recommender is content based and mixes tastes, the monthly climate, the budget, the flight time and the text of travel guides; the user can criticize the proposals (``cheaper'', ``warmer'', ``something else''). All the data is free: Wikivoyage, Wikidata, Wikipedia, OpenStreetMap and Open-Meteo. On 400 simulated requests, 65\% of the top 3 proposals respect every constraint of the user, against 31\% for the most popular destinations and 41\% for a matching of tastes only. On 111 unseen test sentences, the NLU finds the right intent 94\% of the time.
+\end{abstract}
+
+\section{Introduction}
+
+Travel sites are very good at one thing each. Booking finds hotels, Skyscanner finds flights, a weather site gives the climate. But the first question of a traveller is often vaguer: \emph{where should we go?} And the answer depends a lot on the month. Seville is perfect in April and very hot in August, Crete is a summer island, Cape Town is warm when Europe is cold. A good travel agent knows this and asks a few questions: when, with whom, what do you like, how much do you want to spend. Then they propose two or three places, you react (``too expensive'', ``a bit warmer''), and when you agree they prepare everything.
+
+We think a chatbot is the natural interface for this, because planning a trip is already a conversation, and because people rarely know all their constraints at the start: they discover them when they see a proposal. Escale reproduces the travel agent: it holds a multi turn conversation, remembers what was said, proposes destinations by season, accepts critiques, and then turns the chosen destination into a trip that is ready to book.
+
+The project reuses what we did in the course: intents and rules from the rule based chatbot (TP1), TF-IDF and content based recommendation (TP5). Our innovation is in the parts that were not covered in class:
+\begin{enumerate}
+\item \textbf{season aware recommendation}: the climate of each month is a part of the score, with a different ideal weather for a beach trip, a city trip or a ski trip;
+\item \textbf{critiquing} \cite{chen2012}: the user corrects the proposal relative to what is on the screen;
+\item \textbf{three languages}: language detection that does not switch language on a single city name, and answers in the language of the user;
+\item \textbf{actionable links}: hotel and flight searches with the dates, travellers, maximum price and rating already applied;
+\item \textbf{a day by day plan} that keeps the places of a day close to each other and moves the indoor visits to the rainy days of the real forecast;
+\item \textbf{open world}: a city that is not in our list is built during the conversation from Wikivoyage, OpenStreetMap and Open-Meteo;
+\item \textbf{a website} that looks like a real travel product (Figure~\ref{fig:app}), with a departures board on the home page.
+\end{enumerate}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.49\linewidth]{figures/2_idees.png}\hfill
+\includegraphics[width=0.49\linewidth]{figures/5_programme.png}
+\caption{The website. Left: after ``On part à deux en avril, on aime l'histoire et les coffee shops, 1200 euros'', the bot proposes destinations for April. Right: the trip to Budapest, with the day by day plan on a map.}
+\label{fig:app}
+\end{figure}
+
+\section{Data}
+
+We did not find a dataset that says ``where to go when'', so we built ours from free sources, without any API key. The scripts are in \code{tools/} and only need to run once; their results are in \code{data/}.
+
+\begin{itemize}
+\item \textbf{Destinations} (\code{destinations.csv}): 75 destinations in Europe, Africa, Asia and America, with their names in three languages, the main airport, an estimate of the daily cost, and a score from 0 to 5 for 14 tastes (beach, culture, history, food, nightlife, nature, adventure, romance, family, shopping, coffee, relax, snow, art). We wrote these scores ourselves after reading the guides. To check that we were not too subjective, we compared them with the share of places of each guide that have the same tag, computed by the program: the Spearman correlation is between 0.57 and 0.65 for history, beach, art and culture (p $<$ 0.001).
+\item \textbf{Climate} (\code{climate.csv}): for each destination, three years (2022 to 2024) of daily weather from the Open-Meteo archive \cite{openmeteo}, averaged by month: afternoon and night temperature, rainy days, hours of sun and snow (\code{tools/get\_climate.py}, Figure~\ref{fig:climate}).
+\item \textbf{Places} (\code{places.csv}, about 8{,}700 places): Wikivoyage \cite{wikivoyage} writes each place as a template \code{\{\{see | name= | lat= | long= | content=\}\}}, so the guides of the 75 destinations and of their districts become a table of places to see, restaurants, cafes, bars, shops and hotels (\code{escale/wikivoyage.py}, \code{tools/get\_places.py}). Wikidata \cite{wikidata} gives the names in French and Spanish, a photo, and the number of Wikipedia languages that describe the place, which we use as a measure of how famous it is. Some guides are short or put their places in other pages (New York has one page per borough), so for the 23 destinations with fewer than 20 places to see we added famous places from the Wikipedia geosearch, and coordinates from Wikidata (\code{tools/get\_more\_places.py}). Wikivoyage lists few coffee shops, so we added up to 14 cafes per destination from OpenStreetMap \cite{osm} (\code{tools/get\_cafes.py}). Each place gets tags from the words of its name and description (\code{escale/spots.py}).
+\item \textbf{Photos} (\code{photos.csv}): one photo of a famous place per destination, from Wikimedia Commons. The photos stay on Commons, we only keep the links.
+\item \textbf{Sentences} (\code{intents.json}): about 400 example sentences for 21 intents in the three languages, written by us. A separate test set of 111 sentences (\code{nlu\_test.json}) was written after the bot, and never used for training.
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.66\linewidth]{figures/climate.png}
+\caption{Mean afternoon temperature by month for 12 of the 75 destinations (Open-Meteo archive). This is what the bot must know to answer ``where should I go in February?''.}
+\label{fig:climate}
+\end{figure}
+
+\section{How the system works}
+
+Every message goes through the same path (Figure~\ref{fig:archi}). The NLU returns a \code{Parse} object (language, intent, details of the trip). The dialogue manager copies the details into the \code{Trip} of the user, decides what to do, calls the recommender or the trip builder, and writes the answer in the language of the user. The same \code{TravelBot} object is used by the website (\code{app.py}), the terminal (\code{chat\_cli.py}) and the notebook.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[node distance=0.45cm and 0.45cm, box/.style={draw, rounded corners, align=center, font=\small, minimum height=1.05cm, text width=2.35cm, fill=#1}, box/.default=white, arr/.style={-{Stealth}, thick}]
+\node[box=blue!8] (user) {User message\\(en, fr, es)};
+\node[box=orange!12, right=of user] (nlu) {NLU\\\code{nlu.py, dates.py}};
+\node[box=orange!12, right=of nlu] (dm) {Dialogue manager\\\code{dialogue.py}};
+\node[box=green!10, above right=0.25cm and 0.5cm of dm] (rec) {Recommender\\\code{recommender.py}};
+\node[box=green!10, below right=0.25cm and 0.5cm of dm] (trip) {Trip builder\\\code{spots.py, links.py}};
+\node[box=gray!10, right=of rec] (data) {Data\\\code{data/*.csv}};
+\node[box=gray!10, right=of trip] (web) {Open-Meteo, Wikivoyage\\\code{online.py, outside.py}};
+\node[box=blue!8, below=0.9cm of nlu] (answer) {Answer + website\\\code{text.py, app.py}};
+\draw[arr] (user) -- (nlu);
+\draw[arr] (nlu) -- (dm);
+\draw[arr] (dm) -- (rec);
+\draw[arr] (dm) -- (trip);
+\draw[arr] (data) -- (rec);
+\draw[arr] (web) -- (trip);
+\draw[arr] (dm) |- (answer);
+\end{tikzpicture}
+\caption{Architecture of Escale, with the file of each part.}
+\label{fig:archi}
+\end{figure}
+
+\subsection{Understanding the user (\texttt{escale/nlu.py}, \texttt{escale/dates.py})}
+
+\textbf{Language.} A character n-gram model alone made the bot switch language in the middle of a French chat when the user only wrote ``Lisbon'' or ``ok''. So we mix two clues, in the spirit of n-gram language identification \cite{cavnar1994}: a logistic regression on character 1 to 4 grams, and a list of small words that exist in only one language (``the'', ``je'', ``quiero''). When the two best languages are too close, the bot keeps the language of the conversation. Italian, German and Portuguese are recognized, and the bot says that it only speaks English, French and Spanish. The user can also switch at any time (``en français stp'').
+
+\textbf{Intent.} 21 intents: small talk (greet, thanks, bot\_info\dots), \emph{wish} (any new information about the trip), \emph{recommend}, \emph{choose}, \emph{reject}, \emph{why}, \emph{recap}, \emph{reset}, and one intent per part of the trip (hotels, flights, activities, itinerary, weather, budget). The classifier is a logistic regression on two TF-IDF representations \cite{sklearn}: words (1 and 2 grams) and characters (2 to 4 grams, robust to typos and missing accents).
+
+\textbf{Details, with rules.} Dates in the three languages (``from 10 to 17 February'', ``du 3 au 10 avril'', ``del 20 al 27 de junio'', ``10/02'', ``next weekend'', ``les vacances de Noël'', a month, a season, ``two weeks''); the budget and its unit (total, per person, per night, per day, ``2000 balles''); the travellers (``on part à 4 avec 2 enfants'' gives 2 adults and 2 children, ``with my girlfriend'' gives 2 adults and the romance taste); the 14 tastes with negation (``no museums please, I prefer nature''): the sentence is cut into clauses and a negation must be close to the word; weather wishes (``not too hot''); destinations, countries and regions, with typo tolerance (``barcelonne''), refused places (``anywhere but Spain''), the departure city (``from Lyon''), a maximum flight time, and seven critiques (cheaper, warmer, cooler, closer, farther, quieter, livelier).
+
+\subsection{Dialogue manager (\texttt{escale/dialogue.py}, \texttt{escale/text.py})}
+
+The state of the conversation is a \code{Trip} (dates, travellers, budget, tastes, departure city, refused places, limits from the critiques), the destinations on the screen, the chosen destination, the question the bot just asked and what ``yes'' means now. Rules decide first, the classifier only after: a destination name opens it, ``the second one'' picks an idea, a critique changes the search, a question about hotels opens the hotels, and new details update the proposals or the trip. When something important is missing, the bot asks one question at a time (dates, then tastes, then budget) and accepts short answers like ``2'' or ``1500''. When dates are only a month, it chooses example dates and says so. All the sentences exist in three languages, with several versions so that the bot does not repeat itself.
+
+\subsection{Recommending destinations (\texttt{escale/recommender.py})}
+
+This is a content based recommender \cite{lops2011} where the items are destinations and the profile of the user is built during the chat, close to the knowledge based recommenders often used for travel \cite{ricci2002,felfernig2008}. Each allowed destination gets the score
+\[
+s = 0.42\, s_{\mathrm{taste}} + 0.28\, s_{\mathrm{weather}} + 0.12\, s_{\mathrm{budget}} + 0.12\, s_{\mathrm{distance}} + 0.06\, s_{\mathrm{text}}
+\]
+\begin{itemize}
+\item $s_{\mathrm{taste}}$: for the tastes of the user, $0.6 \times$ mean $+\ 0.4 \times$ minimum of the scores of the destination, so that a city that is good for only one of two wishes goes down; disliked tastes are subtracted.
+\item $s_{\mathrm{weather}}$: how good the month is \emph{for this kind of trip}. The ideal afternoon temperature is 25 to 32\,°C for the beach and 17 to 26\,°C to walk in a city, ``not too hot'' moves it down, and a ski trip needs snow. Dry days and hours of sun add points.
+\item $s_{\mathrm{budget}}$: estimated cost of the trip (return flight from the departure city with a formula on the distance, hotel and daily life from the daily cost, children count 0.6) divided by the budget.
+\item $s_{\mathrm{distance}}$: flight hours against the length of the stay.
+\item $s_{\mathrm{text}}$: TF-IDF cosine similarity between the free words of the user and the Wikivoyage guide.
+\end{itemize}
+Hard filters remove refused places and countries, a beach wish needs a beach, a short stay excludes very long flights, and strong penalties push down bad weather and trips far over the budget. A last step keeps some variety (each country already in the list costs a few points). Without dates, the bot looks for the best month of each destination; when the user asks ``where should I go?'', it proposes the two best places of each season.
+
+\textbf{Critiques.} Following critiquing based recommenders \cite{chen2012}, each critique adds a limit relative to the destination on the screen: ``cheaper'' means a lower daily cost, ``warmer'' a higher temperature in this month, ``closer'' a shorter distance, ``less touristy'' a shorter guide. The limits stay in the \code{Trip}, so the next proposals respect all the critiques together. If nothing is left, the bot relaxes the last limits and says so.
+
+\subsection{Building the trip (\texttt{escale/spots.py}, \texttt{escale/links.py}, \texttt{escale/online.py})}
+
+\textbf{Places.} The places of the destination are scored with the tastes of the user, how famous they are, and the presence of a photo and a description. Stadiums, banks and festivals are pushed down: they are famous but they are not visits.
+
+\textbf{Day by day plan.} Planning the best tour is a hard problem (the tourist trip design problem \cite{gavalas2014}), so we use a simple greedy method: the best place left starts the day, then a second visit if it is less than 3\,km away, lunch, an afternoon visit, a coffee shop (every day if the user likes coffee) and a restaurant or a bar for the evening. Each choice balances the score of the place and its distance from the previous one. If the forecast of Open-Meteo (16 days) announces rain, the days with the most indoor places are moved to the rainy dates.
+
+\textbf{Links.} We cannot book (no free API), so the bot builds the addresses of the searches with the filters already applied. We found the format of each site by searching by hand and reading the address, then we checked every kind of link in a browser (Table~\ref{tab:links}). The maximum price per night comes from the budget: what is left after the flights, half of it for the hotel, divided by the nights.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lcccccc}
+\toprule
+Site & Place & Dates & Adults & Children & Max price & Rating \\
+\midrule
+Booking & yes & yes & yes & yes & yes & yes (8+) \\
+Trivago & yes & yes & yes & no & yes & no \\
+Hotels.com & yes & yes & yes & yes & yes & no \\
+Airbnb & yes & yes & yes & yes & yes & no \\
+Google Flights & yes & yes & yes & as adults & no & no \\
+Skyscanner, Kayak & yes & yes & yes & yes & no & no \\
+\bottomrule
+\end{tabular}
+\caption{Filters really applied when the links are opened (checked by hand in December 2026).}
+\label{tab:links}
+\end{table}
+
+\textbf{New cities} (\code{escale/outside.py}). When the user asks for a city that we don't have (``I want to go to Oslo in July''), the bot finds it with the Open-Meteo geocoding, reads its Wikivoyage guide and districts, asks Wikidata how famous each place is, adds coffee shops from OpenStreetMap, computes the climate of each month from one year of the archive and the taste scores from the number of places of each type. It takes 2 to 9 seconds (we tried Oslo, Lyon, Hamburg, Seattle and Hoi An), and the city exists only for this user.
+
+\subsection{Website (\texttt{app.py}, \texttt{style.css})}
+
+The website is made with Streamlit \cite{streamlit} and custom CSS, inspired by the big travel sites. The home page has a large photo, the chat box and a departures board that shows the best destination of each month. Then the chat is on the left, and the right side shows the proposals (clickable cards and a map) or the chosen trip: a boarding pass with the route and the estimated cost, editable dates and travellers, and five tabs (hotels, flights, things to do, day by day, weather). A switch shows what the bot understood from each message, which helped us a lot to debug.
+
+\section{Results}
+
+We have no real users, so we tested each part on its own. The code of all the tests is in \code{escale/evaluation.py} and the results are in the notebook \code{notebooks/Escale\_project.ipynb}.
+
+\textbf{NLU.} On the 111 unseen test sentences, the language is right in 97\% of the cases; the three other sentences (``Lisbon or Porto?'', ``Marrakech en mars ?'', ``t'es vraiment nul'') are judged too short, so the bot keeps the language of the chat, and no sentence gets a wrong language. The classifier alone finds the intent in 88\% of the cases, and 94\% with the rules of the dialogue manager. The details (dates, budget, travellers, tastes, places) are all right in 95\% of the sentences that contain some. The remaining errors are phrasings that we did not imagine (``2 of us'', ``New Year'', ``tu sers à quoi ?'').
+
+\textbf{Recommender.} We simulated 400 requests like the ones of our tests: a month, one or two tastes, sometimes a budget, 1 to 4 adults, sometimes children, 2 to 14 nights. For the top 3 proposals we check rules written apart from the model: every asked taste has a score of at least 4; the weather fits the trip (for example at least 24\,°C and at most 10 rainy days for a beach); the estimated cost is under the budget; no flight over 4 hours for 4 nights or less. Table~\ref{tab:rec} and Figure~\ref{fig:rec} compare our model with two baselines that use the same hard filters, and with our model without some of its parts.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lcccccc}
+\toprule
+Model & Tastes & Weather & Budget & Flight & \textbf{All} & Different destinations \\
+\midrule
+Random & 0.47 & 0.59 & 0.53 & 0.97 & 0.19 & 74 \\
+Most popular & 0.51 & 0.78 & 0.57 & 1.00 & 0.31 & 9 \\
+Tastes only & 0.98 & 0.58 & 0.54 & 0.97 & 0.41 & 65 \\
+Without weather & 0.91 & 0.61 & 0.69 & 1.00 & 0.47 & 55 \\
+Without budget and distance & 0.96 & 0.93 & 0.54 & 0.95 & 0.60 & 69 \\
+\textbf{Our model} & 0.88 & 0.89 & 0.68 & 0.98 & \textbf{0.65} & 60 \\
+\bottomrule
+\end{tabular}
+\caption{Share of the top 3 proposals that respect each wish of the user (400 simulated requests).}
+\label{tab:rec}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.6\linewidth]{figures/recommender.png}\hfill
+\includegraphics[width=0.38\linewidth]{figures/plan_km.png}
+\caption{Left: same results as Table~\ref{tab:rec}; matching the tastes is easy, respecting the season and the budget at the same time is what makes the difference. Right: distance between the places of one day, our plans against the same places in a random order.}
+\label{fig:rec}
+\end{figure}
+
+Matching the tastes alone gives perfect tastes but the right weather only 58\% of the time (a beach in Croatia in November): this is exactly the problem we wanted to solve. Removing the weather part costs about 30 points of weather. Our full model is the best compromise: 65\% of the proposals respect everything (73\% for the first one), and it proposes 60 of the 75 destinations, while the popular baseline always gives the same 9 big cities. The budget stays the hardest constraint because some requests are impossible (a ski week for four with 1600 euros); in this case the bot shows the closest options and says that they are over the budget. The season effect is visible: for a beach lover the first proposal goes from Morocco, Dubai and Egypt in winter to Tunisia in spring and autumn and Portugal in July and August.
+
+\textbf{Day by day plans.} For each destination with enough places for 4 full days, we compare the distance between the places that follow each other in a day with the same places in a random order: our plans cover a median of 4.9\,km per day against 9.5\,km (73 destinations, Figure~\ref{fig:rec} right). With a fake forecast of rain on two days, the share of indoor visits is 31\% on the dry days and 72\% on the rainy days, against 52\% every day without the forecast.
+
+
+\textbf{Conversations.} We tested many full conversations in the three languages (some are in the notebook), with the dates, the critiques, the change of destination, the change of language and unknown cities. We also opened the generated links in a browser to check that the filters are applied.
+
+\section{How to use it}
+
+\begin{enumerate}
+\item Install Python 3.11, then in the project folder: \code{python3.11 -m venv venv} and \code{venv/bin/pip install -r requirements.txt}.
+\item Start the website: \code{venv/bin/python -m streamlit run app.py}, or chat in the terminal with \code{venv/bin/python chat\_cli.py}.
+\item No key and no account are needed. Without internet the bot still works, but not the photos, the maps, the live forecast and the new cities.
+\end{enumerate}
+To change the bot: add destinations in \code{data/destinations.csv} and run the scripts of \code{tools/} in the order of the README; add sentences in \code{data/intents.json} to teach new phrasings; change the weights of the score in \code{WEIGHTS} (\code{recommender.py}); every sentence of the bot is in \code{escale/text.py}.
+
+\section{Limits and future work}
+
+The NLU relies on rules and on about 400 training sentences, so unusual phrasings still fail. The evaluation of the recommender checks constraints, not the real satisfaction of travellers. The prices are estimates. The taste scores of the 75 destinations were written by hand, and the quality of the places depends on the Wikivoyage guide of each city. With one more month we would:
+\begin{enumerate}
+\item \textbf{Test with real users}: 15 to 20 classmates planning a real trip, a short questionnaire after the chat, and all their sentences kept to enrich the training set and the test set.
+\item \textbf{Real prices}: use the free tier of a flight API (for example Amadeus Self-Service) for the cheapest flight of the dates, instead of our formula.
+\item \textbf{Automatic taste scores} for all destinations, computed like for the new cities (tags of the places and TF-IDF of the guide) and compared with our hand scores, so that we can add 200 destinations quickly.
+\item \textbf{An optional language model} for the sentences that the rules don't understand (rephrasing them into a structured request), keeping the rules for what they do well, and more languages (Italian, German, Portuguese are already detected).
+\item \textbf{Better plans}: opening hours of OpenStreetMap, walking times with a routing service, and an export of the trip to a calendar file.
+\end{enumerate}
+
+\begin{thebibliography}{99}
+\small
+\bibitem{chen2012} L.~Chen and P.~Pu. Critiquing-based recommenders: survey and emerging trends. \emph{User Modeling and User-Adapted Interaction}, 22(1-2):125-150, 2012.
+\bibitem{lops2011} P.~Lops, M.~de~Gemmis and G.~Semeraro. Content-based recommender systems: state of the art and trends. In \emph{Recommender Systems Handbook}, Springer, 2011.
+\bibitem{ricci2002} F.~Ricci. Travel recommender systems. \emph{IEEE Intelligent Systems}, 17(6):55-57, 2002.
+\bibitem{felfernig2008} A.~Felfernig and R.~Burke. Constraint-based recommender systems: technologies and research issues. In \emph{Proc. of the 10th International Conference on Electronic Commerce (ICEC)}, 2008.
+\bibitem{gavalas2014} D.~Gavalas, C.~Konstantopoulos, K.~Mastakas and G.~Pantziou. A survey on algorithmic approaches for solving tourist trip design problems. \emph{Journal of Heuristics}, 20(3):291-328, 2014.
+\bibitem{cavnar1994} W.~B.~Cavnar and J.~M.~Trenkle. N-gram-based text categorization. In \emph{Proc. of SDAIR-94}, 1994.
+\bibitem{sklearn} F.~Pedregosa et al. Scikit-learn: machine learning in Python. \emph{Journal of Machine Learning Research}, 12:2825-2830, 2011.
+\bibitem{openmeteo} P.~Zippenfenig. Open-Meteo.com Weather API. Zenodo, 2023. \url{https://open-meteo.com}
+\bibitem{wikivoyage} Wikivoyage, the free travel guide (CC BY-SA). \url{https://en.wikivoyage.org}
+\bibitem{wikidata} Wikidata (CC0) and Wikipedia. \url{https://www.wikidata.org}
+\bibitem{osm} OpenStreetMap contributors (ODbL), Nominatim search. \url{https://www.openstreetmap.org}
+\bibitem{streamlit} Streamlit and pydeck, \url{https://streamlit.io}. Map tiles: CARTO.
+\end{thebibliography}
+
+\end{document}

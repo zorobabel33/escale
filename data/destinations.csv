@@ -1,0 +1,76 @@
+id|page|en|fr|es|country|region|lat|lon|iata|cost|beach|culture|history|food|nightlife|nature|adventure|romance|family|shopping|coffee|relax|snow|art
+lisbon|Lisbon|Lisbon|Lisbonne|Lisboa|PT|europe|38.71|-9.14|LIS|95|3|4|4|5|5|2|2|4|3|3|5|3|0|4
+porto|Porto|Porto|Porto|Oporto|PT|europe|41.15|-8.61|OPO|85|2|4|4|5|4|2|2|4|3|3|4|3|0|3
+madeira|Funchal|Madeira|Madère|Madeira|PT|europe|32.65|-16.91|FNC|90|2|2|2|4|2|5|5|4|3|1|3|5|0|1
+algarve|Lagos (Portugal)|Algarve (Lagos)|Algarve (Lagos)|Algarve (Lagos)|PT|europe|37.10|-8.67|FAO|85|5|1|2|4|4|4|4|4|4|1|3|5|0|1
+barcelona|Barcelona|Barcelona|Barcelone|Barcelona|ES|europe|41.39|2.17|BCN|115|4|5|4|5|5|2|2|4|4|5|4|3|0|5
+madrid|Madrid|Madrid|Madrid|Madrid|ES|europe|40.42|-3.70|MAD|105|0|5|4|5|5|1|1|3|3|5|4|2|0|5
+seville|Seville|Seville|Séville|Sevilla|ES|europe|37.39|-5.99|SVQ|90|0|5|5|5|4|1|1|5|3|3|3|3|0|4
+valencia|Valencia|Valencia|Valence (Espagne)|Valencia|ES|europe|39.47|-0.38|VLC|90|4|4|3|5|4|2|2|3|5|3|4|3|0|3
+granada|Granada (Spain)|Granada|Grenade|Granada|ES|europe|37.18|-3.60|GRX|75|0|5|5|4|4|3|3|5|3|2|3|2|3|4
+tenerife|Puerto de la Cruz|Tenerife|Tenerife|Tenerife|ES|europe|28.41|-16.55|TFN|90|4|2|2|3|3|5|5|3|5|2|2|5|0|1
+laspalmas|Las Palmas|Gran Canaria (Las Palmas)|Grande Canarie (Las Palmas)|Gran Canaria (Las Palmas)|ES|europe|28.12|-15.43|LPA|85|5|2|3|3|4|4|4|3|4|3|3|5|0|1
+palma|Palma de Mallorca|Mallorca (Palma)|Majorque (Palma)|Mallorca (Palma)|ES|europe|39.57|2.65|PMI|115|5|3|3|4|5|4|4|4|4|3|4|5|0|3
+paris|Paris|Paris|Paris|París|FR|europe|48.86|2.35|PAR|150|0|5|5|5|4|1|0|5|4|5|5|2|0|5
+nice|Nice|Nice|Nice|Niza|FR|europe|43.70|7.27|NCE|130|4|4|3|4|3|4|3|5|4|3|3|4|1|4
+marseille|Marseille|Marseille|Marseille|Marsella|FR|europe|43.30|5.37|MRS|105|4|3|4|4|4|5|4|3|3|3|3|3|0|3
+chamonix|Chamonix|Chamonix|Chamonix|Chamonix|FR|europe|45.92|6.87|GVA|150|0|1|1|3|3|5|5|4|4|2|3|3|5|0
+rome|Rome|Rome|Rome|Roma|IT|europe|41.90|12.49|ROM|125|1|5|5|5|3|1|1|5|3|4|5|2|0|5
+florence|Florence|Florence|Florence|Florencia|IT|europe|43.77|11.26|FLR|125|0|5|5|5|2|2|1|5|3|4|4|2|0|5
+venice|Venice|Venice|Venise|Venecia|IT|europe|45.44|12.33|VCE|150|1|5|5|3|1|1|0|5|3|3|3|3|0|5
+naples|Naples|Naples|Naples|Nápoles|IT|europe|40.85|14.27|NAP|90|3|4|5|5|4|3|3|3|3|3|5|2|0|4
+palermo|Palermo|Sicily (Palermo)|Sicile (Palerme)|Sicilia (Palermo)|IT|europe|38.12|13.36|PMO|85|4|4|5|5|3|3|3|3|3|3|4|3|0|3
+athens|Athens|Athens|Athènes|Atenas|GR|europe|37.98|23.73|ATH|90|3|5|5|5|5|1|2|3|3|3|5|2|0|4
+santorini|Santorini|Santorini|Santorin|Santorini|GR|europe|36.42|25.43|JTR|170|4|3|3|4|2|3|2|5|2|2|3|5|0|2
+crete|Chania|Crete (Chania)|Crète (La Canée)|Creta (La Canea)|GR|europe|35.51|24.02|CHQ|85|5|3|4|5|3|5|4|4|5|2|3|5|0|1
+dubrovnik|Dubrovnik|Dubrovnik|Dubrovnik|Dubrovnik|HR|europe|42.65|18.09|DBV|125|4|4|5|3|3|3|3|5|3|2|2|4|0|2
+split|Split|Split|Split|Split|HR|europe|43.51|16.44|SPU|100|4|3|5|4|5|3|4|4|4|2|4|4|0|2
+kotor|Kotor|Kotor|Kotor|Kotor|ME|europe|42.42|18.77|TIV|75|3|3|5|3|3|5|4|4|3|1|2|4|0|1
+malta|Valletta|Malta (Valletta)|Malte (La Valette)|Malta (La Valeta)|MT|europe|35.90|14.51|MLA|95|4|4|5|3|4|2|3|3|4|2|3|4|0|3
+london|London|London|Londres|Londres|GB|europe|51.51|-0.13|LON|175|0|5|5|4|5|1|0|3|5|5|5|1|0|5
+edinburgh|Edinburgh|Edinburgh|Édimbourg|Edimburgo|GB|europe|55.95|-3.19|EDI|135|1|5|5|3|4|4|3|4|4|3|5|2|0|4
+dublin|Dublin|Dublin|Dublin|Dublín|IE|europe|53.35|-6.26|DUB|145|1|4|4|3|5|2|2|2|3|3|4|1|0|3
+amsterdam|Amsterdam|Amsterdam|Amsterdam|Ámsterdam|NL|europe|52.37|4.90|AMS|155|0|5|4|3|5|1|1|4|4|4|5|2|0|5
+bruges|Bruges|Bruges|Bruges|Brujas|BE|europe|51.21|3.22|BRU|125|1|4|5|4|2|1|0|5|3|3|3|3|0|4
+berlin|Berlin|Berlin|Berlin|Berlín|DE|europe|52.52|13.40|BER|115|0|5|5|3|5|2|1|2|3|4|5|1|0|5
+munich|Munich|Munich|Munich|Múnich|DE|europe|48.14|11.58|MUC|135|0|4|4|4|4|3|2|3|4|4|4|2|3|4
+vienna|Vienna|Vienna|Vienne|Viena|AT|europe|48.21|16.37|VIE|130|0|5|5|4|3|2|0|5|4|4|5|3|1|5
+innsbruck|Innsbruck|Innsbruck|Innsbruck|Innsbruck|AT|europe|47.27|11.39|INN|130|0|3|3|3|3|5|5|3|5|2|3|3|5|2
+salzburg|Salzburg|Salzburg|Salzbourg|Salzburgo|AT|europe|47.80|13.04|SZG|130|0|5|4|3|2|4|3|5|4|3|4|3|4|4
+prague|Prague|Prague|Prague|Praga|CZ|europe|50.08|14.44|PRG|80|0|5|5|4|5|1|1|5|3|3|4|2|1|4
+budapest|Budapest|Budapest|Budapest|Budapest|HU|europe|47.50|19.04|BUD|75|0|4|5|4|5|2|1|4|3|3|5|5|0|3
+krakow|Kraków|Krakow|Cracovie|Cracovia|PL|europe|50.06|19.94|KRK|65|0|5|5|4|5|2|2|3|3|3|5|2|2|4
+zakopane|Zakopane|Zakopane|Zakopane|Zakopane|PL|europe|49.30|19.95|KRK|65|0|2|2|3|2|5|5|3|5|1|2|4|5|1
+copenhagen|Copenhagen|Copenhagen|Copenhague|Copenhague|DK|europe|55.68|12.57|CPH|180|1|4|4|5|4|1|1|3|5|4|5|3|0|4
+stockholm|Stockholm|Stockholm|Stockholm|Estocolmo|SE|europe|59.33|18.07|STO|155|1|5|4|4|3|3|2|3|5|4|5|3|2|4
+tromso|Tromsø|Tromsø|Tromsø|Tromsø|NO|europe|69.65|18.96|TOS|200|0|2|2|3|3|5|5|5|4|1|3|2|5|1
+reykjavik|Reykjavík|Iceland (Reykjavik)|Islande (Reykjavik)|Islandia (Reikiavik)|IS|europe|64.15|-21.94|REK|210|0|3|2|3|4|5|5|4|4|2|5|4|3|3
+rovaniemi|Rovaniemi|Lapland (Rovaniemi)|Laponie (Rovaniemi)|Laponia (Rovaniemi)|FI|europe|66.50|25.73|RVN|175|0|2|1|2|1|5|5|4|5|1|2|3|5|1
+istanbul|Istanbul|Istanbul|Istanbul|Estambul|TR|europe|41.01|28.98|IST|70|1|5|5|5|4|1|1|4|3|5|5|3|0|4
+antalya|Antalya|Antalya|Antalya|Antalya|TR|europe|36.90|30.69|AYT|70|5|2|4|4|4|4|4|3|5|3|2|5|0|1
+marrakech|Marrakech|Marrakech|Marrakech|Marrakech|MA|africa|31.63|-7.99|RAK|65|0|5|4|4|3|3|4|5|3|5|3|5|0|3
+essaouira|Essaouira|Essaouira|Essaouira|Esauira|MA|africa|31.51|-9.77|ESU|55|5|3|3|4|1|3|5|4|3|3|3|5|0|4
+djerba|Djerba|Djerba|Djerba|Djerba|TN|africa|33.81|10.85|DJE|55|5|3|3|3|2|2|3|3|5|3|2|5|0|2
+cairo|Cairo|Cairo|Le Caire|El Cairo|EG|africa|30.04|31.24|CAI|50|0|5|5|3|2|1|2|2|3|4|3|1|0|4
+hurghada|Hurghada|Hurghada|Hurghada|Hurghada|EG|africa|27.26|33.81|HRG|65|5|1|1|2|3|3|5|3|5|1|1|5|0|0
+capetown|Cape Town|Cape Town|Le Cap|Ciudad del Cabo|ZA|africa|-33.92|18.42|CPT|90|4|4|4|5|4|5|5|4|4|3|5|3|0|4
+zanzibar|Zanzibar City|Zanzibar|Zanzibar|Zanzíbar|TZ|africa|-6.16|39.19|ZNZ|80|5|3|4|3|2|4|4|5|3|2|3|5|0|1
+mauritius|Mauritius|Mauritius|Île Maurice|Mauricio|MU|africa|-20.16|57.50|MRU|110|5|2|2|4|2|5|4|5|5|2|2|5|0|1
+dubai|Dubai|Dubai|Dubaï|Dubái|AE|asia|25.20|55.27|DXB|170|5|2|1|4|4|2|4|3|5|5|4|4|0|2
+tokyo|Tokyo|Tokyo|Tokyo|Tokio|JP|asia|35.68|139.69|TYO|130|0|5|4|5|5|1|1|3|4|5|5|1|0|5
+kyoto|Kyoto|Kyoto|Kyoto|Kioto|JP|asia|35.01|135.77|OSA|120|0|5|5|5|2|3|2|5|4|4|4|4|0|5
+seoul|Seoul|Seoul|Séoul|Seúl|KR|asia|37.57|126.98|SEL|110|0|5|4|5|5|2|2|3|4|5|5|3|1|4
+bangkok|Bangkok|Bangkok|Bangkok|Bangkok|TH|asia|13.76|100.50|BKK|55|0|5|4|5|5|1|2|3|3|5|4|4|0|3
+phuket|Phuket|Phuket|Phuket|Phuket|TH|asia|7.89|98.30|HKT|65|5|2|2|4|5|4|5|4|4|3|3|5|0|1
+chiangmai|Chiang Mai|Chiang Mai|Chiang Mai|Chiang Mai|TH|asia|18.79|98.98|CNX|45|0|5|4|5|3|5|5|3|4|4|5|5|0|3
+hanoi|Hanoi|Hanoi|Hanoï|Hanói|VN|asia|21.03|105.85|HAN|45|0|5|5|5|4|2|3|3|3|4|5|1|0|3
+bali|Ubud|Bali (Ubud)|Bali (Ubud)|Bali (Ubud)|ID|asia|-8.51|115.26|DPS|60|3|5|3|4|2|5|5|5|4|3|5|5|0|4
+singapore|Singapore|Singapore|Singapour|Singapur|SG|asia|1.29|103.85|SIN|165|2|4|3|5|4|3|1|3|5|5|4|3|0|3
+newyork|New York City|New York|New York|Nueva York|US|america|40.71|-74.01|NYC|230|1|5|4|5|5|1|0|4|4|5|5|0|1|5
+miami|Miami|Miami|Miami|Miami|US|america|25.77|-80.19|MIA|190|5|3|2|4|5|3|3|3|4|5|4|4|0|4
+montreal|Montreal|Montreal|Montréal|Montreal|CA|america|45.50|-73.57|YMQ|135|0|5|4|5|5|2|2|3|4|4|5|2|4|4
+cancun|Cancún|Cancún|Cancún|Cancún|MX|america|21.16|-86.85|CUN|110|5|2|4|3|5|4|4|4|5|3|2|5|0|1
+mexicocity|Mexico City|Mexico City|Mexico|Ciudad de México|MX|america|19.43|-99.13|MEX|75|0|5|5|5|5|2|2|2|3|4|5|1|0|5
+rio|Rio de Janeiro|Rio de Janeiro|Rio de Janeiro|Río de Janeiro|BR|america|-22.91|-43.17|RIO|85|5|4|3|4|5|5|4|4|3|3|4|3|0|3
+cartagena|Cartagena (Colombia)|Cartagena|Carthagène (Colombie)|Cartagena de Indias|CO|america|10.42|-75.55|CTG|70|4|4|5|4|5|2|3|5|3|3|4|4|0|3
+buenosaires|Buenos Aires|Buenos Aires|Buenos Aires|Buenos Aires|AR|america|-34.60|-58.38|BUE|80|0|5|4|5|5|1|1|4|3|4|5|1|0|5

@@ -1,0 +1,1034 @@
+id,name,lat,lon,address,hours,url,details
+lisbon,Copenhagen coffee lab,38.7076987,-9.1440016,Rua de São Paulo 62,,,22
+lisbon,Neighbourhood,38.7085658,-9.1516177,Largo do Conde Barão 25,Mo-Su 08:30-11:00,https://www.neighbourhoodlisbon.com,15
+lisbon,The Coffee,38.7299673,-9.1444602,Praça José Fontana 16A,"Mo-Fr 08:00-19:00; Sa,Su,PH 09:00-18:00",,12
+lisbon,The Coffee,38.7172400,-9.1665317,Rua Francisco Metrass 61,,,12
+lisbon,Nandi Café & Companhia,38.7267266,-9.1651359,Rua Conde das Antas 1,,,11
+lisbon,Fábrica Imperial,38.7295780,-9.1581994,Rua Marquês de Fronteira 113,"Mo-Fr 12:00-15:00; Sa,Su off",,10
+lisbon,"Prazeres - Mercearia, Cafetaria",38.7276226,-9.1625936,Rua Marquês de Fronteira 92,,,10
+lisbon,Breakfast Lovers Alfama,38.7094623,-9.1326266,Beco da Caridade 1,Mo-Su 08:00-16:00,,8
+lisbon,Copélia,38.7190308,-9.1368924,Rua de São Lázaro 120,Mo-Su 06:30-18:00,,6
+lisbon,Pão de Canela,38.7149701,-9.1519567,Praça das Flores 25-29,Mo-Su 08:30-24:00,https://www.paodecanela.pt/,4
+lisbon,Heim Cafe,38.7074373,-9.1564912,Rua de Santos-o-Velho 2,,,3
+lisbon,Sabella,38.7249191,-9.1459393,Rua do Conde de Redondo 143,,,3
+lisbon,Beca Beca,38.7280056,-9.1538490,Alameda Edgar Cardoso,,,2
+lisbon,Amélia Lisboa,38.7177145,-9.1641408,Rua Ferreira Borges 101/103,,,2
+porto,Confeitaria Belo Mundo,41.1508815,-8.6052776,Rua de Santa Catarina 542,Mo-Sa 08:00-20:00,,21
+porto,Café Camo Lindo,41.1699572,-8.6083306,Largo do Campo Lindo 35,Mo-Sa 08:00-22:00,,12
+porto,Com Sotaque,41.1522958,-8.6107083,Rua do Alferes Malheiro 120,Mo-Su 12:00-19:00,,9
+porto,Supernova Café,41.1522817,-8.6076960,Rua de Guedes de Azevedo 221,,,7
+porto,Leitaria da Quinta do Paço,41.1554672,-8.6290247,Praça do Bom Sucesso 74 - 90,"Mo-Th,Su 10:00-23:00; Fr-Sa 10:00-00:00",https://www.leitariadaquintadopaco.com/,7
+porto,Casa Piramidais,41.1556505,-8.6117825,Rua da Regeneração 44,,,6
+porto,A Padaria Portuguesa,41.1516180,-8.6105684,Rua Heróis e Mártires de Angola 71,,https://eatcopperbranch.pt/,6
+porto,Confeitaria São Domingos,41.1428896,-8.6151601,Largo de São Domingos 37,,,6
+porto,Cafe Concerto,41.1695549,-8.6307010,Rua dos Castelos,Mo-Fr 08:00-20:00; Sa-Su off,,5
+porto,Story,41.1502581,-8.6145631,Rua dos Mártires da Liberdade 30,Mo-Su 09:00-18:00,,5
+porto,Arcádia,41.1548619,-8.6296518,Praça do Bom Sucesso,,,4
+porto,Bar Estudantes FLUP,41.1506022,-8.6329327,Rua da Pena,Mo-Fr 08:00-20:00,,4
+porto,TMP Café,41.1478339,-8.6096515,Praça de Dom João I,"Tu-Fr 12:00-19:00; Sa,Su 12:00-16:00",https://www.teatromunicipaldoporto.pt/pt/tmp-cafe/,4
+porto,Negra,41.1594429,-8.6306019,Rua de Cinco de Outubro 93,Mo-Su 09:00-20:00,,4
+madeira,Museu Café,32.6493039,-16.9087116,Praça do Munícipio 85,Mo-Fr 11:00-20:00,https://museucafe.vercel.app/,26
+madeira,AM PM - Wine & Coffee,32.6376190,-16.9341346,Rua De Leichlingen 12,Mo-Fr 08:00-19:00; Sa 08:00-14:00,,26
+madeira,Gaudeamus Food & Sports,32.6596831,-16.9260682,Estrada da Universidade,Mo-Fr 08:00-22:00,,23
+madeira,A Confeitaria Coffee & Bakery,32.6603445,-16.9196689,Estrada da Fundoa,Mo-Su 08:00-20:00,https://www.instagram.com/a_cafetaria_/,23
+madeira,Gaudeamus Café,32.6592677,-16.9250864,Pátio da Universidade,Mo-Fr 09:30-17:30,,21
+madeira,A Confeitaria Coffee & Bakery,32.6407088,-16.9275821,Rua da Casa Branca 34b,Mo-Fr 07:00-19:00; Sa-Su 08:00-19:00,https://www.facebook.com/confeitariamc,14
+madeira,O Verdinho,32.6468321,-16.9078645,Praça do Povo,,,14
+madeira,Nata7,32.6513884,-16.9059345,Rua de João de Deus,09:00-18:00,https://www.nata7.com,13
+madeira,Nata7,32.6473952,-16.9120199,Avenida Arriaga 34,08:30-18:00,https://www.nata7.com,8
+madeira,Arriaga Café,32.6468864,-16.9108876,Avenida Arriaga,"Mo-Fr 10:00-20:00; Sa 10:00-19:00; Su,PH 10:00-18:00",,6
+madeira,Bulka,32.6547163,-16.9311829,Caminho do Pilar,"Mo off; Tu,Su 10:00-17:00; We-Sa 09:00-17:00",,5
+madeira,Geladaria Mil Sabores,32.6492636,-16.9062165,Rua Doutor Fernão de Ornelas,,,5
+madeira,Pau de Canela,32.6483438,-16.9040254,Rua Latino Coelho 10,,,5
+madeira,Jose Cafe,32.6519076,-16.9087833,Rua da Ponte Nova 8,,,4
+algarve,Coffee Break,37.0982424,-8.6690032,Avenida dos Descobrimentos Loja I,Mo-Su 08:00-16:00,,19
+algarve,Sweet Home Lagos,37.1062186,-8.6749216,Rua Victor Costa e Silva 5B,"Mo,Su off; Tu-Sa 09:00-17:00",,12
+algarve,delicias,37.1049382,-8.6804078,Rua Doutor Joaquim do Sacramento Pagarete,07:00-20:00,,10
+algarve,Abigail's vegetarian cafe,37.0999247,-8.6710340,Rua Henrique Correira da Silva,09:00-17:00,https://abigailsportugal.com/,9
+algarve,O Ninho Family Bar,37.1012581,-8.6730619,Rua da Estrema 31,Fr-We 09:00-16:00,https://sites.google.com/view/oninhocafe/home-page,9
+algarve,BAGGA,37.1097672,-8.6891910,315,,,9
+algarve,Black and White,37.1015216,-8.6736576,Rua Marreiros Neto 40,Mo-Su 08:00-16:00,,7
+algarve,Taquelim Conçalves,37.1033911,-8.6730161,Rua da Porta de Portugal,,,6
+algarve,Snack bar Maré,37.1000329,-8.6714128,Rua Silva Lopes 33,,,6
+algarve,Aqui há Gato,37.0952857,-8.6797610,Rua Miguel Torga,Mo-Su 07:30-22:00,,6
+algarve,Café Odeon,37.0998989,-8.6706283,Rua do Castelo dos Governadores 10,Mo off; Tu-Su 09:00-14:00,http://www.thecafeodeon.com,6
+algarve,Adoce a Vida,37.1020368,-8.6741564,Rua Infante de Sagres 20,,,5
+algarve,C&D Royal Lagos,37.1059605,-8.6742446,Travesso do Ferro de Engomar,,,5
+algarve,goldig,37.1012012,-8.6751403,Rua Infante de Sagres,,,4
+barcelona,Buenas Migas,41.3932292,2.1620203,Carrer de Mallorca 246,Mo-Fr 07:30-22:00; Sa-Su 09:00-22:00,http://www.buenasmigas.com,18
+barcelona,365,41.3790714,2.1601771,Carrer del Comte Borrell,Mo-Su 06:00-22:00,,16
+barcelona,365,41.3820297,2.1697221,Carrer del Carme 38,Mo-Su 06:00-22:00,,16
+barcelona,People Cafe,41.3818105,2.1573670,Gran Via de les Corts Catalanes (lateral muntanya) 511,Tu-Sa 10:00-19:00; Su 10:00-17:00,,15
+barcelona,Santagloria,41.4034021,2.1613175,Travessera de Gràcia 210,,https://www.santagloria.com/,13
+barcelona,Mito,41.3870638,2.1598945,Carrer del Consell de Cent 261,,,10
+barcelona,Colmado Puntal,41.3864434,2.1800580,Carrer dels Carders,,,9
+barcelona,Roro Tiramisú,41.4003869,2.1564389,Travessera de Gràcia 130,Mo-Sa 12:00-21:00,https://rorotiramisu.com/,8
+barcelona,Orxateria la Valenciana,41.3863413,2.1622578,Carrer d'Aribau 16,"Mo-Fr 07:30-21:30; Sa 09:00-14:00, 16:00-22:00; Su 09:00-14:00, 16:00-21:00",,7
+barcelona,Bar But,41.3979648,2.1593688,Carrer de Bonavista,,https://barbut.es,7
+barcelona,Nūn - Cultural Café,41.3830950,2.1645790,Carrer de Valldonzella 52,Mo-Sa 14:00-23:00; Su 12:00-18:00,https://www.instagram.com/nun.bcn,5
+barcelona,Empanadas and co.,41.4085272,2.1841327,Carrer de Xifré 2,,,5
+barcelona,Santagloria,41.3838389,2.1498537,Carrer de Calàbria,,,3
+barcelona,El Fornet,41.3983321,2.1528298,Travessera de Gràcia,"Mo-Fr 07:00-20:00; Sa,Su,PH 08:00-14:30",https://elfornet.com/#,3
+madrid,east crema coffee,40.4343209,-3.7006636,Calle de Eloy Gonzalo,,,9
+madrid,Waycup Specialty Coffee,40.4328580,-3.6800132,Calle de Juan Bravo 25,,,8
+madrid,Granier,40.4261072,-3.6815626,Calle de Castelló 39,Mo-Su 07:00-21:30,,7
+madrid,Pompai,40.4190716,-3.7018845,Calle de la Montera 34,,,4
+madrid,Al Punto,40.4346039,-3.7195713,Intercambiador Moncloa Isla 1,,,3
+madrid,Cruz,40.4107542,-3.7074989,Calle de las Maldonadas 1,,,3
+madrid,Café Ziryab (Tablao Flamenco),40.4021676,-3.7050944,Paseo de la Esperanza 17,,https://www.cafeziryab.com/,3
+madrid,La Vie en Doux,40.4233854,-3.7037013,Calle del Molino de Viento 1,,,2
+madrid,Taberna & Love,40.4250779,-3.7103094,Calle de San Bernardino 5,,,2
+madrid,Obrera,40.4019531,-3.7229398,Avenida del Manzanares 62,"Tu-Th 18:00-00:00; Fr,Sa 18:30-00:30; Jan 01 off",https://www.instagram.com/obreramadrid/,2
+madrid,The Little Big Cafe,40.4352994,-3.7127501,Calle de Fernández de los Ríos,,,1
+madrid,Pain Bistro,40.4336757,-3.6983908,Carril bici Santa Engracia,,,1
+madrid,Bar Morales El Atómico,40.4331612,-3.7158639,Calle de Meléndez Valdés,,,1
+madrid,Holy Hookah,40.4281718,-3.7094914,Calle de Amaniel 38,,,1
+seville,Panypiù,37.3898916,-5.9896813,Calle Cabeza del Rey Don Pedro 15,Mo-Sa 09:00-21:00,http://panypiu.es,18
+seville,Cappuccino,37.3816485,-5.9894602,Calle San Fernando 1,,,12
+seville,Ringo Banana,37.3930649,-5.9884662,Calle Alhóndiga,Mo-Su 09:00-19:00,https://ringobanana.com/,7
+seville,Salt and Sugar,37.3859637,-5.9894453,Calle Ximénez de Enciso 12,Mo-Su 08:00-22:00,,5
+seville,Dulce Regina,37.3947533,-5.9915550,Calle Regina 15,,,5
+seville,Heladería Villar,37.4029054,-5.9813555,Avenida de la Cruz Roja 37,,,4
+seville,Purita,37.3944994,-5.9914325,Calle Jerónimo Hernández 14-16,"Mo-Fr 09:00-13:30, 16:00-20:00; Sa-Su 09:30-20:00",,4
+seville,Rincón Maracay,37.3923900,-5.9986141,Calle Almirante Ulloa 8,"Mo-Th, Su 11:00-00:00; Fr, Sa 11:00-01:00",,3
+seville,Catalina,37.3891696,-5.9993944,Calle Zaragoza,,,3
+seville,Bembe,37.4059155,-6.0059408,Calle Marie Curie,,,2
+seville,Confitería Las Palomas,37.3814990,-6.0047505,Calle Evangelista 34,,,2
+seville,Gavidia,37.3948486,-5.9973520,Calle Pachecos,,,2
+seville,Veneranda Café,37.3999270,-5.9929566,Calle Peris Mencheta,,,2
+seville,Syra Coffee,37.3945043,-5.9915210,Calle Regina,"Mo-Fr 10:30-14:00,17:00-20:30;Sa 11:00-14:30,17:30-20:30",,1
+valencia,Coffee & Bastard Kitchen,39.4647243,-0.3733877,Avinguda del Regne de València,,https://bastardcoffeekitchen.com/,21
+valencia,Café Bastard Kitchen,39.4693417,-0.3683759,Carrer de Martínez Ferrando,,,20
+valencia,Café Malbec,39.4821845,-0.3623370,Carrer del Batxiller 16,Mo-Su 08:00-22:00,,19
+valencia,Pals,39.4716304,-0.3841826,Carrer del Mestre Palau,,,15
+valencia,Syra Coffee,39.4691990,-0.3751465,Carrer de Roger de Llòria 3,,,13
+valencia,Raíces,39.4655653,-0.3574685,Carrer d'Eduard Boscà,,,13
+valencia,Cafetería Trafi,39.4590798,-0.3850158,Carrer de Móra de Rubiols 3,Mo-Sa 08:00-22:30; Su 11:00-22:00,,13
+valencia,Federal,39.4717113,-0.3753599,Carrer de l'Ambaixador Vich 15,Su-Th 09:00-20:00; Fr-Sa 09:00-21:00,https://www.federalcafe.es/federalvalencia,12
+valencia,Dolçaroma,39.4662813,-0.3586105,,"Mo-Tu 07:00-15:00; We-Fr 07:00-21:00; Sa-Su 08:00-14:00, 17:00-21:00",,12
+valencia,Café Cucharita,39.4776653,-0.3974222,Carrer del Marqués de Sant Joan,,,12
+valencia,Los Picos Café,39.4592465,-0.3753056,Carrer de Cuba,,,11
+valencia,Goat,39.4730271,-0.3758303,Carrer de l'Abadia de Sant Martí 4,,,11
+valencia,Fūmi,39.4620683,-0.3669268,Carrer de Lluís de Santàngel,,,9
+valencia,Santa Gloria specialty coffee,39.4662554,-0.3698165,Gran Via del Marqués del Túria,,,9
+granada,Cafetería Bar MundiSalado MundiDulce,37.1787665,-3.6102779,Calle Gonzalo Gallas 3,"Mo-Sa 06:30-13:00,15:00-21:00",,17
+granada,Cafecitó en Graná,37.1748627,-3.6027863,Calle Paz,"Mo-Fr 09:30-13:30,16:30-20:30; Sa 09:00-14:00",,13
+granada,Cafetería Amelia,37.1815147,-3.6144397,Calle Pérez Galdós 7,"Mo-Th 07:30-23:30; Fr,Sa 07:30-00:00; Su 07:45-23:30",https://cafeteria-amelia.eatbu.com,11
+granada,Terra Bar,37.1733180,-3.5938742,Calle Santiago,,,11
+granada,Perspectives Cafe,37.1817070,-3.5992540,Calle Elvira 115,"We-Fr 09:00-14:00; Sa, Su 09:30-14:00",https://www.perspectives.cafe,6
+granada,Galletanas,37.1846748,-3.6086603,Avenida de Andaluces 9,,https://www.galletanas.com/,5
+granada,Atípico,37.1844584,-3.5997935,Calle Acera de San Ildefonso 26,Mo 12:30-00:00; Tu-Fr 09:00-00:00; Sa 10:00-18:00,,5
+granada,Tetería El Bañuelo,37.1787324,-3.5930940,Calle Bañuelo 5,,,5
+granada,Cafetería Lucena,37.1801104,-3.6116952,Calle Doctor Juan Sánchez Cózar,,,4
+granada,Mimimí,37.1725258,-3.6075354,Calle Ángel Barrios,,,4
+granada,Rue de la Crêpe,37.1781729,-3.6014901,Plaza de la Universidad 5,Mo-Fr 18:00-23:30,,4
+granada,Churrería Saray,37.1899388,-3.6106892,Calle Doctor Gómez Román,"PH,Mo-Su 07:30-12:30; Jan 01,Dec 25 off",,3
+granada,El Sol,37.1838797,-3.6033527,Avenida de la Constitución,,https://pasteleriaelsol.es/,3
+granada,El Jaro,37.1848734,-3.6086260,Avenida de Andaluces,,,2
+tenerife,Relieve,28.4161439,-16.5493350,Calle Luis de la Cruz 3,Mo-Su 07:30-21:30,https://boutiquerelieve.com/,19
+tenerife,Cafe Alba,28.4164058,-16.5389938,Carretera Este,11:00-21:00,,9
+tenerife,Cafetería Los Jardines,28.3925217,-16.5252118,Calle Sabino Berthelot,,,9
+tenerife,Intermezzo,28.4150074,-16.5390238,Calle Canstaño 3,,,6
+tenerife,Alberto‘s Bar,28.4100815,-16.5501786,Calle Chinyero 1,Mo-Su 10:00-23:00,,4
+tenerife,Café Breslau,28.3901868,-16.5237674,Calle Tomás Zerolo,,,4
+tenerife,Marboré,28.4154908,-16.5536885,Calle Puerto Viejo 35A,Mo-Su 09:00-21:00,,3
+tenerife,Palmelita,28.4150543,-16.5395514,Calle Canstaño 2,Mo-Su 10:00-22:00,https://www.palmelita.es/,3
+tenerife,Happy Cafe,28.4150468,-16.5526659,Calle el Peñón,,,2
+tenerife,La estrella,28.4101965,-16.5654906,Calle Bencomo,,,2
+tenerife,Cosmopolita,28.4163505,-16.5448798,Calle La Hoya,,,2
+tenerife,Charly Beer & Cocktail Bar,28.4167848,-16.5475168,Calle La Hoya 12,Mo-Su 08:00-22:00,,2
+tenerife,Bar Cafe Venezia,28.3906324,-16.5234964,Plaza de la Constitución,,,1
+tenerife,Panadería El Molino de la Paz,28.4149454,-16.5386641,Calle Aceviño,,,1
+laspalmas,Apartamento 62 Specialty Coffee,28.1342081,-15.4399325,Calle Secretario Padilla 62,Sa-Su 08:30-02:00; Mo-Fr 08:00-18:00,,10
+laspalmas,La estación,28.1093736,-15.4158413,Avenida Maritima,,,9
+laspalmas,The Block,28.1306627,-15.4458964,Calle Lepanto,Mo-Su 10:00-00:00,,8
+laspalmas,El Patio de Enmedio,28.1003581,-15.4144489,Calle Espíritu Santo,,https://elpatiodeenmedio.com/,4
+laspalmas,Euro 2000,28.1391815,-15.4325073,Calle Veintinueve de Abril 43-45,,,4
+laspalmas,Café El Modernista,28.1089460,-15.4175205,Calle Mayor de Triana 111,"Mo-Sa 11:00-14:30,17:30-20:30; Su 11:00-15:00",,3
+laspalmas,Churrería Astrid,28.1372336,-15.4350305,Calle Fernando Guanarteme,,,3
+laspalmas,Sport Bar-Cafetería Guanarteme,28.1359794,-15.4367238,Calle Fernando Guanarteme,,,2
+laspalmas,Bien De Amores,28.1087292,-15.4188110,Calle Perojo 2,Tu-Th 09:00-20:00; Mo 09:00-16:30; Fr 09:00-22:30; Su 09:30-01:30,,2
+laspalmas,d'Buen gusto,28.1033322,-15.4149117,Calle Mayor de Triana 6,Mo-Sa 08:00-22:00; Su 09:00-20:00,,2
+laspalmas,Cafeteria Estadio Insular,28.1286227,-15.4343774,Túnel Julio Luengo,,,1
+laspalmas,Café Petit Paris,28.1027155,-15.4131359,Calle de Mendizábal 1,,,1
+laspalmas,Churrería Emiliano,28.1027558,-15.4134429,Lugar Mercadillos Municipales,,,1
+laspalmas,Cafetería Piscolabis Pérez Galdós,28.1066681,-15.4194962,Calle Pérez Galdós,,,1
+palma,Mosaic,39.5665331,2.6271300,Avinguda de Joan Miró 5c,"Su-Mo, We-Th 09:30-16:00; Fr-Sa 09:30-22:00",,12
+palma,Velòdrom Cafè,39.5875509,2.6431931,Carrer de l'Uruguai s/n,Mo-Sa 7:30-17:30,https://velodrombyceller.com/,4
+palma,Pro-fit,39.5793509,2.6613562,Carrer de Jaume Balmes 22,Mo-Fr 07:00-15:00; Sa 08:00-12:30; Su 08:00-12:00,,3
+palma,Cabrera,39.5710637,2.6317156,Carrer de Can Baró 9,Mo-Sa 08:00-23:30,,3
+palma,Cafetería Tucán,39.5848004,2.6652016,Carrer d'Emilio Serrano 1,Mo-Sa 08:00-23:00,,3
+palma,La Previa Palma,39.5749000,2.6458278,plaça del Sitjar,,,2
+palma,La molienda,39.5783278,2.6533432,Carrer del Rei Sanç,,,2
+palma,Somnis,39.5803640,2.6533943,Carrer de Pablo Iglesias,,,2
+palma,Terrassa de sa Feixina,39.5710064,2.6409414,Plaça de la Feixina,,,2
+palma,Al Vent,39.5784847,2.6617444,Carrer del Marquès de la Fontsanta,,,1
+palma,Alma Palma,39.5619971,2.6649525,Passeig del Portitxol,,,1
+palma,La Cabra Feliz,39.5814013,2.6489141,Carrer de Ticià 41,"Mo, We-Fr 09:00-22:00; Sa 09:30-22:00; Su 09:30-16:00",,1
+palma,El Grano de Café Santa Catalina,39.5719393,2.6380880,Carrer de Soler 34,Fr-Sa 08:00-21:00; Su-Th 08:00-15:30,,1
+palma,Ziva to go Oasis,39.5712283,2.6441640,Carrer de la Protectora,,,1
+paris,Joe & The Juice,48.8688448,2.3250747,Rue du Chevalier de Saint-George 11,Mo-Sa 08:00-21:00; Su 09:00-21:00,https://www.joejuice.com/,20
+paris,Columbus Café & Co,48.8440234,2.3734693,Allée de Bercy,Mo-Fr 06:00-14:00; Sa 06:30-19:00; Su 06:30-21:30,https://www.columbuscafe.com/boutique/paris-gare-de-lyon/,18
+paris,Café Dalbodrée,48.8498092,2.3503504,Rue des Bernardins,"Tu-Fr 09:00-18:00; Sa,Su 10:00-18:00; Mo off",https://www.instagram.com/dalbodree_paris/,18
+paris,TRAM café,48.8470562,2.3481329,Rue de la Montagne Sainte-Geneviève 47,Tu-Sa 09:00-19:30,,15
+paris,Deux Gares Express,48.8784641,2.3583394,Rue des Deux Gares,,https://hoteldeuxgares.com/fr/cafe.html,11
+paris,Illy,48.8650143,2.3344801,Avenue de l'Opéra,Mo-Fr 08:00-19:00; Sa 09:00-19:00; Su 09:00-18:00,,11
+paris,Batista Gallery,48.8597847,2.3498489,Rue Quincampoix 15,Mo-Sa 09:00-18:00; Su 10:30-18:00,,10
+paris,Los Andes coffee,48.8638980,2.3667347,Rue de Crussol 3,,,10
+paris,Méo,48.8547342,2.3620547,Rue Saint-Antoine,Tu-Sa 10:00-18:00,https://www.meo.fr,10
+paris,L'Écluse,48.8732910,2.3644296,Rue de la Grange aux Belles,,,10
+paris,Café de l'Opéra,48.8738516,2.3311552,Rue de Mogador 9,,,9
+paris,Hmart,48.8410071,2.3497217,Rue Mouffetard,10:00-22:00,,8
+paris,Les Acrobates,48.8595583,2.3527605,Rue Saint-Merri,Mo-Su 07:00-02:00,,8
+paris,Le Hibou,48.8516588,2.3385244,Rue de l'Odéon 16,Mo-Su 07:00-02:00,https://www.lehibou-paris.com/,8
+nice,Copenhagen Coffee Lab,43.6987415,7.2772431,Boulevard Jean Jaurès,,,17
+nice,Serain Cappa,43.7004242,7.2801209,Place Garibaldi,,,12
+nice,Café des Musiciens,43.7006842,7.2614222,Avenue Auber 13,"Mo off;Tu-We 12:00-14:00;Th-Fr 12:00-14:00, 19:30-21:00;Sa 19:30-21:00;Su off",https://www.cafedesmusiciens.fr/,7
+nice,Emilie's Waffles,43.6979893,7.2685128,Passage Émile Négrin,,,7
+nice,Multari,43.6994352,7.2780190,Rue de la Tour,Mo off;Tu-Sa 04:00-19:00;Su 04:00-14:30,https://www.multari.fr/,6
+nice,Le Country Store,43.6993523,7.2711900,Rue de l'Hôtel des Postes,Mo-Sa 08:00-18:00,https://www.lecountrystore.com,6
+nice,Le Paradis du fruit,43.6950789,7.2646204,Promenade des Anglais,Mo-Th 09:30-23:30;Fr-Sa 09:30-00:30;Su 09:30-23:00,https://www.leparadisdufruit.fr/nos-restaurants/le-paradis-du-fruit-nice-promenade,6
+nice,Caffé d'Angely,43.7082179,7.2897857,Avenue des Diables Bleus 23,,,6
+nice,La Mauvaise Pioche,43.6998088,7.2788896,Rue Pairolière 9,We-Fr 17:00-00:30; Sa 15:00-00:30; Su 15:00-22:00,,5
+nice,Folliet,43.7015735,7.2684322,Rue Spitalieri,,,5
+nice,Maison Celine,43.6977731,7.2660036,Rue de la Liberté,Mo off;Tu-Sa 08:30-18:00;Su off,,5
+nice,Bubble Time,43.7055324,7.2662156,Rue Assalit 25,Mo-Su 12:30-18:30,,5
+nice,Sweet Coffee,43.6955546,7.2635025,Rue du Congrès,,,5
+nice,Canastel,43.6947453,7.2564580,Boulevard Gambetta,,,4
+marseille,Minoofi Bakery,43.2891012,5.3785011,Rue Sylvabelle,Mo-Sa 10:30-19:00,https://www.minoofi.fr/,15
+marseille,7VB,43.2971368,5.3688507,Rue Caisserie 9,Mo-Sa 10:30-18:00,https://www.7vbcafe.fr/,14
+marseille,Brûlerie Moka,43.2969939,5.3904625,Boulevard Eugène Pierre 36,Mo-Sa 08:30-17:00; Su 09:00-14:00,https://brulerie-moka.com/,14
+marseille,La Pépite,43.2908854,5.3671807,Tunnel du Prado Carénage,Mo-Sa 10:30-19:00,https://www.labolapepite.com/,9
+marseille,Josie,43.2938440,5.3888285,Rue de Bruys 56,Mo-Fr 08:30-17:00; Sa 10:00-17:00,,6
+marseille,Éclectique - le jardin,43.3027247,5.3909078,Boulevard Longchamp 95,Sa-Su 12:30-19:00; Mo-Fr 10:00-19:00,https://eclectique-le-jardin.com/fr,5
+marseille,Cafétéria Babor,43.3007334,5.3757657,Rue Francis de Pressensé,Mo-Su,,4
+marseille,Emilie and the cool kids,43.3067366,5.3652737,Quai du Lazaret - Boulevard Jacques Saadé 9,,,4
+marseille,Cafe D'Alger,43.3113612,5.3780858,Rue Loubon 1,,,3
+marseille,Roj Çay Salonu Roj Aras,43.3001153,5.3830246,Rue Saint-Bazile,,,3
+marseille,O'Monaco,43.2962026,5.3782146,Cours Saint-Louis,,,3
+marseille,Twali,43.3020518,5.3793254,Place Bernard du Bois,Mo-Fr 09:00-19:00,https://www.twalimarseille.fr/,3
+marseille,Caffè San Carlo,43.3036199,5.3791375,Place Victor Hugo,,,2
+marseille,Café Prinder,43.2965774,5.3796589,Place du Marché des Capucins,,,2
+chamonix,Shoukâ,45.9215107,6.8676071,Rue du Docteur Paccard 206,Mo-Su 08:00-19:30,https://www.shouka-chamonix.fr/,14
+chamonix,Moody Coffee Roasters,45.9195622,6.8690251,Avenue de l'Aiguille du Midi 195,Mo-Sa 08:00-17:00,https://cafesmoody.com,11
+chamonix,Maggie's,45.9186577,6.8685321,Place Edmond Desailloud 131,,,10
+chamonix,Aux Petits Gourmands,45.9217881,6.8678617,Rue du Docteur Paccard 168,Mo-Su 07:30-19:30,https://www.petitsgourmands.fr/,8
+chamonix,L’Atelier Café,45.9231685,6.8705282,Quai d'Arve 8,,,3
+chamonix,Vertical Café,45.9181103,6.8703654,Place de l'Aiguille du Midi,,,3
+chamonix,CoCo Fresh Tea & Juice,45.9201783,6.8666721,Avenue Ravanel le Rouge,,,3
+chamonix,Brasserie du Rond Point,45.9237157,6.8699994,Avenue Michel Croz,,,2
+chamonix,Arctic,45.9251353,6.8698743,Rue Joseph Vallot,,,1
+chamonix,Beurre Noisette,45.9234725,6.8715120,Avenue Michel Croz,,,0
+chamonix,Couloir Chamonix,45.9230012,6.8724200,Avenue Michel Croz 204,,,0
+rome,Oppio Caffè,41.8914960,12.4927855,Via delle Terme di Tito 72,,https://www.oppiocaffe.it/,16
+rome,Ottavi dal 1921,41.8994058,12.5157397,Via dei Dalmati 3;5;7,Mo-Sa 08:00-23:00,https://ottavi1921.it/,15
+rome,Marzapane,41.9140533,12.4751105,Via Flaminia 64,Mo-Su 08:30-16:00,https://www.marzapaneroma.com,15
+rome,Coinbar Roma – Barberini,41.9043333,12.4911934,Via Barberini 34,Mo-Fr 07:00-20:00,https://coinbar.io/,13
+rome,Casina del Lago,41.9137170,12.4837317,Viale dell'Aranciera 2,,,9
+rome,Caffetteria GiMa,41.9016272,12.5037216,Via Marsala 76,,,9
+rome,Molino,41.8964859,12.4992217,Via Merulana 282,Mo-Su 07:00-00:30,,8
+rome,Er Caffettiere,41.8949803,12.4929236,Via Urbana 72-73,Mo-Sa 05:30-21:30,,8
+rome,Materia Cafe,41.8873357,12.5103563,Via Andrea Provana 7,Mo 08:00-16:00; Tu-Th 08:00-23:00; Fr 08:00-00:00; Sa 09:00-00:00; Su 09:00-16:00,https://www.materiacafe.com/,7
+rome,Gelateria Giolitti a Testaccio,41.8819421,12.4759680,Via Amerigo Vespucci 35,,,7
+rome,W il Gelato,41.8805298,12.5058091,Via Gallia 168,08:00-24:00,http://www.wilgelato.com/,4
+rome,Caffè Cavour,41.8959374,12.4946915,Via Cavour 202-204,,,3
+rome,San Lorenzo Cafè,41.8961759,12.5139256,Via dei Sabelli 50,,,3
+rome,Caffè La voliera,41.9175771,12.4906689,Via Gerolamo Frescobaldi,"Mo-Fr 12:00-17:00; Sa,Su,PH 12:00-19:00",,2
+florence,Un caffè,43.7769541,11.2606905,Via Cesare Battisti 2r,,,13
+florence,12oz,43.7772126,11.2483891,Piazza della Stazione,Mo-Fr 06:30-21:00; Sa-Su 07:00-21:00,https://www.12ozcj.com,11
+florence,Gran Caffè San Marco,43.7777231,11.2582216,Piazza San Marco,,http://www.grancaffesanmarco.it/,8
+florence,Bar Tonarelli,43.7767995,11.2494670,Piazza della Stazione 19-21/R,,,5
+florence,Gelateria Cavini Di Fedi,43.7864962,11.2691236,Piazza delle Cure 19,Mo 06:30-20:00; Tu-Sa 06:30-20:30; Su 07:00-20:30,,5
+florence,Al Giardino delle Rose,43.7627726,11.2632400,Via di San Salvatore al Monte,,,5
+florence,Caffè Le Cure,43.7868731,11.2697061,Via Agnolo Firenzuola,Mo-Su 07:00-20:00,,4
+florence,Café Santo Spirito,43.7683795,11.2488761,Via di Santo Spirito,,,4
+florence,Caffetteria Piansa,43.7701555,11.2754046,Via Vincenzo Gioberti,Mo-Sa 07:30-19:30,,4
+florence,Caffe' Michelangiolo,43.7703132,11.2615217,Via Giuseppe Verdi,,,3
+florence,Pasticceria Dolci e Dolcezze,43.7704658,11.2702691,8/R,Su 09:00-13:00,,3
+florence,Floret,43.7724536,11.2542319,Via Roma,,,2
+florence,Bianco Firenze,43.7731820,11.2444788,Borgo Ognissanti,,,2
+florence,Dolce Salato,43.7796232,11.2544577,Via Ventisette Aprile,,,2
+venice,Rosa Salva,45.4389119,12.3417339,6780,,,22
+venice,Bar pasticceria Chiusso,45.4356093,12.3457605,3306,"Mo-Tu,Th-Su 07:00-20:00; We closed; PH closed",,14
+venice,Pasticceria Bonifacio,45.4347967,12.3415028,4237a,,,11
+venice,Snack Bar All'angolo,45.4367809,12.3268094,Campo dei Frari,,,10
+venice,Ciak,45.4360140,12.3279384,2808a,,,9
+venice,Cafè Noir,45.4359746,12.3252787,Sotoportego del Cafetier,"Mo-Fr 11:00-02:00; Sa,Su 19:00-02:00",,8
+venice,Cooofebar,45.4381002,12.3187643,Piazzale Roma,Mo-Su 08:00-20:00,,5
+venice,Adagio Caffe & Wine Bar,45.4363895,12.3263464,Salizada San Rocco,Mo-Sa 07:30-23:00,,5
+venice,Caffè Brasilia,45.4346458,12.3330792,Rio Terà dei Assassini,"Mo-Su,PH 07:00-02:00",,5
+venice,Imagina Cafè,45.4333804,12.3244912,Rio Terà Canal,,http://imaginacafe.it,4
+venice,Bar Rosa,45.4400870,12.3253723,1099,,,4
+venice,Street coffee 12oz,45.4413986,12.3210054,Calle Favretti,,,4
+venice,Pullman Bar,45.4379563,12.3177798,497l,,,3
+venice,Gheni Pan e Vin Bacaro Caffè,45.4349265,12.3206720,Calle dei Ragusei 3490/B,Mo-Su 07:00-24:00,,3
+naples,Caffè Diaz Napoli,40.8502142,14.2548599,Via dei Tribunali 25,Mo-Sa 07:00-19:00,https://diazmicrotorrefazione.com/,16
+naples,Monzú Gran Caffè,40.8430945,14.2554435,Via Agostino Depretis 1-3,,,9
+naples,Caffè del Professore,40.8376204,14.2485171,Piazza Trieste e Trento 46,24/7,https://ilverobardelprofessore.com/,7
+naples,Cafe,40.8516018,14.2518806,Via Santa Maria di Costantinopoli,,,6
+naples,marSuì cafè,40.8392203,14.2496612,Via Santa Brigida 20,"Mo-Sa 10:00-13:00, 17:00-20:00",http://www.marsuicafe.it,6
+naples,Caffetteria Cuore,40.8388865,14.2511015,Via Santa Brigida 48,Mo-Fr 06:30-20:00; Sa-Su 07:00-19:00,,4
+naples,Cafè Royal,40.8414233,14.2506525,Via Roberto Bracco 61;63,,,2
+naples,Bar Grassia,40.8559538,14.2757517,Via Ferrara,,,2
+naples,Caffè Bistrot Toledo,40.8423705,14.2494970,Via Armando Diaz 20,,,2
+naples,Caffeteria San Giacomo,40.8404754,14.2505625,Piazza Municipio 27,,,2
+naples,Caffè 2000,40.8439113,14.2488706,Via Toledo 357,,,2
+naples,Chalet del Sole,40.8532175,14.2660569,Vico VII Duchesca,,https://www.chalet-del-sole.it/,2
+naples,Mazz - Bar Pasticceria,40.8503330,14.2556190,Via dei Tribunali 359,,http://www.mazz.bar,1
+naples,Caffè Tarsia,40.8478927,14.2473700,Via Tarsia 37,,,1
+palermo,NiRò PoetaCoffeeLab,38.1208053,13.3622360,Via del Poeta 12-14-16,"Mo-Su,PH 07:30-21:00",https://niropoetacoffeelab.it/,12
+palermo,Villa Ermosa Cafe Bistrot,38.1227628,13.3593126,Via Villaermosa 25,,,10
+palermo,Antico Caffè Spinnato,38.1238089,13.3567320,Piazza Castelnuovo 16,,https://www.spinnato.it,10
+palermo,Bar Duomo,38.1141282,13.3570083,Via Simone di Bologna 9,,,8
+palermo,Freschette • BioBistrot + Market,38.1196995,13.3608259,Piazzetta Angelina Lanza,"Tu-Su 08:00-15:30,09:00-18:00; Tu-Sa 20:00-22:30",https://www.freschette.com/,5
+palermo,Massaro,38.1070212,13.3540883,Via Ernesto Basile 26,Mo-Su 06:00-22:00,,5
+palermo,Ruvolo,38.1206075,13.3584460,Via Maqueda 449,,,5
+palermo,Caffeteria del Corso,38.1148052,13.3594648,Via Vittorio Emanuele,,,4
+palermo,Bistrot 107,38.1221207,13.3609024,Via Camillo Benso Conte di Cavour,We-Mo 11:00-23:00,,4
+palermo,Anita's Bar,38.1101252,13.3684415,Via Paolo Balsamo 28,Mo-Sa 06:00-18:00,,4
+palermo,Donnafranca,38.1183262,13.3596229,Via Maqueda 292,,,3
+palermo,Cavour,38.1213472,13.3588973,Via Camillo Benso Conte di Cavour,,,3
+palermo,Bar Martorana Giuseppe,38.1380720,13.3371398,Via Principe di Paternò 122,Mo-Fr 07:00-19:45; Sa 07:00-20:00,,3
+palermo,Caffeteria al castello,38.1166658,13.3448783,Via Guglielmo il Buono,,,1
+athens,Picky Brunch & Speciality Coffee,37.9780604,23.7234164,Χριστοκοπίδου 14,Mo-Fr 07:30-18:00; Sa-Su 07:30-19:00,https://thepicky.gr/,23
+athens,Joe & the Juice,37.9769216,23.7401264,Κανάρη,,,16
+athens,Motiv!,37.9673703,23.7538643,Φιλολάου,,,16
+athens,Coffee Island,37.9755023,23.7108254,Πειραιώς 121,,,15
+athens,Coffee Island,37.9869036,23.7209187,Θεόδωρου Δηληγιάννη,,,13
+athens,Coffee Island,37.9894936,23.7038344,Αθηνών,,,12
+athens,Coffee Lab,37.9962064,23.7115516,Λένορμαν 165,,,11
+athens,Patission 65,37.9911019,23.7309206,Πατησίων 65,,,10
+athens,Toucan's,37.9721108,23.7549172,Ευφρονίου 66-68,,,9
+athens,Thirteen,37.9665431,23.7278895,Ν. Π. Δημητρακοπούλου 13,,,9
+athens,Il Toto,37.9861497,23.7214867,Θεόδωρου Δηληγιάννη,,,9
+athens,Fontana,37.9767231,23.7275232,Αιόλου,Mo-Sa 08:00-23:00; Su 09:00-23:00,,8
+athens,Αθήναιον,37.9874442,23.7352817,Τσαμαδού,,,6
+athens,Tzoura,37.9951574,23.7308925,3ης Σεπτεμβρίου 120,,,6
+santorini,Kaffeine,36.4177981,25.4340110,Αγίου Αθανασίου,,,15
+santorini,Coffee Island,36.4174025,25.4341771,Αγίου Αθανασίου,,,14
+santorini,Stolen Fruit,36.4179199,25.4322476,πλατεία Θεοτοκόπουλου,,,12
+santorini,Select Cafe,36.4180562,25.4314060,Υπαπαντής,Jan-Aug,https://www.selectsantorini.com/,8
+santorini,Magma City Cafe,36.4174361,25.4336529,Αγίου Αθανασίου,Mo-Sa 07:30-00:00; Su 08:30-00:00,,4
+santorini,Lukumum,36.4182607,25.4333155,Δανέζη,Mo-Su 08:00-17:30,https://www.lukumum.gr,4
+santorini,Epidemic Internet Cafe,36.4156617,25.4342893,Αγίου Αθανασίου,,,3
+santorini,Galini,36.4246953,25.4285312,25ης Μαρτίου,,https://hotelgalini.gr/,3
+santorini,Zotos Cafe,36.4185185,25.4316772,Ερυθρού Σταυρού,,https://m.facebook.com/zotoscafesantorini,3
+santorini,Atlantis Cafe Bar,36.4165212,25.4316303,Υπαπαντής,,,2
+santorini,No Name Cafe,36.4243544,25.4302075,25ης Μαρτίου,,,2
+santorini,Lila cafe wine bar,36.4171240,25.4318950,Υπαπαντής,,,2
+santorini,Volkan on the Rocks,36.4214657,25.4286093,M. Νομικού,,http://www.volkanontherockscafe.com/,2
+santorini,Iriana Cafe,36.4172550,25.4314369,Υπαπαντής,,,1
+crete,Monogram,35.5134439,24.0172261,Πλατεία 1866,,https://monogramroasters.gr/,14
+crete,Coffee flavour,35.5147313,24.0308699,Ηρώων Πολυτεχνείου 14,Mo-Su 06:30-21:00,,12
+crete,Κήπος Καφέ,35.5124866,24.0244453,Στρατηγού Τζανακάκη 731 34,Mo-Su 07:00-12:00,https://kiposcafe.gr/,12
+crete,Come,35.5181724,24.0199076,Πλατεία Γεωργίου Κατεχάκη,,,11
+crete,Coffee Lab,35.5123941,24.0178057,Κυδωνίας,,,11
+crete,Phyllo,35.5154994,24.0169287,Κονδυλάκη 35,Mo-Su 08:00-00:00,,10
+crete,Falavela,35.5129913,24.0198139,Αποκορώνου 20,Mo-Sa 09:00-23:00,,7
+crete,drops Premium,35.5154426,24.0188573,Καλλινίκου Σαρπάκη 8,Mo-Su 08:00-00:00,https://drops-chania.gr/,7
+crete,Grain Café Chania,35.5132634,24.0162449,Παρθενίου Κελαϊδή 1,"Mo,Sa 07:00-16:00, Tu-Fr 07:00-19:00, Su 08:00-14:00",https://www.graincafe.gr/,5
+crete,Καφενείο Φιξ,35.5162830,24.0217640,Πλατεία 1821 8,12:00-00:00,,5
+crete,Minares Mezedopoleion,35.5153525,24.0204157,Χατζημιχάλη Νταλιάνη 46,,,4
+crete,Fauve,35.5162352,24.0199031,Ιωσήφ Σήφακα 26,Mo 20:00-02:00; Tu-Th 09:00-02:00; Fr-Sa 09:00-02:30,,2
+crete,The Blue Arch,35.5136434,24.0200002,Χατζημιχάλη Γιάνναρη,,,1
+crete,Acma,35.5124275,24.0201681,Περίδου,,,1
+dubrovnik,Fresh Corner,42.6488713,18.0951776,Ulica Vladimira Nazora 2c,24/7,,16
+dubrovnik,Soul Caffe,42.6403790,18.1092043,Uska ulica,,,14
+dubrovnik,Coffee Break Café,42.6440873,18.1004050,Ulica branitelja Dubrovnika,Mo-Fr 08:00-16:00; Sa-Su 08:00-14:00,https://www.coffeebreak-dubrovnik.info,13
+dubrovnik,La Dolce Vita,42.6416256,18.1088138,Naljeskovićeva 1a,Mo-Su 09:00-23:00,https://m.facebook.com/Dolce-Vita-346928935489744/,12
+dubrovnik,Caffe Bar Sv. Petar,42.6392839,18.1075686,Mrtvo Zvono,,,10
+dubrovnik,Porat,42.6579957,18.0874508,Obala Stjepana Radića 30,Mo-Su 08:00-23:00,https://poratresturantandbar.eatbu.hr,9
+dubrovnik,Maestoso,42.6588077,18.0860826,Obala pape Ivana Pavla II. 1,06:00-24:00,,6
+dubrovnik,Amoret,42.6397327,18.1107393,Od Pustijerne,,,4
+dubrovnik,Promenada,42.6560539,18.0718710,Šetalište kralja Zvonimira 22,,,4
+dubrovnik,Amor,42.6538445,18.0815119,Od Batale,,,3
+dubrovnik,Betola,42.6417407,18.1087498,Antuninska,,,3
+dubrovnik,Antika,42.6564096,18.0740429,Šetalište kralja Zvonimira,,,3
+dubrovnik,Lapad,42.6561375,18.0727757,Šetalište kralja Zvonimira,,,3
+dubrovnik,Libertina,42.6413727,18.1104952,Zlatarska,Mo-Su 10:00-14:00,,2
+split,Ovčice,43.5007015,16.4510034,Put Firula 4,Mo-Su 08:00-21:00,,22
+split,Day & Night Bar “Tennis”,43.5008466,16.4549762,Put Firula 18,,https://www.facebook.com/tennisbarsplit,15
+split,Lerone bar,43.5051417,16.4546388,Poljička cesta 1,Mo-Su 06:30-24:00,https://leronebar.com/,15
+split,Cafe bar Momento,43.5073022,16.4404000,Obala hrvatskog narodnog preporoda 25,Mo-Su 07:00-00:00,,12
+split,Cafe Bar Nada,43.5064577,16.4430112,Zlodrina poljana 1,Mo-Su 07:00-00:00,,12
+split,4coffee Soul Food,43.5088656,16.4416439,Hrvojeva 9,Mo-Sa 07:00-20:00; Su 09:00-14:00,,6
+split,Upcafé,43.5168229,16.4453059,Ulica Domovinskog rata,"Mo-Sa 07:00-20:00, Sa 08:00-17:00",,5
+split,UP Café,43.5033471,16.4268887,Ulica Augusta Cesarca 2a,,,5
+split,Caffe Bar Drama,43.5094866,16.4389659,Ulica Petra Kružića,,,2
+split,Cafe Mignon,43.5102955,16.4372894,Marmontova ulica 9,,,1
+split,Caffe Bar Rossi,43.5167111,16.4548992,Velebitska ulica 69,,,1
+split,Biberon,43.5192949,16.4532717,Šibenska ulica,,,1
+split,Out box,43.5199452,16.4460433,Ulica Mike Tripala,,,1
+split,Blue caffe,43.5114582,16.4582197,Slavonska ulica,,,1
+kotor,CAVE coffee,42.4277389,18.7702992,Tabaćina,07:30-20:00,https://cave-coffee.com,28
+kotor,Sulzer,42.4273689,18.7708463,Tabaćina,Mo-Su 06:20-23:00,https://moja-djelatnost.me/najbolja-kafa-i-kapucino-kotor-caffe-sulzer/caffe-bar-sulzer/MM1BPwLs,12
+kotor,O'Clock Coffee,42.4230817,18.7717605,Zanatska ulica,Mo-Sa 09:00-18:00,,12
+kotor,Dojmi,42.4252609,18.7692821,Riva,Mo-Su 08:00-01:00,,11
+kotor,Che Nova?,42.4317846,18.7675507,Put I Bokeljske Brigade 90,,,10
+kotor,Mon Bistro,42.4240385,18.7715161,Pjaca Škaljarska,,,8
+kotor,Perovići,42.4235767,18.7771989,Zanatska ulica,,,7
+kotor,Lav gastro bar,42.4270118,18.7689276,M-1,Mo-Su 07:00-01:00,,7
+kotor,Ombra,42.4250547,18.7708128,Pjaca Gospe od Anđela,,,7
+kotor,Boka Restaurant,42.4196078,18.7700844,Put Prvoboraca,Mo-Su 06:00-22:00,,6
+kotor,Forza,42.4250612,18.7696776,Pjaca od Oružja,Mo-Su 07:00-00:00,,5
+kotor,Mone,42.4345593,18.7694127,Juraj Carić,Mo-Su 09:00-20:00,,5
+kotor,Patisserie,42.4253733,18.7719045,Zanatska ulica,08:30-22:00,https://www.instagram.com/patisserie_kotor/,5
+kotor,Multisport Shop & Cafe Kotor,42.4327274,18.7689306,Jadranska 8,Mo-Sa 09:00-16:00; Su off,https://www.mamayer.com/,3
+malta,Busy Bee,35.9090678,14.5034303,Triq ix-Xatt 38,08:00-22:00,https://busybee.com.mt,19
+malta,Costa,35.9021367,14.4835316,Il-Kwadranglu tal-Università,,,17
+malta,Kir Royal Café,35.8961022,14.5123386,Triq San Pawl 337,Mo-Fr 06:30-15:30,,15
+malta,Costa,35.9078443,14.5103394,Pjazza Tigné,,,15
+malta,Agħmilli Kafé,35.8834596,14.5210442,Sqaq Santa Tereża,Mo-Su 07:00-19:00,https://www.facebook.com/aghmillikafe/,12
+malta,COFFEE & strangers Espresso Bar,35.9103873,14.4975452,Triq Manwel Dimech 267,"Mo-Th 08:00-15:00; Fr 08:00-15:00,18:00-22:00; Sa 08:00-17:00; Su 09:00-13:00",,10
+malta,Sunday in Scotland,35.9144246,14.4934720,Triq Ċensu Tabone 39,Mo-Su 07:00-21:00,,10
+malta,Taste Malta,35.8880143,14.5216278,Triq Sant' Anton,,,10
+malta,Sunday in Scotland,35.9093892,14.5047995,Triq Santa Rita 10,Mo-Su 07:30-21:30,,10
+malta,Café Cordina,35.8987242,14.5132122,Triq ir-Repubblika 244/245,,https://www.caffecordina.com/,8
+malta,Café Jubilee,35.8988634,14.5121091,Triq Santa Luċija 125,,https://cafejubilee.com/,8
+malta,Trio Bites,35.8930858,14.4922586,Triq Clarence,,,7
+malta,Hammett's Gastro Bar,35.9081716,14.5069148,Triq Sant' Antnin,Mo-Th 17:00-23:00; Fr 00:00-23:00; Sa-Su 11:00-23:00,https://www.hammettsgastrobar.com/,6
+malta,Cara's Cafe',35.9146694,14.4975288,Triq it-Torri,,https://www.plazahotelsmalta.com/,5
+london,Sacred Grounds,51.5123568,-0.1317937,Dean Street 54,,https://www.sacredgrounds.co.uk/,24
+london,Joe & The Juice,51.5128474,-0.1379150,Broadwick Street,,,15
+london,Costa,51.5087337,-0.1341103,Regent Street St James's 15,Mo-Fr 06:30-20:00; Sa 07:00-20:00; Su 07:30-19:00,,15
+london,WatchHouse,51.5110845,-0.1223810,Southampton Street 28-29,,,14
+london,Joe & The Juice,51.5113478,-0.1257277,Garrick Street 5,,,13
+london,Bloomsbury Coffee Co,51.5231432,-0.1245249,Bernard Street,,,12
+london,Hayward Gallery Cafe,51.5063177,-0.1154283,Belvedere Road,"Mo off; Tu-Fr,Su 10:00-18:00; Sa 10:00-20:00",https://www.southbankcentre.co.uk/visit/cafes-restaurants-bars/hayward-gallery-cafe,11
+london,Yori,51.5122536,-0.1198493,Catherine Street 15,,,8
+london,Bex Coffee,51.5240544,-0.1238267,Brunswick Cente,,https://brunswick.co.uk/2024/11/bex-coffee/,7
+london,Qima Cafe Covent Garden,51.5111520,-0.1262310,New Row 21-22,Mo-Fr 08:00-19:00; Sa 09:00-19:00; Su 09:00-17:00,https://qimacafe.com/,6
+london,The Bay Leaf Cafe,51.5203700,-0.1354693,Tottenham Street 19,,,5
+london,Caffé Concerto,51.5080244,-0.1405082,Piccadilly 61,,https://www.caffeconcerto.co.uk/,5
+london,Ciera,51.5162479,-0.1427375,Margaret Street 40,,,5
+london,Kippo's,51.5076419,-0.1221914,Hungerford Bridge,,,5
+edinburgh,Redcoat Café,55.9489729,-3.2010779,Castlehill 566,Mo-Su 09:30-16:00,,22
+edinburgh,Sip & Bark,55.9593380,-3.2143335,Raeburn Place 108,,,20
+edinburgh,Grow Urban,55.9578287,-3.2028348,St Vincent Street 8B,Mo-We 10:30-17:00; Th-Su 10:30-17:30,https://growurban.uk/,17
+edinburgh,Cafe at Glenogle,55.9609518,-3.2097531,Glenogle Road,Mo-Fr 08:00-13:30; Sa-Su 09:00-14:00,,16
+edinburgh,The Fountain Cafe,55.9502393,-3.2034954,Princes Street,,,15
+edinburgh,Cafe Gallo,55.9592742,-3.2136077,Raeburn Place 96,Mo-Su 08:30-16:30,,15
+edinburgh,Constable Coffee,55.9513232,-3.2129860,Drumsheugh Gardens,07:00-16:30,,15
+edinburgh,Mòr Bakehouse,55.9528808,-3.1904103,Waverley Bridge 3,,https://www.morbakehouse.co.uk/,13
+edinburgh,fauna,55.9509349,-3.2101614,Queensferry Street 19A,,,12
+edinburgh,The Source Coffee Roasters,55.9459875,-3.2031608,Spittal Street 4,,,11
+edinburgh,Bastard Barista,55.9548954,-3.1973851,Queen Street 15,,,11
+edinburgh,Lady Libertine,55.9537718,-3.1914965,West Register Street 25,,https://www.ladylibertine.co.uk/,11
+edinburgh,Baristo,55.9459339,-3.1883930,Bristo Square 5,,,10
+edinburgh,Greek Artisan Pastries,55.9459336,-3.2044356,Bread Street 23,,https://www.aristonfoodsltd.co.uk/,9
+dublin,Butlers Chocolate Café,53.3498273,-6.2607367,Henry Street 31,Mo-We 07:15-19:00; Th 07:15-21:00; Fr 07:15-20:00; Sa 08:00-19:00; Su 09:00-19:00,https://www.butlerschocolates.com/en/chocolate-cafes/locator/henry-street-dublin,18
+dublin,Bear Markt Coffee,53.3438151,-6.2642572,South Great George's Street 3,,https://www.bearmarket.ie/pages/georges-st-coffee-shop,16
+dublin,Le Centre-Ville,53.3489092,-6.2573212,Abbey Street Lower 11,,,14
+dublin,Coffeeangel,53.3411190,-6.2587816,Anne Street South 16,,https://coffeeangel.com,14
+dublin,Craft Coffee Roasters,53.3450938,-6.2754102,Merchant's Quay,,https://craftcoffeeroasters.ie/,14
+dublin,Insomnia,53.3599087,-6.2614036,Dorset Street Lower 81,,,12
+dublin,Third Space,53.3477867,-6.2787436,Unit 14,"Mo-Fr 07:00-18:00; Sa,Su 09:00-15:00",https://thirdspace.ie/,12
+dublin,Cool Hand Coffee Roasters,53.3442776,-6.2369102,Hanover Quay,Mo-Fr 07:00-17:00; Sa 08:00-17:00; Su 09:00-17:00,https://coolhandcoffeeroasters.ie/,12
+dublin,Mr French,53.3435388,-6.2446257,Erne Place Lower,,,10
+dublin,Coffee Angel,53.3381248,-6.2538511,Merrion Row,,,10
+dublin,O'Briens,53.3514154,-6.2492319,Amiens Street,,https://www.obriens.ie/,7
+dublin,Toca Tapioca House,53.3456309,-6.2608981,Fleet Street 49,,https://tocatapioca.com/,5
+dublin,House of Read,53.3443678,-6.2671622,Parliament Street 4,Mo-Sa 08:00-19:00; Su 09:00-19:00,https://houseofread.ie/shop/,5
+dublin,Daniel's,53.3461894,-6.2675771,Ormond Quay Lower 1,,,3
+amsterdam,Coffee Company,52.3758457,4.9077595,Oosterdokskade 137,Mo-Fr 08:30-18:00; Sa-Su 08:30-17:00,https://www.coffeecompany.nl/locations/oosterdokskade-137,19
+amsterdam,Screaming Beans,52.3663202,4.8979744,Amstelstraat 5,,https://screamingbeans.nl,12
+amsterdam,Ipo's Coffee Gallery,52.3778856,4.9142531,Piet Heinkade 29,Mo-Th 11:30-14:00,,12
+amsterdam,ELA Restobar,52.3695176,4.8809115,Elandsgracht 45,"Su-Mo, We-Th 12:00-01:00; Fr-Sa 12:00-03:00",https://www.elarestobar.nl/,11
+amsterdam,Moychay,52.3732872,4.8795734,Rozengracht 92-H,Mo 13:00-20:00; Tu-Fr 11:00-20:00; Sa-Su 11:00-20:30,https://moychay.nl,10
+amsterdam,Toastable,52.3673334,4.8903330,Singel 441,Mo-Su 09:00-17:00,https://toastable.nl/,10
+amsterdam,Café Tabac,52.3801732,4.8885382,Brouwersgracht 101,Su-Mo 11:00-01:00; Tu-Th 16:00-01:00; Fr-Sa 16:00-03:00,http://www.cafetabac.eu/,9
+amsterdam,Greenwoods,52.3758211,4.8912408,Singel 103-H,Mo-Th 08:30-15:30; Fr-Su 08:30-16:00,https://greenwoods.eu/restaurant/singel/,9
+amsterdam,Café De Koningshut,52.3699978,4.8891389,Spuistraat 269,Fr-Sa 12:00-03:00; Mo-Th 16:00-01:00; Su 12:00-22:30,https://www.cafedekoningshut.nl/,8
+amsterdam,Nomu,52.3829918,4.8867683,Haarlemmerdijk 96,10:00-18:00,https://www.nomu-amsterdam.nl/,8
+amsterdam,STACH,52.3673998,4.8901566,Singel 437-H,Mo-Fr 07:00-20:00; Su 09:00-20:00; Sa 08:00-20:00,https://stach-food.nl/,7
+amsterdam,Lost in amsterdam,52.3785119,4.8952602,Nieuwendijk 19A,"Mo-Th,Su 10:00-01:00; Fr-Sa 10:00-03:00",https://lostinamsterdam.com/,7
+amsterdam,Lunchcafé Bozz,52.3565608,4.8978952,Albert Cuypstraat 240-H,Tu-Fr 09:00-17:00; Sa 09:00-18:00,https://lunchcafebozz.nl,6
+amsterdam,GoodNews,52.3545798,4.8934512,Eerste Van der Helststraat 82-H,Mo 07:30-18:30; Tu-Su 09:00-18:30,https://goodnews.coffee/,5
+bruges,Le Pain Quotidien,51.2063695,3.2225969,Simon Stevinplein 15,Mo-Su 07:30-18:00,https://www.lepainquotidien.com/be/nl/stores/brugge,25
+bruges,DEES specialty bar & roastery,51.2099170,3.2300232,Hoogstraat 33,Mo-Fr 08:30-17:00; Sa-Su 09:30-17:15,https://deeskoffie.be/,12
+bruges,Coffeebar Adriaan,51.2108196,3.2237041,Adriaan Willaertstraat 7,We-Sa 08:30-17:00; Su 09:00-18:00,https://www.coffeebaradriaan.be/,11
+bruges,Steershop,51.2230497,3.2331855,Koolkerkse Steenweg 7A,,http://www.steershop.be/,10
+bruges,One,51.2006457,3.2252359,Arsenaalstraat 55,"We-Su 12:00-14:00,18:00-21:00",http://www.one-minnewater.be,8
+bruges,Grand Cafe du Theatre,51.2101979,3.2234218,Kuipersstraat 14,,,7
+bruges,Belfort,51.2091665,3.2236160,Markt 25,Mo-Su 09:00-23:00,,7
+bruges,Sint Anna,51.2117402,3.2321458,Joost de Damhouderstraat,Tu-Fr 09:00-17:30; Sa 09:00-18:00,,5
+bruges,Het kleine huis,51.2029345,3.2246583,Walstraat 10,Tu-Sa 09:30-17:00,,5
+bruges,Casa di Kaspi,51.2082887,3.2218746,Sint-Amandsstraat 35,,https://www.casadikaspi.be/,4
+bruges,The Old Chocolate House,51.2060614,3.2230754,Mariastraat 1C,,,4
+bruges,Hof van Rembrandt,51.2094320,3.2233030,Eiermarkt,,https://www.thofvanrembrandt.be/,4
+bruges,Mey's Art Café,51.2084566,3.2220323,Sint-Amandsstraat 32,Mo-Su 09:00-18:00,,3
+bruges,De Zandloper,51.2041856,3.2195632,'t Zand 33,,,3
+berlin,19grams,52.5331293,13.3801916,Chausseestraße 36,Mo-Fr 08:00-17:00; Sa-Su 09:00-17:00,https://19grams.coffee/pages/19grams-chaussee,32
+berlin,Bonanza,52.5041830,13.4202580,Adalbertstraße 70,"Mo-Fr 09:00-18:00; Sa,Su 10:00-18:00",https://bonanzacoffee.de,31
+berlin,Maracay Coffee,52.5036466,13.3839735,Stresemannstraße 72,Mo-Su 09:00-19:00,https://maracaycoffee.de,24
+berlin,Einstein Kaffee,52.5152105,13.3888747,Friedrichstraße 166,"Mo-Fr 07:00-19:00; PH,Mo,Sa-Su 09:00-19:00",https://einstein-kaffee.de/standorte/standorte-berlin/friedrichstr-166/,23
+berlin,The Barn,52.5245299,13.4041265,Neue Schönhauser Straße 12,Mo-Fr 09:00-20:00; Sa-Su 10:00-20:00,https://thebarn.de/pages/the-barn-hackescher-markt,19
+berlin,Zweitausend,52.5031274,13.4076703,Lobeckstraße 30-35,"Mo-Fr 10:00-18:00, Sa-Su 10:00-16:00",http://zweitausendberlin.de,17
+berlin,Coffee Fellows,52.5199903,13.3887842,Georgenstraße,,,16
+berlin,Refinery,52.5213186,13.3848801,Albrechtstraße 11b,Mo-Fr 08:00-18:00; Sa-Su 09:00-18:00,,15
+berlin,Les Pâtisseries de Sébastien,52.5323549,13.3969640,Invalidenstraße 157,We-Su 08:30-17:00; Mo-Tu off,,14
+berlin,Cafelix,52.5355282,13.4266165,Winsstraße 47,Mo-Sa 08:30-18:00; Su 10:30-18:00,https://cafelix.de/,14
+berlin,Burak Künefe,52.5391912,13.3959123,Brunnenstraße 56,Mo-Su 10:00-23:00,,14
+berlin,Brammibal's Donuts,52.5396174,13.4230138,Danziger Straße 65,"Mo-Su,PH 10:00-20:00",https://www.brammibalsdonuts.com/,12
+berlin,WonderWaffel,52.5081632,13.3746722,Fontaneplatz,,,12
+berlin,Tudo,52.5213767,13.4096608,Panoramastraße,Mo 11:00-21:00; Tu-Su 11:00-22:00,https://tudo.berlin/,12
+munich,Kreutzkamm,48.1406672,11.5693884,Pacellistraße 5,Mo-Fr 08:00-18:00; Sa 10:00-18:00,https://kreutzkamm.de/unsere-cafes/cafe-pacellistrasse-muenchen/,32
+munich,Kaffeerösterei Viktualienmarkt,48.1346460,11.5762555,Viktualienmarkt,Mo-Sa 08:00-18:00,https://www.kaffee-muenchen.de,27
+munich,Lost Weekend,48.1491212,11.5796565,Schellingstraße 3,"Mo-Fr 08:00-20:00; Sa 10:00-20:00; Su, PH 12:00-18:00",https://lostweekend.de/,25
+munich,Coffee Fellows,48.1372795,11.5611616,Schillerstraße 17,"Mo-Fr 07:00-20:30; PH,Sa,Su 07:00-21:00",https://www.coffee-fellows.com/locations/muenchen-schillerstrasse,21
+munich,A Little lost,48.1421862,11.5588670,Lämmerstraße 6,Fr-Su 08:00-17:00; Mo-Th 08:00-15:00,https://alittlelost.de/,17
+munich,EspressoBar by BalanDeli,48.1426312,11.5744337,Brienner Straße 11,Mo-Fr 08:00-15:00,https://www.balan-deli.com/espressobar/,17
+munich,Kencho Matcha,48.1497945,11.5773003,Schellingstraße 15,"Tu-Su,PH 12:00-20:00",,17
+munich,Bohne & Malz,48.1377635,11.5659300,Sonnenstraße 11,"Th-Sa 09:00-01:00; Mo-We, Su 09:00-00:00",https://www.bohneundmalz.de/,16
+munich,Mr. Box Tea,48.1380055,11.5654079,Sonnenstraße,Mo-Sa 11:30-20:00; Su 12:00-20:00,,14
+munich,Billy’s,48.1515986,11.5810564,Adalbertstraße 6,"Mo-Fr 08:00-18:30; Sa,Su,PH off",http://billyskiosk.de/,14
+munich,Maelu,48.1410130,11.5767664,Theatinerstraße 32,"Mo,Sa 10:30-19:00; Tu-Fr 09:00-19:00; Su 12:00-18:00",https://maelu.de/,13
+munich,Baresta,48.1485493,11.5619682,Augustenstraße 43,Mo-Fr 08:30-19:00; Sa 09:30-16:00,,12
+munich,»Zum Stiftl« Stehausschank,48.1347609,11.5744401,Prälat-Zistl-Straße 12,Mo off; Tu-Fr 10:00-22:00; Sa 09:00-22:00; Su 09:00-18:00,https://www.zum-stiftl.de/restaurant/am-viktualienmarkt/,12
+munich,Nachhoelzer,48.1483552,11.5677506,Arcisstraße 21,"Mo-Fr 10:00-18:00 ""Nur für TUM Mitglieder""",https://www.personalvertretungen.tum.de/prm/aktuelles/singleview-prm-aktuelles/article/cafe-nachhoelzer,11
+vienna,"ausnahmsweise - Café for vegan, gluten-free cakes",48.1941938,16.3514547,Hofmühlgasse 18,Tu-Sa 12:00-18:30,https://www.ausnahmsweise.at/,31
+vienna,Weltcafé,48.2166400,16.3571268,Schwarzspanierstraße 15,"Mo-Fr 08:00-22:00; Sa,Su 09:00-22:00",https://www.weltcafe.at/,26
+vienna,Aida,48.2152733,16.3492624,Alser Straße,Mo-Su 08:00-17:00,https://aida.at/,20
+vienna,Aida,48.2151423,16.3615646,Kolingasse 2,Mo-Su 08:00-20:00,https://aida.at/,19
+vienna,Café Schäffin,48.1936250,16.3631852,Schäffergasse 22,Tu-Sa 14:00-22:00,https://www.schaeffin.at/,17
+vienna,Coffee and Beard,48.2231767,16.3521034,Währinger Straße 66,"Mo-Fr 08:00-17:00; Sa,Su,PH 09:00-16:00",,15
+vienna,Kafe‘de.,48.2176907,16.3618479,Liechtensteinstraße 15,Mo-Fr 10:00-21:00,,15
+vienna,Kurkonditorei Oberlaa,48.2067216,16.3707002,Neuer Markt 16,Mo-Su 08:00-20:00,https://oberlaa-wien.at/standorte/standort-neuer-markt/,15
+vienna,el café,48.2252413,16.3556705,Alserbachstraße 3,Mo-Fr 09:00-18:00; Sa 09:00-14:00,https://www.elcafe.at/,14
+vienna,Kafana Coffee & Roastery,48.2195151,16.3880315,Heinestraße 35,Mo-Fr 08:00-16:00; Sa 09:00-14:00,https://www.kafana-coffee.at/,12
+vienna,Kaffee Kunze,48.2089787,16.3546334,Auerspergstraße 19,"Tu,We 10:00-01:00, Th-Sa 10:00-02:00, Su 10:00-22:00; Mo off",https://kaffeekunze.at,11
+vienna,Lightsout,48.2098468,16.3479740,Josefstädter Straße 42,,,10
+vienna,Café Français,48.2157817,16.3609701,Währinger Straße 6-8,"Mo-Sa 09:00-23:00, Su, PH 09:00-22:00",https://www.cafefrancais.at/,10
+vienna,Café im Naturhistorischen Museum,48.2051316,16.3601057,Burgring 7,,,9
+innsbruck,Treibhaus,47.2675787,11.3963689,Angerzellgasse 8,Mo-Su 16:00-01:00,https://www.treibhaus.at/das-haus/cafe-weiberwirtschaft,17
+innsbruck,Der Bäcker Ruetz,47.2626500,11.4106059,Roseggerstraße 2,"Mo-Sa 06:30-18:30; Su, PH 07:00-18:00",https://www.ruetz.at/baeckereien/standorte/pradl_innsbruck_tirol,16
+innsbruck,Karaffu,47.2614245,11.3953281,Leopoldstraße 9,"Mo-Tu 08:00-18:00; Th-Fr 08:00-18:00; Sa,Su 09:00-18:00; We off",,16
+innsbruck,Café Cappuccino,47.2664711,11.4043665,Museumstraße 38,Mo-We 08:00-19:00; Th-Fr 08:00-20:00; Sa 08:00-18:00,,15
+innsbruck,Domcafe,47.2690808,11.3934660,Pfarrgasse 3,11:00-01:00,https://www.domcafe.at/,15
+innsbruck,The Cookie Club,47.2663213,11.4041666,Museumstraße 38,,,13
+innsbruck,Coffeekult,47.2586576,11.3797470,Innrain 98,Mo-Th 07:30-16:00; Fr 07:30-13:00; PH off,https://www.coffeekult.com/filialen/,13
+innsbruck,Toscana,47.2659476,11.3913831,Adolf-Pichler-Platz 10,"Th-Sa 18:00-01:00; Su,Mo,PH off, Tu,We 18:00-24:00",https://toscana.tirol/,11
+innsbruck,Das Brett,47.2686019,11.3898068,Mariahilfstraße 12,"Tu-Th 15:00-01:00, Fr-Su 10:00-01:00; Mo off",https://dasbrett.bar/,11
+innsbruck,Café Kreid,47.2654149,11.3982603,Meinhardstraße 16,Mo-Tu 11:00-15:00; We-Fr 11:00-23:00,https://www.cafekreid.at/,10
+innsbruck,Konditorei Ritzer,47.2754022,11.4054487,Claudiaplatz 1,Mo-Fr 09:00-18:00,https://www.konditorei-ritzer.com/,9
+innsbruck,Café Royal,47.2620315,11.3910950,Andreas-Hofer-Straße 2-4,Mo-Fr 07:30-23:00; PH off,https://www.cafe-royal-bar.at,8
+innsbruck,Café Konditorei Großgasteiger,47.2711115,11.3861861,Schneeburggasse 3,Tu-Fr 09:00-19:00; Sa 09:00-14:00; Su 09:00-17:00; Mo off,,7
+innsbruck,Cat's Saftladen,47.2667246,11.3985250,Museumstraße 26,Mo-Fr 07:00-16:00,http://www.cat-s.cc,7
+salzburg,Ratio Coffee,47.8044078,13.0490025,Linzer Gasse 72a,"Mo-Su,PH 08:00-18:00",https://ratiocoffee.at/,35
+salzburg,Herr Leopold,47.7990800,13.0436371,Wiener-Philharmoniker-Gasse 1,"Mo-Fr 08:00-19:00; Sa 08:00-20:00; Su,PH 09:00-18:00",http://herr-leopold.com,32
+salzburg,Cafe Bazar,47.8018642,13.0438317,Schwarzstraße 3,Mo-Sa 07:30-19:30; Su 09:00-18:00,https://www.cafe-bazar.at/,26
+salzburg,RealiTea,47.8064204,13.0541169,Schallmooser Hauptstraße 31,Mo-Th 09:30-17:30; Fr-Sa 09:30-19:00,https://realitea.at/,21
+salzburg,Cafe Habakuk,47.8029492,13.0464463,Linzer Gasse 26,Mo-Th 07:00-19:00; Fr 07:00-20:00; Sa 07:00-18:00,https://www.cafe-habakuk.at,18
+salzburg,The Heart of Joy Cafe,47.8071742,13.0428601,Franz-Josef-Straße 3,Mo-Th 08:00-19:00; Fr-Su 08:00-20:30,https://www.heartofjoy.at/,18
+salzburg,Two Seasons,47.7983250,13.0600436,Hermann-Bahr-Promenade 2,Mo-Fr 14:00-22:00; Sa-Su 10:00-22:00,https://www.twoseasons.at/,18
+salzburg,Lieblingsplatz,47.8034633,13.0469531,Linzer Gasse 33,Mo-Sa 08:00-17:00; Su off,,18
+salzburg,Coffeehouse,47.8042677,13.0467221,Linzer Gasse 39,Mo-Sa 08:30-21:00,https://www.coffee-house.at/,14
+salzburg,220Grad Nonntal,47.7956311,13.0525031,Nonntaler Hauptstraße 9A,Tu-Fr 09:00-19:00; Sa 09:00-18:00,https://www.220grad.com,14
+salzburg,Science Cafè,47.8016608,13.0392889,Museumsplatz 5,Mo-Su 08:30-17:00,https://science-cafe.at/,13
+salzburg,Café Tomaselli,47.7992203,13.0448825,Alter Markt 9,Mo-Sa 07:00-19:00; Su 08:00-19:00,https://tomaselli.at/,12
+salzburg,San Marco,47.8032841,13.0442477,5,Tu-Sa 08:00-00:00,https://cafesanmarco.at/,11
+salzburg,MUS.Cafè Museum,47.7986175,13.0475043,Mozartplatz 1,Mo-We 08:30-19:00; Th-Su 08:30-21:00,https://www.cafemus.at/,11
+prague,Pražírna,50.0749008,14.4313294,Lublaňská 676/50,Mo-Fr 08:00-22:00; Sa 12:00-20:00,https://www.kavarnaprazirna.cz/,24
+prague,Happy Bean bistro & café,50.0786677,14.4505407,Laubova 1659/2,09:00-22:00,http://happybean.cz,18
+prague,Costa,50.0832105,14.4354209,Wilsonova,Mo-Su 06:00-22:00,,16
+prague,Kafé Kaple,50.0770841,14.4174530,Na Zbořenci 275/10,Mo-Sa 14:00-20:00; Su off,https://www.praguelocals.eu/kafekaple/,16
+prague,One Sip Coffee,50.0913069,14.4254402,Haštalská 755/15,Mo-Fr 09:00-18:00; Su 10:00-17:00,https://www.onesip.coffee,14
+prague,Marthy's kitchen,50.0740740,14.4396648,Francouzská 13,Mo-Sa 08:30-21:00; Su 08:30-18:00,https://www.marthyskitchen.cz/,14
+prague,Mezi Srnky,50.0758576,14.4403779,Sázavská 19,closed,https://www.srnky.cz/en/sazavska,14
+prague,CAMP Café,50.0729850,14.4178076,Na Slovanech,Tu-Su 09:00-21:00,https://praha.camp/en/plan-your-visit#cafe-study-room-bookstore,13
+prague,Trdlokafe,50.0870860,14.4249967,Celetná,"Su-Th 10:00-22:30; Fr,Sa 09:30-23:30",,13
+prague,Lavazza,50.0908381,14.4176731,Břehová 6,,,11
+prague,specialty coffee,50.0759609,14.4378440,Slezská 1357/1,Mo-Su 08:00-20:00,,9
+prague,Koi Tea,50.0910647,14.4396238,Sokolovská,,,8
+prague,Pelmeňárna,50.0766719,14.4243114,Štěpánská 538/11,Mo-Su 10:00-22:00,,8
+prague,Vanity,50.0905790,14.4269076,Dlouhá 48,,,7
+budapest,Coffeetuned,47.5076350,19.0585044,Jókai utca 24,Mo-Fr 07:30-18:00; Sa-Su 09:00-18:00,,32
+budapest,Mon Chéri,47.4951623,19.0591048,Károly körút 12,Mo-Su 07:00-23:00,,30
+budapest,Szamos Gourmet Ház,47.4958257,19.0505548,Deák Ferenc utca 3-5,Mo-Su 10:00-20:00,https://www.szamos.hu/uzletek/szamos-gourmet-haz,23
+budapest,Anna Café,47.4876558,19.0577919,Fővám tér 6,08:30-18:00,https://www.annacafe.hu/fovam-ter/,15
+budapest,kv,47.4938584,19.0666785,Vas utca 12,Mo-Th 07:30-18:30; Fr 07:30-22:00; Sa 09:00-22:00; Su off,,15
+budapest,Átrium Bisztró,47.5108846,19.0310186,Margit körút 55,,,15
+budapest,Három Szerb Kávéház,47.4890217,19.0572171,Szerb utca 3,"Tu-Th 08:00-22:00; Fr,Sa 08:00-00:00",http://haromszerb.josz.org/,13
+budapest,Cafe Frei,47.5087410,19.0263841,Lövőház utca 1-5,,,11
+budapest,NaCha Bubble Tea,47.4887226,19.0579744,Veres Pálné utca 33,Mo-Su 11:00-18:00,https://nacha-bubble-tea.business.site/,11
+budapest,Green House Cafe Brunch & Bar,47.5051687,19.0552231,Bajcsy-Zsilinszky út 35,08:30-22:00,,10
+budapest,Arch&Beans Coffee Works Astoria,47.4944483,19.0613587,Rákóczi út 5,Mo-Fr 08:00-18:00; Sa 09:00-18:00; Su 09:00-17:00,https://archandbeans.com,10
+budapest,Budai Pékség és Speciality Kávézó,47.5115771,19.0304838,Keleti Károly utca 10,,,9
+budapest,Edison&Jupiter,47.4970105,19.0498503,Dorottya utca 1,Mo-Su 09:00-18:00,,7
+budapest,Queen Bee,47.4910336,19.0532097,Irányi utca 5,Mo-Fr 08:00-16:30,,7
+krakow,BRIO Coffee & Pastries,50.0674126,19.9147443,Czarnowiejska 84,Mo-Fr 08:30-18:00; Sa 10:00-14:00; Su 11:00-16:00,https://briocafe.pl/,16
+krakow,Stop Cafe,50.0774026,19.9477227,Kamienna 18,24/7,,14
+krakow,PiCaffè,50.0668479,19.9628015,Kielecka 5,"Mo-Fr 07:30-17:30, Sa-Su 09:00-15:30",,14
+krakow,Urban Coffee,50.0712974,19.9267228,Łobzowska,Mo-Sa 08:00-20:00; Su 09:00-20:00,,13
+krakow,Figle,50.0541816,19.9640301,Profesora Marka Stachowskiego 4,09:00-20:00,,13
+krakow,Café Feliz,50.0714052,19.9248962,Plac Teodora Axentowicza,Mo-Fr 08:00-18:00; Sa-Su 09:00-17:00,,12
+krakow,B.O.H.O. Coffee&Bar,50.0605857,19.9395521,Stolarska 6,"Mo-Th 10:00-00:00; Fr, Sa 10:00-02:00; Su 10:00-00:00",,12
+krakow,The only one,50.0621766,19.9409371,Szpitalna 7,Mo-Su 09:00-19:00,,11
+krakow,Pijalnia Czekolady E. Wedel,50.0622592,19.9388283,46,Mo-Su 11:00-19:00,,9
+krakow,Camelot Lulu,50.0630342,19.9387195,Świętego Tomasza 13,Mo-Su 09:00-00:00,https://camelotlulu.pl/,8
+krakow,Zielony Talerz,50.0504798,19.9418968,Beera Meiselsa 3,Mo-Su 09:00-19:00,,6
+krakow,Megiddo,50.0517364,19.9464875,Izaaka,,https://www.instagram.com/megiddo.cafe.bakery/,5
+krakow,Kaffe Bageri Stockholm,50.0677296,19.9339082,Łobzowska 17,Mo-Th 07:30-20:00; Sa 09:00-21:00; Su 09:00-18:00; Fr 07:30-21:00,https://www.facebook.com/kaffestockholm/,5
+krakow,Cytat Café,50.0670734,19.9206728,Czarnowiejska 51,Mo-Su 07:30-07:00,,4
+zakopane,Costa,49.2947680,19.9518101,Krupówki,Mo-Sa 08:00-20:00; Su 09:00-20:00,,12
+zakopane,Samanta,49.3001507,19.9544544,Słoneczna 1a,Mo-Su 07:30-19:00,,8
+zakopane,STRH Café & Gallery,49.2960540,19.9492713,Krupówki 4a,"Tu 10:00-23:00; PH,We-Fr,Su,Mo 08:30-23:00; Sa 08:30-24:00",http://strh.pl,7
+zakopane,Cukiernia Góralska Tradycja,49.2949608,19.9544337,Krupówki,"Mo-Th 10:00-21:00; Fr,Sa 10:00-22:00; Su 10:00-20:00",,5
+zakopane,Aroma Tea,49.2988426,19.9597509,Tadeusza Kościuszki,Mo-Su 10:00-22:00,,5
+zakopane,Góralskie Praliny,49.2963244,19.9490728,Krupówki 2,Mo-Su 08:00-22:00,https://goralskiepraliny.pl,5
+zakopane,Żarneccy,49.2922187,19.9581304,Krupówki,Mo-Fr 09:00-22:00; Sa 09:00-23:00; Su 09:00-22:00,http://zarneccy.pl,4
+zakopane,Caffe Piano,49.2925778,19.9576691,Krupówki,Mo-Su 15:00-24:00,,2
+zakopane,Gabi,49.2899500,19.9628336,Seweryna Goszczyńskiego,Mo-Su 10:00-21:30,,2
+zakopane,Cafe Tygodnika Podhalańskiego,49.2955963,19.9529633,Aleja 3 Maja,,,1
+zakopane,Legenda Nietoperza,49.2929539,19.9565630,Krupówki,,,1
+zakopane,Samanta,49.3047327,19.9590038,Chramcówki 4,,,0
+copenhagen,Joe & The Juice,55.6754814,12.5659621,Vesterbrogade,,https://www.joejuice.com/stores/denmark-sjaelland/axel-towers/,30
+copenhagen,Joe & The Juice,55.6831401,12.5726195,Frederiksborggade,Mo-Th 07:00-19:00; Sa 09:00-18:00; Su 11:00-17:00; Dec 24 off; Dec 31 off,https://www.joejuice.com/stores/,23
+copenhagen,Dallas Coffee,55.6981334,12.5792287,Slagelsegade,Th 08:00-14:00; Mo-We 08:00-16:00; Fr 09:00-14:00,https://www.dallascph.dk/,21
+copenhagen,Espresso House Scandic Spectrum,55.6691410,12.5728620,Mitchellsgade,07:00-19:00; Sa-Su 08:00-19:00,https://dk.espressohouse.com/find-os/scandic-spectrum,21
+copenhagen,Bastard Cafe,55.6764713,12.5749848,Magstræde,,https://bastardcafe.dk/,19
+copenhagen,Sidecar,55.6871096,12.5492778,Skyttegade,Mo-Fr 08:00-16:00; Sa-Su 09:00-16:00,https://www.sidecarnoerrebro.dk/,17
+copenhagen,Ø12 Coffee and Eatery,55.6901231,12.5752304,Øster Farimagsgade,"07:00-24:00, Su 08:00-24:00, Fr 07:00-02:00, Sa 08:00-02:00",https://www.12cph.dk/,16
+copenhagen,Cafe Blå Time,55.6826376,12.5864454,Store Kongensgade,08:00-23:00,http://www.cafeblaatime.dk/,14
+copenhagen,Nude Coffee,55.6843662,12.5875338,Store Kongensgade,We-Fr 10:00-18:00;Sa-Su 10:00-17:00,https://nudecoffee.dk/,14
+copenhagen,Konditori La Glace,55.6785929,12.5736372,Skoubogade,Mo-Fr 08:30-18:00; Sa 09:00-18:00; Su 10:00-18:00,https://laglace.dk/en/,13
+copenhagen,Original Coffee Jorcks Passage,55.6787842,12.5743867,Jorcks Passage,"Mo-Fr 07:30-17:00; Sa,Su 09:00-17:00",,13
+copenhagen,Coffee Industry Sweden Ströget,55.6775064,12.5714577,Frederiksberggade,,,12
+copenhagen,BRÆT - Board Games & Brews,55.6922576,12.5447623,Jægersborggade,We-Th 10:00-22:00;Fr-Sa 10:00-23:00;Su 10:00-18:00;Mo-Tu off,https://www.braetcafe.dk/,10
+copenhagen,Kaffe,55.6691207,12.5526474,Istedgade,Mo-Fr 08:00-22:00;Sa-Su 09:00-22:00,,10
+stockholm,Espresso House,59.3312549,18.0597012,Klarabergsgatan,Mo-Fr 07:00-19:00; Sa-Su 09:00-18:00,,23
+stockholm,Balue,59.3110403,18.0969385,Nackagatan,We-Su 12:00-18:00,,22
+stockholm,Mahalo,59.3177165,18.0542910,Hornsgatan 61,Mo-Fr 08:00-19:00; Sa-Su 09:00-17:00,https://www.mahalosthlm.se/,22
+stockholm,Cafe Schweizer,59.3261483,18.0688560,Västerlånggatan,Mo-Su 07:00-20:00,https://schweizer.se,20
+stockholm,Joe & The Juice,59.3350335,18.0679001,Regeringsgatan,Mo-Fr 08:00-19:00; Sa 10:00-17:00; Su 11:00-17:00,https://www.joejuice.com/store/d580e7e6-54fb-4ecb-ad7f-c62a2bd4293b,20
+stockholm,Pascal Kaffebar,59.3368885,18.0737449,Humlegårdsgatan,Mo-Fr 07:30-18:00; Sa 09:00-18:00; Su 09:00-17:00,https://www.cafepascal.se/,20
+stockholm,Pascal,59.3120889,18.0789422,Skånegatan,"Mo-Fr 07:00-18:00; Sa,Su 08:00-17:00",https://cafepascal.se/,19
+stockholm,Volca Coffee Roaster,59.3286234,18.0466801,Hantverkargatan,Mo-Fr 10:30-17:00; Sa-Su 10:00-17:30,https://volcacoffee.se/,19
+stockholm,Espresso House,59.3139896,18.0732204,Götgatan,Mo-Fr 08:00-19:00; Sa-Su 09:00-19:00,https://espressohouse.com/,19
+stockholm,Lusknäppen,59.3292565,18.0931157,Galärvarvsvägen,,,18
+stockholm,Espresso House,59.3302858,18.0562195,Nils Ericsons Plan,Mo-Fr 06:00-19:00; Sa 06:00-18:00; Su 06:00-19:00,,18
+stockholm,Vete-Katten,59.3341120,18.0583460,Kungsgatan 55,Mo-Fr 07:30-20:00; Sa-Su 09:00-19:00,https://vetekatten.se/,17
+stockholm,Cafe Blom,59.3258644,18.0852630,Slupskjulsvägen,"Tu-Th 11:00-17:00; Fr 11:00-19:00; Sa,Su 11:00-17:00",http://www.cafeblom.se/,17
+stockholm,Fosch Artisan Pâtisserie,59.3445168,18.0836887,Löjtnantsgatan 8,Mo-Fr 07:30-18:00; Sa 08:00-17:00; Su 09:00-17:00,https://www.fosch.se/,17
+tromso,Tøllefsen,69.6476509,18.9539854,Strandskillet,,https://www.tollefsenhjornet.no/,22
+tromso,Risø Kaffebar,69.6495463,18.9580892,Fredrik Langes gate,Mo-Fr 08:00-16:00; Sa 10:00-16:00,https://www.risoe-mk.no/,20
+tromso,Smørtorget Kaffe & Mat,69.6494370,18.9594815,Fredrik Langes gate,Mo-Fr 08:00-18:00; Sa 10:00-18:00; Su 11:00-18:00,https://www.smortorget.no,16
+tromso,Kaffebønna,69.6467059,18.9587605,Prostneset torg,,,14
+tromso,Svermeri Kafé,69.6527580,18.9600300,Bispegata,Mo-Sa 10:00-17:00; Su 11:00-17:00,,13
+tromso,Fint,69.6521882,18.9605697,Søndre Tollbodgate,"Mo-Th 10:00-16:00, Fr,Sa 10:00-17:00, Su 10:00-24:00",https://www.finttromso.no,12
+tromso,Risø mat & kaffebar,69.6479650,18.9558650,Strandgata,Mo-Fr 08:00-18:00; Sa 09:00-17:00,https://www.risoe-mk.no/,11
+tromso,Café Sånn,69.6512844,18.9562072,Grønnegata,Mo-Tu 11:00-00:30; We-Th 11:00-01:30; Fr 11:00-02:30; Sa 12:00-02:30; Su 12:30-22:30,https://www.cafesann.no/,11
+tromso,Jordbærpikene Nerstranda,69.6464847,18.9542892,Strandgata,Mo-Fr 09:00-20:00; Sa 10:00-18:00,https://www.jordbarpikene.no/,11
+tromso,Bårstua 1840,69.6530685,18.9641283,Vollgrava,,http://cafe.barstua.no/,9
+tromso,Aunegården,69.6503213,18.9579538,Sjøgata,Mo-Su 11:00-22:00,,9
+tromso,Kafe Kringla,69.6513872,18.9531733,Parkgata,,,7
+tromso,Nice to meet U.,69.6520748,18.9583609,Skanckesmuget,Mo-Sa 12:00-19:00; Su 13:00-19:00,https://www.nicetomeetu.no,6
+tromso,Skarven Kro,69.6469654,18.9566180,Kaigata,Mo-Su 11:30+,https://skarven.no/restauranter/skarven-kro/,6
+reykjavik,Reykjavík Roasters,64.1435650,-21.9266150,Kárastígur 1,Mo-Fr 08:30-17:00; Sa 09:00-17:00; Su 10:00-17:00,https://reykjavikroasters.is/,29
+reykjavik,Plantan Kaffihús,64.1425393,-21.9205199,Njálsgata,Tu-Fr 08:00-17:00; Sa-Su 09:00-17:00,https://www.plantankaffihus.is/,26
+reykjavik,Kaffifélagið,64.1457740,-21.9323820,Skólavörðustígur,Mo-Fr 07:30-18:00; Sa 10:00-16:00,,20
+reykjavik,Te & Kaffi,64.1439696,-21.9199860,Laugavegur 77,Mo-Fr 09:00-22:00; Sa-Su 10:00-22:00,https://www.teogkaffi.is/products/laugavegur-77,18
+reykjavik,Joe & The Juice,64.1483994,-21.9375687,Kolagata 2,"Mo-Fr 08:00-20:00; Sa,Su 09:00-19:00",,17
+reykjavik,Te & Kaffi,64.1455364,-21.9280781,Laugavegur 27,"Mo-Fr 08:00-18:00; Sa,Su 10:00-18:00",,17
+reykjavik,Te & Kaffi,64.1452550,-21.9309590,Skólavörðustígur 11,,,17
+reykjavik,Iða,64.1489442,-21.9414711,Vesturgata 2a,Mo-Fr 08:00-22:00; Sa-Su 10:00-22:00,http://ida.is/,17
+reykjavik,Te & Kaffi,64.1477029,-21.9364041,Hafnarstræti 20,Mo-Fr 08:00-18:00; Sa-Su 10:00-18:00,https://www.teogkaffi.is,15
+reykjavik,Reykjavík Roasters,64.1408903,-21.9283174,Freyjugata 41,Mo-Fr 08:30-17:00; Sa 09:00-17:00; Su 10:00-17:00,https://reykjavikroasters.is,14
+reykjavik,Mokka,64.1460250,-21.9323548,Skólavörðustígur,Mo-Su 08:00-18:30,https://mokka.is,14
+reykjavik,Barber Bistro Bar,64.1440632,-21.9212689,Laugavegur 66-68,Su-Th 11:30-22:00; Fr-Sa 11:30-23:00,http://www.barberbistro.is,13
+reykjavik,The Laundromat Cafe,64.1478478,-21.9395520,Austurstræti 9,Mo-We 09:00-21:00; Th-Fr 09:00-22:00; Sa 10:00-22:00; Su 10:00-18:00,https://www.thelaundromatcafe.is/,10
+reykjavik,Hygge Coffee and Bakery,64.1440751,-21.9189406,Barónsstígur 6,Mo-Su 08:00-17:00,https://www.hyggebakery.is/,10
+rovaniemi,Coffee House,66.5021212,25.7308412,Maakuntakatu 30,Mo-Fr 08:00-20:00; Sa 10:00-20:00; Su 11:00-20:00,,17
+rovaniemi,Espresso House,66.5022708,25.7301548,Koskikatu,,,13
+rovaniemi,Hostel Cafe Koti,66.5012052,25.7338592,Valtakatu 21,Mo-Fr 07:00-18:00; Sa 08:00-18:00; Su 08:00-11:00,https://hostelcafekoti.fi/kahvila,11
+rovaniemi,Karkiainen,66.5022751,25.7225168,Valtatie 4,Mo-Fr 08:00-19:00; Sa 10:00-17:00; Su 12:00-16:00,,11
+rovaniemi,Arnold's,66.5030353,25.7251190,Koskikatu 25,,,9
+rovaniemi,Robert's Coffee,66.5026504,25.7315099,Koskikatu 14-16,Mo-Sa 09:00-19:00,,5
+rovaniemi,Konditoria Kahvila Antinkaapo,66.4996829,25.7263070,Rovakatu,Mo-Fr 07:30-17:00,https://www.antinkaapo.com,4
+rovaniemi,Cafe Picnic,66.5027851,25.7226030,Koskikatu 27B,,https://www.picnic.fi,3
+rovaniemi,Korundi Cafe,66.5006351,25.7182239,Lapinkävijäntie 4,Tu-Su 11:00-15:00,,2
+rovaniemi,Alvari,66.4983046,25.7047619,Ratakatu 3,,,2
+rovaniemi,Arktikum Café,66.5076331,25.7254639,Pohjoisranta 4,,,2
+rovaniemi,Neste Rovaniemi Erottaja,66.5001613,25.7174361,Valtatie 4,,https://www.neste-erottaja.fi/,2
+rovaniemi,Naava Café,66.5046337,25.7342661,Pirkkakatu 1,Mo-Su 12:00-20:00,https://www.naava-adventures.fi/,2
+rovaniemi,Cafe Rovaniemi,66.5017867,25.7278983,Rovakatu 26,,,0
+istanbul,Mado,41.0299165,28.9753553,İstiklal caddesi 170A,Mo-Su 07:30-01:00,https://mado.com.tr/,21
+istanbul,Türkistan Kültür Evi - Kitap & Kahve,41.0130915,28.9582580,Dede Efendi Caddesi No: 4,11:00-21:00,https://www.dtv.org.tr,18
+istanbul,Özsüt,41.0285260,28.9746266,İstiklal caddesi,,,13
+istanbul,Coffee 4,41.0091248,28.9752336,Molla Fenari Sokağı,Su-Fr 07:00-24:00,,12
+istanbul,Beltaş Cafe and Restaurant,41.0140481,28.9806118,Gülhane Parkı Sokağı,,,11
+istanbul,Kahve Dünyası,41.0273970,28.9857675,Meclis-i Mebusan Caddesi L2,,,11
+istanbul,Gardenia Bistro Restaurant,41.0031653,28.9713618,Küçükayasofya Medresesi Sokağı 22,,,10
+istanbul,Posa Coffee Roastery,41.0252134,28.9576996,Aralık Sokağı 1,Mo-Su 10:00-19:00,,9
+istanbul,Tünel Cafe,41.0279973,28.9739603,Tramvay Sokağı,,,7
+istanbul,Mivan,41.0062707,28.9694298,Piyer Loti Caddesi 34,Mo-Su 08:00-23:00,http://mivan-restaurant-cafe.bisiness.site,7
+istanbul,Sebil Cafe,41.0074984,28.9796339,Ayasofya Meydanı,,,6
+istanbul,Galata Sahil Cafe,41.0243670,28.9691124,Yelkenciler Caddesi,,,4
+istanbul,Derviş Cafe,41.0065967,28.9784322,Dalbastı Sokağı,,,3
+istanbul,Husnu Ala Cafe,41.0179229,28.9651108,Hayriye Hanım Sokağı 12,Mo-Su 10:00-24:00,http://www.husnuala.com,3
+antalya,MackBear coffee co,36.8804892,30.6676113,Cinema Alley,,,18
+antalya,Yemen Kahvesi,36.8800600,30.6668663,Cinema Alley,Mo-Su 08:00-02:00,,12
+antalya,Droopy Cafe,36.8817670,30.7059327,Tabakhane Sokak,,,11
+antalya,Coffee's,36.8814306,30.6693169,Roman track,Mo-Su 08:00-00:00,,6
+antalya,Aci Tantuni,36.8869358,30.7081109,1250 Sokak,"""depends on season""",,4
+antalya,Chemex,36.8826859,30.6716347,Roman track,Mo-Su 08:30-00:30,https://www.chemexcoffee.com.tr/,3
+antalya,Urfa çitir lahmakun,36.8847992,30.7111434,Arık Caddesi 11/a,,https://instagram.com/citir_lahmacn,3
+antalya,Lal Cafe,36.8863424,30.7051395,Izmirli Ali Efendi Sokak,,,2
+antalya,Colombia,36.8800250,30.6667954,Cinema Alley,Mo-Su 08:30-01:30,,2
+antalya,Ev Emekleri Salonu,36.8913520,30.7040152,Milli Egemenlik Caddesi,,,2
+antalya,Tavuk,36.8805021,30.6676708,Cinema Alley,,,1
+antalya,Çankaya Simit & Kahvaltı,36.8860454,30.7108213,Hüsnü Karakaş Caddesi,,,1
+antalya,Çalışan kütüphane,36.8862272,30.7107946,Hüsnü Karakaş Caddesi,,,1
+antalya,Karadenizliler pide kebap,36.8886535,30.6891598,Turgut Reis Caddesi,,,1
+marrakech,% Arabica,31.6223956,-8.0169065,Rue Camille Gabana L07,Mo-Su 08:00-23:00,https://arabica.coffee/,22
+marrakech,Cafe Warda,31.6388110,-8.0060276,Avenue Yacoub El Mansour,,,9
+marrakech,My Kawa,31.6411864,-8.0018479,Rue Yves Saint Laurent,"Mo-Su 08:00-20:00; ""Ramadan 09:00-17:00""",https://www.16cafe.com/le-16-kawa/,6
+marrakech,Alaseel,31.6299483,-7.9837455,Rue Azbezd,,,5
+marrakech,Mama terrasse,31.6330275,-7.9894985,Rue Riad Laarous,,,5
+marrakech,Henna Cafe,31.6315920,-7.9942543,Route Sidi Abelaziz 93,11:00-20:00,http://www.hennacafemarrakech.com/,4
+marrakech,Kasbah Cafe,31.6171249,-7.9895077,Rue de la Kasbah 47,,https://kasbahcafemarrakech.com/,4
+marrakech,Foundounk Gargaa,31.6260935,-7.9910500,Rue Koutoubia 9,Su-Sa 10:00-19:00,https://instagram.com/foundouk_gargaa_marrakech,4
+marrakech,1112,31.6311490,-7.9865477,Souq Talaa,,https://1112marrakech.com/,4
+marrakech,Nespresso,31.6350123,-8.0122926,Rue de la Liberté شارع الحرية,,,3
+marrakech,Bacha Coffee Marrakech,31.6315206,-7.9925609,Route Sidi Abelaziz,Tu-Su 10:00-18:00,https://bachacoffee.com/,3
+marrakech,News,31.6268240,-8.0157242,Rue Abou Bakr Seddik,Mo-Su 08:00-00:00,,3
+marrakech,Bakchich Cafe,31.6258908,-7.9861702,Route Kennaria Dbchi,,,2
+marrakech,Kartell Kollektiv,31.6363854,-8.0095791,Rue Halab 14,"Mo-Th, Sa 09:00-19:00; Fr 15:00-19:00",https://kartell.space/,2
+essaouira,Mandala Society,31.5134601,-9.7690345,Avenue de L'Istiqlal,Mo-Su 09:30-22:30,https://www.mandalasociety.co/,11
+essaouira,Fanatic,31.5066506,-9.7646181,Boulevard Mohammed V شارع محمد الخامس,,,11
+essaouira,Café de France,31.5125649,-9.7718711,Place Moulay Hassan درب عبدالله بن ياسين,,,5
+essaouira,Pumpkin,31.5133014,-9.7693090,Avenue de L'Istiqlal,"Mo-Su,PH 08:00-22:30",,3
+essaouira,L'atelier,31.5111456,-9.7704895,Mohamed Ben Massoud,Mo-Su 10:00-18:30,,3
+essaouira,Café Grand,31.5126976,-9.7718136,Place Moulay Hassan درب عبدالله بن ياسين,,,3
+essaouira,Cafe plus,31.5009305,-9.7564282,Rue El Khemisset 322,,,2
+essaouira,salon de thé - glaces,31.4957194,-9.7524389,RN8,,,2
+essaouira,Breiz’in,31.5044603,-9.7554343,Rue Leopol Sedar Senghor,Mo-Su 10:30-21:00,,2
+essaouira,Le Murex,31.5057712,-9.7636128,Boulevard Mohammed V شارع محمد الخامس,,,2
+essaouira,Moga Style,31.5105834,-9.7658329,Avenue Lalla Aicha,Mo-Su 08:00-23:00,,1
+essaouira,"Essaouira, Snack Aljazira",31.5097750,-9.7678477,Avenue Lalla Aicha,,,1
+essaouira,Elouazzani,31.5130171,-9.7671175,Rue Mohamed El Qorry,,,1
+essaouira,Rooftop Café La Smala,31.5141271,-9.7722503,Rue de la Skala Nord زنقة السقالة,,,1
+djerba,Café Chichbagou,33.8209721,10.8534049,سوق,,,0
+djerba,Café Amour Djerbahood,33.8206334,10.8540074,سوق,,,0
+cairo,Holm Café,30.0565291,31.2226921,شارع الشيخ المرصفي,Mo-Su 08:00-22:30,https://www.holmcafe.com/,15
+cairo,La Poire,30.0463055,31.2351350,شارع عبد السلام عارف - البستان سابقا,,http://www.lapoire.me/,12
+cairo,EUGÉNIE CAFE,30.0484685,31.2347724,شارع مريت باشا 19,,,9
+cairo,Beetle,30.0525572,31.2409947,شارع شمبليون,,,9
+cairo,Caf,30.0468725,31.2340665,شارع وسيم حسن,Mo-Su 09:00-17:00,https://www.cafcafeeg.com,7
+cairo,Jarat Al-Qamar Café,30.0483176,31.2372087,شارع حسين باشا المعماري,,,7
+cairo,Groppi,30.0476018,31.2380692,,Mo-Su 07:00-01:00,,6
+cairo,omkalsoum cafe,30.0532791,31.2431897,شارع سرايا الازبكيه 2,,,6
+cairo,Al Horreya Cafe,30.0452259,31.2404598,شارع عبد السلام عارف - البستان سابقا,Mo-Su 06:00-03:00,,5
+cairo,قهوة الفلاح,30.0338764,31.2332714,شارع القصر العيني,,,3
+cairo,Opera Cafe,30.0436316,31.2225680,شارع محمود مختار,,,2
+cairo,Granita Coffee,30.0580923,31.2239410,شارع ميشيل لطف الله,Mo-Fr 07:00-23:00,,2
+cairo,مقهي جمال,30.0594687,31.2519260,شارع البرج 6,,,2
+cairo,El villa,30.0356782,31.2329075,شارع عائشه التيموريه 2,,,2
+hurghada,Alordony Cafe,27.2518655,33.8354689,شارع البحر,24/7,,18
+hurghada,Police club,27.2601756,33.8153815,شارع البحر,Mo-Su 08:00-24:00,,2
+hurghada,Geisum Beach,27.2602126,33.8217263,شارع البحر,Mo-Su 09:00-20:00,,2
+hurghada,Plan B,27.2585781,33.8256651,شارع البحر,Mo-Su 09:00-02:00,,2
+hurghada,Star Sky,27.2596600,33.8259404,شارع البحر,Mo-Su 09:00-24:00,,2
+hurghada,Layaly zaman,27.2522973,33.8307012,شارع ثريه عبد الحليم شريف,24/7,,2
+hurghada,Scorpio,27.2596594,33.8229172,شارع البحر,Mo-Su 09:00-04:00,,2
+hurghada,Red Sea Shell,27.2593891,33.8233487,شارع البحر,Mo-Su 09:00-17:00,,1
+hurghada,Tabark,27.2551765,33.8091281,شارع عمر بن الخطاب,,,1
+hurghada,Juice,27.2534697,33.8152997,شارع اللواء سليمان مظهر,,,0
+hurghada,Coffee & shisha,27.2510927,33.8145395,شارع المصالح,,,0
+hurghada,Saftbar,27.2509437,33.8201047,شارع الجامعه,,,0
+hurghada,Elzayeem,27.2529050,33.8143516,طريق النصر,,,0
+hurghada,Чайная,27.2555477,33.8092604,شارع عمر بن الخطاب,,,0
+capetown,Bootlegger Coffee Company,-33.9246113,18.4145823,Bree Street 185,Mo-Fr 07:00-15:30; Sa 08:00-14:00,https://www.bootlegger.coffee/,20
+capetown,Bootlegger Coffee Company,-33.9211911,18.4329643,Christiaan Barnard Street,,https://www.bootlegger.coffee/,19
+capetown,Bootlegger Coffee Company,-33.9279466,18.4431025,Victoria Road,,https://www.bootlegger.coffee/,19
+capetown,Rosetta Roastery Cafe,-33.9211758,18.4183600,Shortmarket Street 101,Mo-Fr 08:00-16:00; Sa 08:00-16:00; Su 08:00-14:00,https://www.rosettaroastery.com/,15
+capetown,Seattle Coffee Company,-33.9008352,18.4031964,Rothesay Place,,https://www.seattlecoffeecompany.co.za/store/the-deck-on-beach/,15
+capetown,Truth Coffee Roasting,-33.9282267,18.4227333,Buitenkant Street,,http://truthcoffee.com,14
+capetown,Cookie Co.,-33.9174319,18.4218134,Bree Street 16,Mo-Fr 07:00-16:00; Sa 09:00-16:00; Su 09:00-13:00; PH unknown,https://cookieco.co.za/,12
+capetown,NY Slice,-33.9290721,18.4117485,Kloof Street 51,,https://nyslicepizza.com,12
+capetown,Vida e Caffè,-33.9069610,18.4223166,Fish Quay Road,,,12
+capetown,Mugg & Bean,-33.9038913,18.4213090,Breakwater Lane,,,12
+capetown,Vovo Telo,-33.9052653,18.4196325,Dock Road,,,11
+capetown,Step Brothers Restaurant and Bar,-33.9064876,18.4005482,Helen Suzman Boulevard,,https://www.stepbrothers.co.za/,11
+capetown,Heaven Coffee Shop,-33.9229754,18.4196618,Burg Street 38,Mo-Sa 07:30-17:00,,11
+capetown,Origin,-33.9171760,18.4174724,Hudson Street,Mo-Fr 07:00-17:00; Sa-Su 08:00-01:00,https://www.originroasting.co.za/,11
+zanzibar,Puzzle Coffee Shop,-6.1638631,39.1871026,Suicide Alley 74,Mo-Sa 08:30-18:00,,15
+zanzibar,Zenji Garden Cafe,-6.1603247,39.1887972,Mizingani Road,,,14
+zanzibar,Meeting Point Cafe,-6.1600647,39.1893470,Mizingani Road,,,13
+zanzibar,Cafe Miwa,-6.1628208,39.1878731,Kenyatta Road,Mo-Su 10:00-22:00,,10
+zanzibar,KARAFUU COFFEE HOUSE,-6.1618056,39.1891573,Gizenga Street,Mo-Su 09:00-22:30; PH open,,5
+zanzibar,Cafe Africano,-6.1612458,39.1908226,Changa Bazaar,,,3
+zanzibar,Zenji Cafe,-6.1577144,39.1943688,Malawi Road,,http://www.zenjicafeboutique.com,3
+zanzibar,Zenji Garden Cafe,-6.1603396,39.1888039,Mizingani Road,,,3
+zanzibar,Buni Bistro,-6.1613805,39.1880618,Kenyatta Road,,,3
+zanzibar,Try Me Desert Hub & Cafe,-6.1621253,39.1988186,Mlandege Road,,,2
+zanzibar,Tangawizi Bistro,-6.1637370,39.1906181,Pigawadi Street,,,2
+zanzibar,Zenj Clove Internet Cafe,-6.1658662,39.1907963,Mtoro Road,,,1
+zanzibar,Baboo Beach Cafe,-6.1648854,39.1871714,Shangani Street,,,1
+zanzibar,Swahili Cafe,-6.1614714,39.1896871,Hurumzi Street 184-187,,https://swahilicoffee.co.tz/,1
+mauritius,Artisan Cafe,-20.1616740,57.5008592,Rue John Kennedy,,,10
+mauritius,Artisan,-20.1611944,57.4994611,Umbrella Square,,,9
+mauritius,Patisserie Financier;Yoga Plus Centre,-20.1653259,57.4962506,Volcy Pougnet Street,,,2
+mauritius,Eclair Cafe,-20.1629611,57.5063125,Rue du Dr Eugène Laurent,,,1
+mauritius,Parliament Cafe,-20.1635263,57.5032919,Rue de l'Intendance,,,1
+mauritius,Café du Vieux Conseil,-20.1642058,57.5037526,Rue du Vieux Conseil,,,1
+mauritius,Motorbike Cafe,-20.1658143,57.4903322,Rue Brabant,,,0
+mauritius,Grase Cafe,-20.1599349,57.5043370,Rue de la Reine,,,0
+mauritius,Sandwich Cafe,-20.1645659,57.5047293,Maillard Street,,,0
+mauritius,Cuppa Bubble Tea,-20.1609260,57.5007424,Autoroute Port-Louis - Nord,,,0
+mauritius,Meme Gormet,-20.1574626,57.5068859,Rue David,,,0
+mauritius,mammamia che Gelato,-20.1609993,57.4981941,Umbrella Square,,,0
+mauritius,Arabia,-20.1609423,57.4982213,Umbrella Square,,,0
+mauritius,Café Lux,-20.1612196,57.4990042,Umbrella Square,,,0
+dubai,Fuze Caffe,25.1834721,55.2553674,مشي القناة,Mo-Su,,20
+dubai,Sugar Bae,25.2130021,55.2486209,شارع جميرا,"Mo-Su,PH 08:00-23:59",,19
+dubai,La Marzocco Middle East,25.2136463,55.2758804,شارع الشيخ زايد 80,Mo-Fr 09:00-17:00; Sa-Su off,https://www.lamarzocco.com/ae/en/,15
+dubai,Ijaza Cafeteria,25.2130157,55.2486338,شارع جميرا,"Mo-Su,PH 08:00-23:59",https://www.alijaza.ae,15
+dubai,Le Pain Quotidien,25.2108639,55.2760265,شارع الشيخ زايد,,,14
+dubai,The Café,25.1845535,55.2549541,مشي القناة,,,14
+dubai,Black Sheep Coffee,25.1853303,55.2681136,شارع الخليج التجاري 1,,https://blacksheepcoffee.me/blogs/locations/peninsula-three,14
+dubai,Arabica,25.2119093,55.2744926,شارع الشيخ زايد,,,12
+dubai,Home Bakery,25.2070377,55.2541676,شارع الوصل,Su-Th 07:00-24:00,https://homebakery.ae,12
+dubai,Kabab Al Bastakiah,25.1848757,55.2447647,شارع الحديقة,Mo-Su 10:00-12:00,,12
+dubai,Hakoora Cafe Difc,25.2037416,55.2754270,شارع العملات,,,11
+dubai,THE KAF - DOWNTOWN,25.1958809,55.2694417,شارع الشيخ محمد بن راشد,8am - 11pm all day,https://thekafdubai.com,11
+dubai,Kriskos,25.1996603,55.2734789,Metro Link,,,10
+dubai,The Health Spot Cafe,25.1850197,55.2652917,مشي القناة,07:30-19:30,,9
+tokyo,Eclectic cafe ERIC ROSE,35.6677932,139.7137962,青山通り ののあおやま 1F,,https://www.ericrose.jp/,14
+tokyo,Cafe Apeach,35.6688158,139.7080027,9,Mo-Su 11:00-20:00,,14
+tokyo,スリーコンカフェ,35.6603145,139.6729277,鮫洲大山線,Mo-Su 07:00-19:00,,7
+tokyo,Masako Jazz & Coffee,35.6626109,139.6681327,一番街栄通り,,,5
+tokyo,Cat Cafe Mocha,35.6700156,139.7030290,表参道,,https://catmocha.jp/shop/harajuku/,5
+tokyo,Sedai,35.6643007,139.7030988,キャットストリート,,,3
+tokyo,Gramercy Coffee,35.6669510,139.7165232,長者丸通り,11:00-20:00,,3
+tokyo,Tee-Tee,35.6608621,139.7074699,青山通り,,,2
+tokyo,Cafe Valmuer,35.6658726,139.7095473,ロハス通り,11:00-20:00,,1
+tokyo,sorama gallary+coffee,35.6693233,139.7047236,教会通り,Tu-Sa 10:30-16:30,,1
+tokyo,Coffee Supreme,35.6655161,139.6923706,3,,,1
+tokyo,Cinnamon's,35.6667562,139.7068241,キャットストリート,,,1
+tokyo,NATURALIA,35.6941540,139.7031331,歌舞伎町東通り 1,,https://s-naturalia.com/,1
+tokyo,mipig Café Harajuku,35.6709999,139.7043136,ブラームスの小径,,,0
+kyoto,Hanafusa,35.0167972,135.7902204,丸太町通,"Mo-Su,PH 08:00-02:00",,18
+kyoto,Komeda's Coffee,35.0037928,135.7499505,四条通,Mo-Su 07:00-22:00,,17
+kyoto,喫茶工房てらまち,35.0084344,135.7481852,26,"Mo-Fr 09:00-20:00; Sa,Su 08:00-20:00",https://coffee-teramachi.ocnk.net/,14
+kyoto,Weekenders Coffee Roastery,34.9989227,135.7660790,松原通 682-7,Sa-Su 10:00-17:00,https://weekenderscoffee.com,13
+kyoto,% Arabica,34.9992097,135.7781237,八坂通,,,11
+kyoto,café KARIN,35.0044895,135.7806348,知恩院道,,,9
+kyoto,BLUEBRRY CAFE,35.0038746,135.7604489,四条通,,,2
+kyoto,Zen Café,35.0034394,135.7749583,花見小路,,,2
+kyoto,都松庵,35.0075971,135.7514272,堀川通,,,2
+kyoto,Coffee Base KANANDO,35.0041932,135.7575425,四条通,Mo-Fr 10:00-18:00; Sa-Su 11:00-18:00,,1
+kyoto,OUI. Bakery,35.0061442,135.7641838,蛸薬師通,,,1
+kyoto,JEUGIA,35.0038237,135.7609139,東洞院通,,,1
+kyoto,花ぎんかく,35.0273795,135.7950972,今出川通,,,1
+kyoto,Kogetsujaya,35.0003665,135.7807613,台所坂,,,1
+seoul,Compose Coffee,37.5776662,126.9718399,자하문로1가길,,,13
+seoul,Compose Coffee,37.5840334,126.9978430,성균관로,,,13
+seoul,Cafe Vonie,37.5604252,126.9990436,서애로1길,,,11
+seoul,Terarosa,37.5747886,126.9798449,종로1길 50,,https://www.terarosa.com/,10
+seoul,커피빈,37.5685238,126.9779879,세종대로22길,,,9
+seoul,블루보틀,37.5544219,126.9701824,한강대로 405,,,9
+seoul,오하하커피,37.5723974,126.9796317,삼봉로,,,9
+seoul,밀키프레소,37.5721259,126.9793966,종로3길,,,9
+seoul,아재커피,37.5724048,126.9794262,삼봉로,,,9
+seoul,브루다커피,37.5723591,126.9793764,삼봉로,,,9
+seoul,백미당,37.5711549,126.9787958,종로1길,,,9
+seoul,브루다,37.5717684,126.9816631,종로7길,,,9
+seoul,North Terrace Cafe,37.5769956,126.9908771,율곡로10길,,,0
+seoul,cafe maggio,37.5742419,126.9788003,종로5길,,,0
+bangkok,Café Amazon,13.7523539,100.4940640,ถนนหลักเมือง,,http://www.cafe-amazon.com/,15
+bangkok,Floral Cafe,13.7422360,100.4967460,ถนนจักรเพชร 67,Mo-So 09:00-19:00,,12
+bangkok,Mini Milk Cafe,13.7651858,100.5254180,ถนนกำแพงเพชร 5,,,10
+bangkok,Fresh Milk Coffe,13.7512487,100.5042867,ถนนมหาไชย,,,10
+bangkok,Remedy Coffee Roastery,13.7554692,100.5070979,ซอยบรมบรรพต 40,,,10
+bangkok,Estate Café,13.7696921,100.5077584,ถนนศรีอยุธยา 228,,,10
+bangkok,ใบชาอ๋องอิวกี่,13.7517177,100.4980840,ถนนตะนาว 63,,,4
+bangkok,Golden Place ท่าเตียน,13.7461603,100.4907052,ถนนท้ายวัง,,,3
+bangkok,Tao Tao,13.7523047,100.5043991,ถนนมหาไชย 208;210,,,3
+bangkok,Arelomdee,13.7591980,100.4992978,ตรอกบวรรังษี 39,Su-Th 12:00-22:00; Fr-Sa 12:00-23:00,,3
+bangkok,Cha Bo Pith,13.7482886,100.4974008,ซอยพระยาศรี 80,,,3
+bangkok,Vespa Cafe,13.7658147,100.4979314,ซอยสามเสน 3 24,,,2
+bangkok,Unbranded Cafe,13.7562725,100.4987315,ถนนตะนาว,Tu-Su 09:30-19:00,,2
+bangkok,Yeast & Yawn,13.7511592,100.5103623,ถนนบำรุงเมือง 444,,,2
+phuket,Coffee Club,7.8943703,98.2986550,ถนนราษฎร์อุทิศ 200 ปี,,,19
+phuket,The Coffee Club - Jungceylon,7.8927205,98.2984733,ถนนราษฎร์อุทิศ 200 ปี,Mo-Su 08:00-00:00,,15
+phuket,Chanjaow Coffee Bakery,7.8858561,98.3026336,ถนนนาใน,Tu-Su 07:00-18:00,,13
+phuket,The Coffee Club,7.8985883,98.2997535,ถนนราษฎร์อุทิศ 200 ปี,,,12
+phuket,The Coffee Club,7.8975446,98.2986561,ถนนสวัสดิรักษ์,,https://thecoffeeclub.co.th/,12
+phuket,Chou-Chou,7.8882067,98.2965239,ซอยบางต้นข้าว 1,Mo-Su 11:00-20:30,,11
+phuket,Sandwich Shoppe cafe & Bar,7.9003336,98.2995404,"ถนนราษฎร์อุทิศ 200 ปี 5/26, 5/27",Mo-Su 08:00-23:45,http://sandwichphuket.com,3
+phuket,Corner Patong,7.8962149,98.2983708,ถนนราษฎร์อุทิศ200ปี 1,,,3
+phuket,Monkey Cafe Bubble Tea,7.8961335,98.3033881,ถนนไสน้ำเย็น,Su-Sa 09:00-21:30,,2
+phuket,Kochet food,7.8972492,98.2998892,ถนนไสน้ำเย็น,Mo-Su 12:00-22:00,,2
+phuket,Wanida Restaurant,7.8823941,98.2973037,ซอยนาในร่วมใจ,24/7,,2
+phuket,Tonsai,7.8877864,98.2959814,ถนนราษฎร์อุทิศ 200 ปี 2,,,2
+phuket,Hippie Hill,7.8828447,98.2758160,ถนนหมื่นเงิน,Su-Sa 16:00-02:00,,2
+phuket,Rasata baby bar,7.8745317,98.2886992,ถนนสิริราชย์,Mo-Su 10:00-02:00,,2
+chiangmai,Fern Forest Cafe,18.7933869,98.9820298,ถนนสิงห์ราช 54/1,Mo-Su 08:30-18:30,https://facebook.com/FernForestCafe/,17
+chiangmai,Ma-Chill,18.7811736,98.9941260,ถนนศรีดอนไชย,Th-Tu 08:00-15:00,https://machillespressochiangmaithailand.wordpress.com/,17
+chiangmai,First Officer Coffee Roasters,18.7857407,98.9703994,ถนนสิโรรส,Mo-Su 07:00-16:00,,11
+chiangmai,Bart Coffe,18.7922084,98.9909934,ถนนมูลเมือง ซอย 6,Mo-Su 08:00-17:00,,10
+chiangmai,Coffee Cop,18.7856565,98.9875017,ถนนราชมรรคา,,,10
+chiangmai,Refine Coffee Roaster,18.7952584,98.9961671,ถนนเมืองสมุทร,Tu-Su 08:00-17:00,,10
+chiangmai,Phiang Coffee,18.8056494,98.9747273,ถนนทองกวาว,Mo-Su 09:00-20:00,,10
+chiangmai,House No.33,18.7998597,98.9752861,ถนนราชพฤกษ์,Th-Tu 09:00-17:00,,10
+chiangmai,Flour Flour,18.7948470,98.9689167,ถนนนิมมานเหมินท์ ซอย 17,,,10
+chiangmai,Overcup,18.8036152,98.9878588,ถนน กู่เต้า,,,9
+chiangmai,The Moon Cafe & Eatery,18.7977670,98.9750035,ถนนสายใจ,07:30-07:00,,3
+chiangmai,Coffee Bug,18.7859070,99.0027155,ถนนเจริญประเทศ ซอย3,,,3
+chiangmai,carrot.,18.7826381,98.9847416,ถนนบำรุงบุรี ซอย 2 42/3,Mo-Su 08:00-18:00,,3
+chiangmai,Doqaholic Cafe,18.8013006,98.9674288,ถนนห้วยแก้ว,,,2
+hanoi,Miên Man Cafe,21.0285350,105.8483937,Phố Ấu Triệu 3,Mo-Su 08:00-23:30,https://mienmancafe.vn/,13
+hanoi,Kafa Café,21.0277280,105.8442442,Phố Phan Bội Châu 1,Mo-Su 07:00-23:00,https://kafa.com.vn/,12
+hanoi,Phuc Long,21.0347650,105.8544644,Phố Nguyễn Hữu Huân 1,,,11
+hanoi,Nón coffee,21.0324536,105.8484487,Phố Hàng Nón,,,10
+hanoi,Pi Coffee Khâm Thiên,21.0180464,105.8401546,Ngõ 1 Phố Khâm Thiên 108A1,,,10
+hanoi,M(8)te,21.0443398,105.8417477,Phố Trấn Vũ,Mo-Su 08:00-22:00,,10
+hanoi,Cà Phê All Day,21.0410541,105.8446562,Ngõ Hàng Bún 55,,,10
+hanoi,Cafe'CITO,21.0104261,105.8361029,Phố Phạm Ngọc Thạch 44,,,9
+hanoi,186 Coffee Roasters,21.0201752,105.8471575,Ngõ Trần Quốc Toản,,,9
+hanoi,LAIKA Café,21.0489369,105.8384751,Đường Thanh Niên,,,9
+hanoi,Auden Coffee,21.0182979,105.8368624,Phố Trung Phụng,Mo-Su 09:00-22:00,,5
+hanoi,Every Half,21.0454965,105.8424983,Phố Châu Long 34,Mo-Su 07:00-22:00,,4
+hanoi,Hidden Alley,21.0307908,105.8502668,Ngõ Báo Khánh 9B,,,3
+hanoi,Mixue,21.0385073,105.8483805,Phố Hàng Giấy,,,3
+bali,Seniman Coffee Studio,-8.5067323,115.2651985,Jalan Sri Wedari 5,Mo-Su 08:00-22:00,https://www.senimancoffee.com/,18
+bali,Api Api Cafe,-8.5125596,115.2497305,Jalan Katik Lantang,Mo-Su 08:00-22:00,,16
+bali,Sawobali,-8.5177667,115.2632801,Jalan Hanoman 73,,,13
+bali,Old Friends Coffee,-8.5225355,115.2567565,Jalan Nyuh Bojog 5,Mo-Su 09:00-18:00,,12
+bali,Otokafe,-8.5182757,115.2633403,Jalan Raya Pengosekan,,,10
+bali,Kaya Coffee,-8.5048640,115.2630386,Jalan Suweta,,,9
+bali,Ubud Coffee Roastery,-8.5034510,115.2477086,Jalan Cempaka Putih,,,8
+bali,Clear Café,-8.5092902,115.2649710,Jalan Hanoman 8,08:00-23:00,,6
+bali,Littletalks,-8.5127643,115.2582436,Jalan Bisma,,,6
+bali,Canti Warung,-8.5210120,115.2505831,Jalan Katik Lantang,Mo-Su 10:00-21:30,https://canti-warung.business.site/,5
+bali,Warung Wayan,-8.5248824,115.2560566,Jalan Nyuh Bulan 22,Mo-Su 10:00-22:00,,5
+bali,Veggie Karma,-8.5179525,115.2633610,Jalan Monkey Forest,,,3
+bali,Bali Soul Warung,-8.5254718,115.2559335,Jalan Nyuh Bulan,,,3
+bali,Coffee and Co,-8.5086799,115.2618289,Jalan Monkey Forest,Mo-Su 07:30-23:00,,2
+singapore,PPP Coffee,1.2915230,103.8495213,North Bridge Road 107,"Mo-Su,PH 10:00-20:00",,19
+singapore,Rough Guys Coffee,1.2832075,103.8457047,Mosque Street,,,18
+singapore,Double Shot Coffee Shenton,1.2738515,103.8463266,Shenton Way,Mo-Fr 08:00-17:00,https://www.dblshotcoffee.com/,13
+singapore,The Coffee Bean & Tea Leaf,1.3048966,103.8325447,Orchard Promenade,,,12
+singapore,Toast Box,1.3001111,103.8516291,Bencoolen,,,11
+singapore,Crossings,1.2983627,103.8513768,Waterloo Link,Tu-Su 10:00-22:00,,10
+singapore,Cafe,1.2842533,103.8654073,Gardens by the Bay,,,9
+singapore,O’Coffee Club,1.2964888,103.8543364,Seah Street,08:00-22:00,https://www.ocoffeeclub.com,7
+singapore,Tiong Bahru Bakery,1.3013209,103.8400063,Cuppage Road #01-01–06;#01-09–11;#01-102/103,Mo-Su 07:30-22:00,https://www.tiongbahrubakery.com/,6
+singapore,ME Games - Orchard,1.3006425,103.8403566,Orchard Road 277,Mo-Th 11:00-22:00; Fr-Su 11:00-23:00,https://www.mecafegames.com/orchard,6
+singapore,Cafe Kook,1.2997490,103.8568509,Ark Lane,,,3
+singapore,Gem Cat Cafe,1.3084164,103.8562449,Desker Road,,https://www.gemstonevillages.com/,3
+singapore,Tre Chafé,1.3001976,103.8491976,Kirk Terrace,,,3
+singapore,Entre-Nous Creperie,1.2961846,103.8546474,Seah Street 27,,,3
+newyork,Heytea,40.7299399,-73.9942188,Waverly Place 10,"Mo-Fr 11:00-20:45; Sa,Su 11:20-20:00",,17
+newyork,Blue Bottle Coffee,40.7184787,-74.0024786,Broadway 396,"Mo-Th 08:00-16:00; Fr 07:00-17:00; Sa,Su 08:00-17:00",https://bluebottlecoffee.com/cafes/the-walker,17
+newyork,L.A. Burdick Handmade Chocolates,40.7258246,-74.0012786,Prince Street 156,Mo-Th 08:00-18:00; Fr-Sa 08:00-20:00; Su 10:00-20:00,https://www.burdickchocolate.com/location-new-york,17
+newyork,Le Pain Quotidien,40.7037798,-74.0109286,Pearl Street,,,14
+newyork,Espresso Me,40.6908749,-73.9972733,Atlantic Avenue,Mo-Fr 06:30-18:00; Sa-Su 07:30-18:00,,14
+newyork,Le Pain Quotidien,40.7154345,-74.0163300,River Terrace 2,,,13
+newyork,Gong Cha,40.7156257,-73.9982259,Bayard Street 72,10:30-21:30,https://chichasanchenny.com/,13
+newyork,Blank Street Coffee,40.6946861,-73.9934432,Montague Street 147,,,13
+newyork,Le Pain Quotidien,40.7149567,-74.0094239,Warren Street,,,12
+newyork,A-Frame Cafe,40.7242875,-73.9967926,Crosby Street,,,9
+newyork,Paris Baguette,40.7183915,-73.9942283,Grand Street,Mo-Su 06:00-21:00,https://parisbaguette.com/locations/ny/new-york/244-grand-st/,9
+newyork,Tiger Sugar,40.7171319,-73.9981749,Canal Street 197,Mo-Th 11:00-20:30; Fr-Su 11:00-21:00,,8
+newyork,CoCo Fresh Tea & Juice,40.7141971,-73.9937931,Division Street,Mo-Su 11:00-19:00,http://en.coco-tea.com/,7
+newyork,Duane Park Patisserie,40.7174977,-74.0100469,Duane Street 179,"Mo-Th 08:00-18:00, Fr-Sa 08:00-20:00, Su 08:00-17:00",https://www.ringdingbar.com/,7
+miami,I Think She Is,25.7674322,-80.1964325,Southwest 7th Street 169,"Mo-Th 07:30-20:00; Fr,Sa 07:00-20:00; Su 08:30-16:00",https://ithinksheis.com/,18
+miami,Naughty Coffee,25.7753372,-80.1901761,Northeast 1st Street,Mo-Su 07:00-19:00,,16
+miami,Capital One Café at Brickell,25.7656548,-80.1936052,South Miami Avenue 850,Mo-Fr 07:00-19:00; Sa 08:00-19:00; Su 09:00-17:00,https://www.capitalone.com/local/southflorida-brickell/,15
+miami,Joe & The Juice,25.7803562,-80.1957563,Northwest 1st Avenue 600,06:00-22:00,https://www.joejuice.com/store/478,15
+miami,Cortadito Coffee House,25.7656019,-80.1911487,Brickell Avenue 800,Mo-Su 07:00-19:00,https://cortaditocoffeehouse.com/,14
+miami,Juan Valdez Café,25.7731357,-80.1880830,Southeast 1st Street,,,12
+miami,Macondo Coffee Roasters,25.7768585,-80.1938329,North Miami Avenue 240,Mo-Fr 08:00-19:00; Sa 08:00-17:00; Su 09:00-16:00,https://www.macondocoffee.com/locations,12
+miami,Joe & The Juice,25.7591837,-80.1922117,Southeast 14th Terrace,,,11
+miami,Cafe Americano,25.7672454,-80.1927974,South Miami Avenue 701,,,10
+miami,Juice Fountain 305,25.7872682,-80.1926137,Northeast 1st Avenue 1310,Mo-Fr 08:00-20:00; Sa 09:00-19:00; Su 10:00-19:00,,10
+miami,Domain,25.7666015,-80.1930307,South Miami Avenue 701,,,10
+miami,Cafe Con Leche,25.7783250,-80.1866766,Miamarina Parkway Drive,,,9
+miami,Midtown Boba,25.7660823,-80.1936812,Southwest 8th Street 18,Su-Th 11:00-23:00; Fr-Sa 11:00-00:00,https://www.midtownboba.com/location/brickell/,9
+miami,Sagrado Cafe,25.7831598,-80.1899638,Biscayne Boulevard 900,Mo-Su 08:00-18:00,https://www.sagrado.cafe/,5
+montreal,Baristello Griffintown,45.4919101,-73.5608710,Rue de la Montagne 248,Mo-Su 08:00-17:00,,19
+montreal,Columbus Café & Co.,45.5042748,-73.5724207,Boulevard Robert-Bourassa 2020,,,17
+montreal,Micro Espresso Cafe,45.5014950,-73.5566836,Rue Saint-Pierre 417,,https://www.microespresso.com,14
+montreal,Oh My Deer Café,45.5158128,-73.5742905,Avenue des Pins Est 68,Th-Su 09:00-21:00; Mo-Tu 09:00-20:30; We 00:00-24:00,,10
+montreal,Limoo,45.5191084,-73.5950550,Avenue du Parc 5032,,,8
+montreal,Otaku Lounge,45.5180972,-73.5696478,Rue Saint-Denis 3623,Mo-Su 11:00-20:00,https://otakulounge.com/,8
+montreal,La Chouette,45.5196036,-73.5737523,Rue Saint-Denis 3864,Su-We 10:00-18:30; Th-Sa 10:00-21:00,https://la-chouette.ca/,7
+montreal,Café SAT,45.5094924,-73.5626016,Place du Marché 6,Mo-Fr 08:00-17:00,https://sat.qc.ca/fr/cafe-sat,6
+montreal,Prestotea,45.4945520,-73.5786106,Rue Pierce,Th-Tu 11:00-23:00; We 13:00-23:00,,5
+montreal,Café Origine,45.5122916,-73.5693250,Rue Sherbrooke Ouest 8,"Mo-Fr 07:00-17:00; Sa,Su 08:00-17:00",,4
+montreal,O-Taku Manga Lounge,45.5180735,-73.5695034,Rue Saint-Denis 3623,,,4
+montreal,Pigeon,45.4974945,-73.5777703,Boulevard De Maisonneuve Ouest 1392,,,4
+montreal,Ô Mont-Crêperie,45.5161496,-73.5655408,Rue Saint-Denis 2009,Mo off; Tu-Th 16:00-24:00; Fr-Sa 16:00-02:00; Su 12:00-20:00,,4
+montreal,Cafe Nocturne,45.5135717,-73.5729541,Rue Prince-Arthur Ouest 19,Mo-Fr 07:30-19:00; Sa-Su 09:00-19:00,https://m.facebook.com/nocturnecafe/,3
+cancun,Zereno,21.1627464,-86.8238706,Avenida Carlos Nader 3,Mo-Su 07:00-21:00,https://www.zerenomx.com/,13
+cancun,SUEÑA Y CREE,21.1751815,-86.8599430,Avenida Niños Héroes SM 228,Mo-Sa 09:00-22:00,,13
+cancun,Onda Social Café,21.1618368,-86.8230141,Calle Mero 1,Tu-Su 08:00-23:00,,11
+cancun,Ritual Coffee Brunch,21.1609610,-86.8235911,Calle Huachinango 88,Tu-Sa 08:00-18:00; Mo 08:00-15:30,,11
+cancun,Cafe Nader,21.1412065,-86.8321147,Avenida Nichupté,Mo-Su 07:00-23:30,,4
+cancun,Rooster Mero,21.1599690,-86.8241870,Calle Mero 130,Mo-Su 08:00-22:00,https://roostermexico.mx/,4
+cancun,Babute - milk tea,21.1643187,-86.8273625,Avenida Uxmal,Mo-Su 09:00-20:00,http://babutebar.com/,4
+cancun,Ruta Café,21.1643341,-86.8268846,Calle Pino,"Tu-Fr, Su 09:00-22:00; Mo, Sa 08:00-21:30",,3
+cancun,Rooster,21.1626160,-86.8304571,Calle Punta Conoco,Mo-Fr 09:00-22:00,https://roostermexico.mx/,3
+cancun,Mi rinconcito colombiano,21.1648024,-86.8250959,Avenida Tulum,,,3
+cancun,Café Antoinette,21.1444107,-86.8293334,Avenida Xpuhil,Mo-Su 07:00-23:00,,3
+cancun,Grand Mambo Cafe,21.1565876,-86.8306753,Avenida Xcaret 2,,http://www.mambocafe.com.mx,2
+cancun,Coapenitos,21.1658613,-86.8240164,Avenida Carlos Nader,,,2
+cancun,Cafe Para Todos,21.1558309,-86.8255745,Avenida Tulum,,,1
+mexicocity,Maison Kayser,19.4359083,-99.1389622,Calle Tacuba,,,13
+mexicocity,Sede Café,19.4374187,-99.1456867,Avenida Hidalgo 85,Mo-Su 08:00-21:00,,12
+mexicocity,La Pebeta,19.4247758,-99.1561650,Calle Circular de Morelia,,,11
+mexicocity,La Catrina,19.4343940,-99.1434026,Avenida Juárez 38,,,10
+mexicocity,Jarocho,19.4198343,-99.1401200,Calle Fernando de Alva Ixtlilxóchitl,,,10
+mexicocity,Café de Tacuba,19.4357184,-99.1376076,Calle Tacuba 28,08:00-23:30,https://cafedetacuba.mx/,9
+mexicocity,MITS Café,19.4167699,-99.1569310,Calle Mérida 151,Mo-Sa 08:00-20:00; Su 08:00-19:00,,8
+mexicocity,Memorias de un barista,19.4212209,-99.1565577,Calle Frontera,,,8
+mexicocity,Mixue,19.4333248,-99.1342609,Calle Francisco I. Madero,,,4
+mexicocity,Chez Vous #Timecafe,19.4332421,-99.1508179,Avenida Bucareli 35,Mo-Su 07:30-21:00,http://chezvoustimecafe.com,4
+mexicocity,Di Arezzo,19.4180245,-99.1033987,Avenida Fray Servando Teresa de Mier 936,,,2
+mexicocity,El Café Palacio,19.4315285,-99.1343363,Calle 5 de Febrero 6,,,2
+mexicocity,El Silo,19.4294047,-99.1539472,Calle Abraham González,Mo-Fr 08:00-21:30; Sa 09:00-16:00,,2
+mexicocity,Café De Raíz,19.4175070,-99.1569442,Calle Mérida 132,,,2
+rio,Mais1 Café,-22.9106598,-43.1734057,Rua Santa Luzia 651,,,11
+rio,Curto Café,-22.9055972,-43.1755139,Rua da Quitanda,Mo-Fr 10:00-17:00,https://www.facebook.com/curtocafe/,5
+rio,Rei do Mate,-22.9114276,-43.1750632,Avenida Rio Branco 257,,,4
+rio,Kopenhagen,-22.9054527,-43.1773721,Avenida Rio Branco 151b,,,3
+rio,Kopenhagen,-22.9116169,-43.1767785,Rua Senador Dantas,,,3
+rio,Santos Du Pão,-22.9133060,-43.1668148,Praça Senador Salgado Filho,,,3
+rio,Casa Cavé,-22.9059113,-43.1792389,Rua Sete de Setembro 133,Mo-Fr 08:00-18:00; Sa 09:00-14:00,https://www.casacave.com.br,3
+rio,Armazém do Café,-22.9028982,-43.1766573,Rua do Ouvidor,,https://www.armazemdocafe.com.br/,2
+rio,Sampê,-22.9104680,-43.1754293,Avenida Rio Branco 241,,,1
+rio,Trastevere Café Bar,-22.9108771,-43.1847165,Rua da Relação 49-B,,,1
+rio,mais1.cafe,-22.8986038,-43.1802653,Avenida Rio Branco,,,0
+rio,Gaúcho,-22.9059043,-43.1765819,Rua São José 86,,,0
+rio,café do armazém,-22.9213556,-43.1859837,Ladeira do Castro,,,0
+rio,Cereja Café,-22.9040031,-43.1750761,Rua da Assembléia 10,,,0
+cartagena,Juan Valdez Café,10.4250906,-75.5459099,Plaza Joe Arroyo,,https://juanvaldez.com/,15
+cartagena,Juan Valdez Café,10.4246306,-75.5520283,Calle de Santo Domingo,,https://juanvaldez.com/,14
+cartagena,Juan Valdez Café,10.4253171,-75.5493562,Calle de San Agustín Chiquita,,https://juanvaldez.com/,14
+cartagena,Café Quindío,10.4020500,-75.5558154,Calle 7,,,14
+cartagena,Juan Valdez Café,10.4023453,-75.5561723,Calle 7,,https://juanvaldez.com/,14
+cartagena,El Barón,10.4220068,-75.5508173,Calle San Pedro Claver 31-7,Mo-Th 16:00-00:00; Fr-Sa 11:00-01:00; Su 11:00-00:00,https://www.elbaron.co,13
+cartagena,Juan Valdez Café,10.4201087,-75.5486242,Calle 24,,,12
+cartagena,Juan Valdez Café,10.4279380,-75.5475994,Calle Stuart,,,12
+cartagena,Cafe Del Mural,10.4200514,-75.5465402,Carrera 9 25-60,Mo-Sa 03:00-20:00,,10
+cartagena,San Alberto,10.4241928,-75.5518574,Calle Nuestra Señora de la Candelaria,,,10
+cartagena,Sabor de Montaña,10.4243659,-75.5495005,Calle de Vicente García,,,6
+cartagena,La Brioche,10.4251735,-75.5493744,Calle de San Agustín Chiquita,Mo-Su 07:00-18:00,https://www.labrioche.com.co/,5
+cartagena,Libertario Coffee,10.4223060,-75.5454223,Calle de San Andrés,Mo-Su 08:00-17:00,,4
+cartagena,Ideas Dulces,10.4125318,-75.5405036,Carrera 20,,,3
+buenosaires,Le Pain Quotidien,-34.5881156,-58.3862400,Posadas 1402,"Mo-Fr 08:00-21:00; Sa,Su 09:00-21:00; PH 09:00-21:00",http://www.lepainquotidien.com.ar/,26
+buenosaires,Café Martínez,-34.6073545,-58.3922434,Avenida Callao 156,Mo-Su 08:00-21:00,https://www.cafemartinez.com/,23
+buenosaires,Café Martínez,-34.5956914,-58.3733111,Reconquista 1038,Mo-Fr 07:30-20:30; Sa 08:00-18:00,https://www.cafemartinez.com/,23
+buenosaires,Le Blé,-34.5910794,-58.3908842,Avenida Callao 1593,Mo-Su 08:00-20:00,http://www.leble.com.ar/,11
+buenosaires,Bonafide,-34.6100391,-58.4016840,Avenida Rivadavia,,,11
+buenosaires,Eatbar,-34.6159642,-58.3655659,Avenida Alicia Moreau de Justo,,,9
+buenosaires,Tostado Cafe Club,-34.6034856,-58.3807303,Avenida Corrientes,,,8
+buenosaires,Puro Café,-34.5995870,-58.3967285,Avenida Córdoba,,,7
+buenosaires,Cuervo,-34.5914870,-58.3979826,Azcuénaga 1505,,,5
+buenosaires,Cabildo de Buenos Aires,-34.6090577,-58.3747462,Perú 86,,,4
+buenosaires,Arenales,-34.5937209,-58.4005341,Arenales,,,1
+buenosaires,Lunette,-34.5903643,-58.3979080,Peña 2330,,,1
+buenosaires,Havanna,-34.6037270,-58.3793759,Suipacha,,,1
+buenosaires,Café Dalí,-34.6090745,-58.3797667,Avenida de Mayo 948,,,1
