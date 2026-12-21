@@ -42,6 +42,7 @@ class Trip:
     words: str = ''                  # free words of the user, for the TF-IDF part
     # limits that come from the critiques ("cheaper", "warmer"...)
     max_cost: float = None
+    max_total: float = None          # "cheaper": the whole trip (flights included) must cost less than what was shown
     min_temp: float = None
     max_temp: float = None
     max_km: float = None
@@ -203,6 +204,8 @@ class Recommender:
         if km < 60:
             return False              # the user lives there
         if trip.max_cost and d['cost'] >= trip.max_cost:
+            return False
+        if trip.max_total and self.costs(dest, trip)['total'] >= trip.max_total:
             return False
         if trip.max_km and km >= trip.max_km or trip.min_km and km <= trip.min_km:
             return False

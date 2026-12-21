@@ -276,7 +276,7 @@ class TravelBot:
             t.people_known = True
             changed.append(self.people())
         if p.budget:
-            t.budget, t.budget_unit, t.max_cost = p.budget, p.budget_unit, None
+            t.budget, t.budget_unit, t.max_cost, t.max_total = p.budget, p.budget_unit, None, None
             changed.append(self.say('u_' + t.budget_unit, x=t.budget))
         if p.level and not p.critiques and p.level != t.level:
             t.level = p.level
@@ -356,9 +356,15 @@ class TravelBot:
                 self.ideas = [r for rows in self.seasons.values() for r in rows]
                 return self.seasons_text() + '\n\n' + self.ask_next()
         ranked = self.rank(skip)
+        if ranked.empty and t.max_total:
+            # nothing cheaper fits the other wishes: I say it and keep the same ideas,
+            # instead of removing every limit and showing something more expensive
+            t.max_total = None
+            ranked = self.rank(())
+            intro = self.say('no_cheaper') + ' '
         if ranked.empty:
             # the limits of the critiques are too strict together, I remove them
-            t.max_cost = t.min_temp = t.max_temp = t.max_km = t.min_km = t.max_fame = t.min_fun = None
+            t.max_cost = t.max_total = t.min_temp = t.max_temp = t.max_km = t.min_km = t.max_fame = t.min_fun = None
             self.seen = []
             ranked = self.rank(())
             if ranked.empty:
@@ -467,7 +473,11 @@ class TravelBot:
         month = t.month or (int(self.ideas[0]['month']) if self.ideas else date.today().month)
         for c in critiques:
             if c == 'cheaper':
-                t.max_cost = self.d.at[focus, 'cost'] if focus else 90
+                if focus:
+                    # cheaper than the cheapest TOTAL on screen (flights included), not than the daily cost of the first idea
+                    t.max_total = min(self.rec.costs(x, t)['total'] for x in before)
+                else:
+                    t.max_cost = 90
                 t.level = min(t.level, 2)
             elif c == 'warmer':
                 t.climate = 'warm'
