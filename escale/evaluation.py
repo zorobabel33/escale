@@ -70,6 +70,12 @@ def found_slots(p):
     out['critiques'] = sorted(p.critiques)
     if p.origin:
         out['origin'] = p.origin[0]
+    # refused places and the longest flight: the NLU found them, but they were never shown
+    # ("I don't want to go to Spain, max 5h of flight" looked like a miss in the notebook)
+    if p.refused or p.refused_zones:
+        out['refused'] = sorted(p.refused + p.refused_zones)
+    if p.max_hours:
+        out['max_hours'] = p.max_hours
     return out
 
 
