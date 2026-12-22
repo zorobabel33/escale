@@ -77,9 +77,10 @@ class Trip:
         return taste in self.likes
 
 
-def tie_breaker(dest):
+def tie_breaker(dest, salt=''):
     # the same number for a destination on every computer, between 0 and 1, unrelated to its features
-    return zlib.crc32(dest.encode()) / 2 ** 32
+    # (another salt gives another order of the ties, to measure how much a result depends on them)
+    return zlib.crc32((salt + dest).encode()) / 2 ** 32
 
 
 def flight_hours(km):
@@ -105,6 +106,8 @@ class Recommender:
         # loading the model takes about 10 s (torch): it is done in the background, so the bot starts at once
         self.loader = meaning.Loader() if found else None
         self.query_vectors = {}
+        self.tie_salt = ''
+        self.use_meaning = True       # False gives back the old TF-IDF on English words, to compare
         # a destination with a long guide is a famous one, I use it for "less touristy"
         self.fame = destinations['text'].str.len().rank(pct=True)
 
@@ -289,7 +292,7 @@ class Recommender:
 
     def text_scores(self, words):
         # between 0 and 1 for each destination: the closest guide gets 1
-        if self.sbert is not None:
+        if self.use_meaning and self.sbert is not None:
             if words not in self.query_vectors:
                 self.query_vectors[words] = meaning.encode(self.sbert, [words])[0]
             s = meaning.scores(self.query_vectors[words], self.passages, self.owner, len(self.d))
@@ -339,7 +342,7 @@ class Recommender:
                 # over the budget: the more it costs, the more it goes down in the list
                 penalty['budget'] = 0.6 * np.clip(self.costs(dest, trip)['total'] / total - 1.1, 0, 1)
             score -= penalty['weather'] + penalty['budget']
-            rows.append({'id': dest, 'score': score, 'month': best, **parts, 'tie': tie_breaker(dest),
+            rows.append({'id': dest, 'score': score, 'month': best, **parts, 'tie': tie_breaker(dest, self.tie_salt),
                          'penalty_weather': penalty['weather'], 'penalty_budget': penalty['budget']})
         # equal scores are frequent when a part is removed (375 of the 400 users of "tastes only"). The default
         # sort of pandas is not stable, so the order of the ties changed with its version, and the order of

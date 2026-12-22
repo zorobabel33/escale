@@ -262,6 +262,100 @@ def evaluate_groups(rec, groups, top=3):
     return table, df
 
 
+def tie_orders(rec, users, salts=('1', '2', '3', '4', '5')):
+    """The 'all' column of each model with other orders of the equal scores: mean, min and max."""
+    runs = []
+    for salt in salts:
+        rec.tie_salt = salt
+        runs.append(evaluate_recommender(rec, users)[0]['all'])
+    rec.tie_salt = ''
+    runs = pd.DataFrame(runs)
+    return pd.DataFrame({'mean': runs.mean(), 'min': runs.min(), 'max': runs.max()})
+
+
+# ----------------------------------------------------------------------
+# 2c. the same wish in three languages
+# ----------------------------------------------------------------------
+LANGUAGE_WISHES = [
+    ('history and food in May for two', 'histoire et gastronomie en mai, on est deux', 'historia y comida en mayo, somos dos'),
+    ('a beach holiday in July with the kids', 'des vacances à la plage en juillet avec les enfants', 'vacaciones de playa en julio con los niños'),
+    ('museums and art in October', 'musées et art en octobre', 'museos y arte en octubre'),
+    ('hiking and nature in June', 'randonnée et nature en juin', 'senderismo y naturaleza en junio'),
+    ('nightlife and party in August', 'vie nocturne et fête en août', 'vida nocturna y fiesta en agosto'),
+    ('skiing in February for four', 'du ski en février pour quatre', 'esquí en febrero para cuatro'),
+    ('a romantic weekend in April', 'un week-end romantique en avril', 'un fin de semana romántico en abril'),
+    ('coffee shops and shopping in March', 'coffee shops et shopping en mars', 'cafeterías y compras en marzo'),
+    ('relax and spa in November', 'détente et spa en novembre', 'relax y spa en noviembre'),
+    ('ancient ruins and temples in September', 'ruines antiques et temples en septembre', 'ruinas antiguas y templos en septiembre'),
+]
+
+
+def season_check(bot, users):
+    """For the trips where the weather is the point (beach, snow, warm): does the first idea fail the rule
+    of thumb, and does the bot say it? (TravelBot.season_warning)"""
+    rows = []
+    for trip in users:
+        kind = 'snow' if trip.wants('snow') else 'beach' if trip.wants('beach') else 'warm' if trip.climate == 'warm' else None
+        if not kind or not trip.months():
+            continue
+        ranked = bot.rec.rank(trip)
+        if len(ranked) == 0:
+            continue
+        first = ranked.iloc[0]
+        bot.trip, bot.ideas = trip, ranked.to_dict('records')
+        rows.append({'kind': kind, 'fails the rule': not bot.rec.good_season(first['id'], int(first['month']), trip),
+                     'bot warns': bool(bot.season_warning())})
+    bot.reset()
+    return pd.DataFrame(rows)
+
+
+def compare_languages(bot, wishes=LANGUAGE_WISHES):
+    """For each wish written in English, French and Spanish: the top 3, the text part, and the ideas in common."""
+    rows = []
+    for triple in wishes:
+        tops, texts = [], []
+        for sentence in triple:
+            b = bot.new_conversation()
+            b.answer(sentence)
+            ranked = b.rec.rank(b.trip, top=3)
+            tops.append(list(ranked['id']))
+            texts.append(float(ranked['text'].mean()) if len(ranked) else 0.0)
+        rows.append({'wish': triple[0], 'top 3 (en)': ', '.join(tops[0]), 'top 3 (fr)': ', '.join(tops[1]), 'top 3 (es)': ', '.join(tops[2]),
+                     'text part en': texts[0], 'text part fr': texts[1], 'text part es': texts[2],
+                     'same as en (fr)': len(set(tops[0]) & set(tops[1])) / 3, 'same as en (es)': len(set(tops[0]) & set(tops[2])) / 3})
+    return pd.DataFrame(rows)
+
+
+# ----------------------------------------------------------------------
+# 2d. are the answers to "why not X?" faithful?
+# ----------------------------------------------------------------------
+def why_not_fidelity(bot, users, seed=0):
+    """For each user, a random destination X that is not in the 2 ideas shown. Removed by a rule: are the
+    (at most 2) cited rules all the rules? Lower: do the 2 cited parts close the gap with the first idea?"""
+    rec, rng, rows = bot.rec, random.Random(seed), []
+    for trip in users:
+        ranked = rec.rank(trip, top=len(rec.d), variety=False)
+        if len(ranked) < 3:
+            continue
+        first = ranked.iloc[0]
+        x = rng.choice([d for d in rec.d.index if d not in set(ranked['id'][:2])])
+        rules = rec.blockers(x, trip, trip.month)
+        if rules:
+            rows.append({'case': 'removed by a rule', 'complete': len(rules) <= 2})
+            continue
+        row = ranked[ranked['id'] == x].iloc[0]
+        bot.trip = trip
+        cited = bot.gaps(row, first)[:2]
+        lost = {p: WEIGHTS[p] * (first[p] - row[p]) for p in WEIGHTS}
+        lost['weather'] += row['penalty_weather'] - first['penalty_weather']
+        lost['budget'] += row['penalty_budget'] - first['penalty_budget']
+        gap, gain = first['score'] - row['score'], sum(lost[p] for p in cited)
+        rows.append({'case': 'lower in the ranking', 'complete': gain >= gap - 1e-9,
+                     'share of the gap explained': min(1, gain / gap) if gap > 0 else 1, 'gap left': max(0, gap - gain)})
+    bot.reset()
+    return pd.DataFrame(rows)
+
+
 def best_by_month(rec, likes, climate=None):
     # the first idea of the bot for each month, for one kind of user
     out = {}
