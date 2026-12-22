@@ -11,4 +11,6 @@ jupyter==1.1.1
 # the text part of the recommender (multilingual SBERT, escale/meaning.py); without them the bot falls back to TF-IDF
 sentence-transformers==6.3.0
 transformers==5.27.1
-torch==2.16.0
+# on Linux (Streamlit Community Cloud) the CPU build, without the GPU libraries of several GB; it needs Python 3.12
+torch==2.16.0 ; sys_platform != "linux"
+torch @ https://download.pytorch.org/whl/cpu/torch-2.16.0%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl ; sys_platform == "linux"
