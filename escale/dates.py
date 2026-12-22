@@ -160,7 +160,8 @@ def relative(t, today):
         return today + timedelta(days=to_int(m.group(1)) * unit), None
     if re.search(r'\b(?:christmas|xmas|noel|navidad|navidades)\b', t):
         return make_date(23, 12, today), 5
-    if re.search(r"\b(?:new year s?(?: eve)?|nouvel an|reveillon|ano nuevo|nochevieja|fin d annee)\b", t):
+    # "new year s" needed a space after "year": "something warm for new year" at the end of a sentence was missed
+    if re.search(r"\b(?:new year(?: ?s)?(?: eve)?|nouvel an|reveillon|ano nuevo|nochevieja|fin d annee)\b", t):
         return make_date(29, 12, today), 4
     if re.search(r'\b(?:valentine s?(?: day)?|saint valentin|san valentin)\b', t):
         return make_date(12, 2, today), 3
