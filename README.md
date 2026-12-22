@@ -33,13 +33,16 @@ The site opens on http://localhost:8501 (`http://localhost:8501/?demo=1` replays
 
 - `app.py`, `style.css`: the website
 - `escale/nlu.py`, `dates.py`, `geo.py`: understand the message (language, intent, dates, budget, tastes, places)
-- `escale/recommender.py`: choose the destinations
+- `escale/recommender.py`: choose the destinations, and say why one is not proposed (`blockers`)
+- `escale/group.py`: groups of friends, who wants what, and the strategies to combine them (least misery by default)
 - `escale/meaning.py`: compare the meaning of the wishes with the travel guides, in any language (multilingual SBERT)
 - `escale/spots.py`: choose the places and build the plan of each day
 - `escale/links.py`: the links to the booking sites with the filters
 - `escale/dialogue.py`, `text.py`: the conversation and the sentences
-- `escale/online.py`, `outside.py`: weather forecast, and cities that are not in my list
-- `escale/evaluation.py`: the tests of the report (NLU on unseen sentences, simulated users, day plans)
+- `escale/online.py`, `outside.py`: weather forecast, and cities that are not in our list
+- `escale/evaluation.py`: the tests of the report (NLU on unseen sentences, simulated users and groups, day plans, languages, "why not X?")
+- `tests/`: unit tests of the fixed bugs and of the new features (`python -m pytest tests`, with the venv python)
+- `experiments/`: the scripts that chose the settings (group strategy, threshold of the text part, fidelity of "why not X?")
 - `notebooks/Escale_project.ipynb`: how each part works, with the tests and the results
 - `report/`: the report in LaTeX (upload the folder to Overleaf and compile with pdfLaTeX)
 - `tools/`: the scripts that made the files of `data/` (no need to run them again). Order: `get_climate.py`,
@@ -49,5 +52,5 @@ The site opens on http://localhost:8501 (`http://localhost:8501/?demo=1` replays
 ## Good to know
 
 - No key and no account needed. Without internet the bot works, but not the photos, the map and the forecast.
-- The prices are my estimates. The real ones are on the sites behind the links.
+- The prices are our estimates. The real ones are on the sites behind the links.
 - Data: Wikivoyage (CC BY-SA), Wikidata, OpenStreetMap, Open-Meteo, Wikimedia Commons.
