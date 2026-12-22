@@ -46,11 +46,23 @@ The site opens on http://localhost:8501 (`http://localhost:8501/?demo=1` replays
 - `notebooks/Escale_project.ipynb`: how each part works, with the tests and the results
 - `report/`: the report in LaTeX (upload the folder to Overleaf and compile with pdfLaTeX)
 - `tools/`: the scripts that made the files of `data/` (no need to run them again). Order: `get_climate.py`,
-  `get_places.py`, `get_more_places.py`, `get_cafes.py`, `get_photos.py`, then `build_places.py`; `build_guide_vectors.py` computes
+  `get_places.py`, `get_more_places.py`, `get_cafes.py`, `get_photos.py`, then `build_places.py`, then `get_photo_credits.py`; `build_guide_vectors.py` computes
   `data/guide_vectors.npz` (the vectors of the guides for the sentence model)
 
 ## Good to know
 
 - No key and no account needed. Without internet the bot works, but not the photos, the map and the forecast.
 - The prices are our estimates. The real ones are on the sites behind the links.
-- Data: Wikivoyage (CC BY-SA), Wikidata, OpenStreetMap, Open-Meteo, Wikimedia Commons.
+
+## Licences of the data
+
+- Places and guides: Wikivoyage, CC BY-SA 3.0. `data/places.csv` and `data/guide_vectors.npz` are made from it,
+  so they are shared under the same licence.
+- Wikidata (names, how famous a place is): CC0. Wikipedia (the city stories, read online): CC BY-SA.
+- Coffee shops: OpenStreetMap contributors, ODbL.
+- Weather: Open-Meteo, CC BY 4.0.
+- Photos: Wikimedia Commons. Each photo has its own author and licence: they are shown on the big photos and in the
+  tooltip of the small ones, listed for the destinations in `docs/PHOTO_CREDITS.md`, and all in `data/photo_credits.csv`
+  (`tools/get_photo_credits.py`). The photos are not copied, the site links them.
+- Sentence model `paraphrase-multilingual-MiniLM-L12-v2`: Apache 2.0.
+- Map tiles: CARTO, OpenStreetMap contributors.

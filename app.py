@@ -14,6 +14,7 @@ import pydeck as pdk
 import streamlit as st
 
 from escale import links
+from escale.credits import Credits
 from escale.dialogue import TravelBot
 from escale.geo import CITIES, COUNTRY
 from escale.recommender import Trip, flight_hours
@@ -35,6 +36,12 @@ DEMO = ['A week of sun in February for two, 1500 euros', 'we love history and co
 def load_bot():
     # loading the data and training the models takes a few seconds, so I do it only once
     return TravelBot()
+
+
+@st.cache_resource
+def load_credits():
+    # author and licence of each photo (data/photo_credits.csv, made by tools/get_photo_credits.py)
+    return Credits()
 
 
 @st.cache_data
@@ -118,6 +125,23 @@ def photo_of(dest):
     return escape(bot.d.at[dest, 'photo'], quote=True)
 
 
+def source_of(dest):
+    # the Commons page of the photo of a destination (the cities added during the chat only have the photo link)
+    d = bot.d.loc[dest]
+    return d.get('source') or d['photo']
+
+
+def credit_line(url):
+    # visible credit on the big photos: author and licence, with a link to the Commons page
+    _, _, page = load_credits().of(url)
+    return f'<a class="credit" href="{escape(page, quote=True)}" target="_blank" rel="noopener">{escape(load_credits().text(url))}</a>' if page else ''
+
+
+def credit_title(url):
+    # on the small photos the credit is in the tooltip
+    return escape(load_credits().text(url), quote=True)
+
+
 def top_bar():
     # logo, language and new trip
     with st.container(key='topbar', horizontal=True, vertical_alignment='center'):
@@ -143,7 +167,7 @@ def destination_card(row, key, big=False):
     tastes = [x for x in bot.trip.likes if d[x] >= 4] or sorted(TASTE_NAMES['en'], key=lambda x: -possible[x])[:2]
     words = ', '.join(TASTE_NAMES[bot.lang][x] for x in tastes[:3])
     with st.container(key=f'card_{"big_" if big else ""}{key}_{dest}'):
-        html(f'''<div class="dest"><img src="{photo_of(dest)}" alt="" loading="lazy">
+        html(f'''<div class="dest"><img src="{photo_of(dest)}" alt="" title="{credit_title(source_of(dest))}" loading="lazy">
 <div class="temp">{round(w['tmax'])}°<small>{SHORT_MONTHS[bot.lang][month - 1]}</small></div>
 <div class="label"><b>{escape(bot.short_city(dest))}</b><span>{escape(str(country))}</span><i>{escape(words)}</i></div></div>''')
         st.button(f"{tr('choose')} {bot.short_city(dest)}", key=f'go_{key}_{dest}', on_click=pick, args=(dest,), width='stretch')
@@ -181,7 +205,7 @@ def flaps(text, size):
 def welcome():
     rows = best_of_months(date.today())
     hero = 'santorini'
-    html(f'<div class="backdrop"><img src="{photo_of(hero)}" alt=""></div>')
+    html(f'<div class="backdrop"><img src="{photo_of(hero)}" alt="">{credit_line(source_of(hero))}</div>')
     with st.container(key='hero'):
         left, right = st.columns([1.25, 1], gap='large', vertical_alignment='bottom')
         with left:
@@ -339,7 +363,7 @@ def trip_board():
     km = bot.rec.km(dest, t)
     code = d['iata'] if len(d['iata']) == 3 else d['iata'][:3].upper()
     middle = f'{flight_hours(km):.0f} h' if km >= 350 else f'{km:.0f} km'
-    html(f'''<div class="cover"><img src="{photo_of(dest)}" alt=""><div class="place"><h2>{escape(bot.short_city())}</h2><span>{escape(str(country))}</span></div></div>
+    html(f'''<div class="cover"><img src="{photo_of(dest)}" alt="">{credit_line(source_of(dest))}<div class="place"><h2>{escape(bot.short_city())}</h2><span>{escape(str(country))}</span></div></div>
 <div class="pass"><div class="route"><b>{escape(t.origin[1])}</b><span class="line">{icon("flight")}<small>{middle}</small></span><b>{escape(code)}</b></div>
 <div><small>{escape(tr("arrive"))}</small><strong>{t.start:%d/%m} - {t.end:%d/%m}</strong></div>
 <div><small>{escape(tr("estimate", p=bot.people()))}</small><strong>{cost["total"]:.0f} €</strong></div></div>''')
@@ -432,7 +456,7 @@ def activities_tab():
     for p in found:
         link = escape(links.map_search(p['name'], bot.search_name()), quote=True)
         kind = 'coffee' if 'coffee' in p['tags'] and p['kind'] in ('drink', 'eat') else p['kind']
-        image = f'<img src="{escape(p["photo"], quote=True)}" alt="" loading="lazy">' if p['photo'] else f'<div class="blank {kind}">{icon(KIND_ICONS[kind])}</div>'
+        image = f'<img src="{escape(p["photo"], quote=True)}" alt="" title="{credit_title(p["photo"])}" loading="lazy">' if p['photo'] else f'<div class="blank {kind}">{icon(KIND_ICONS[kind])}</div>'
         text = describe(p)
         hours = f'<small>{escape(p["hours"])}</small>' if p['hours'] and len(p['hours']) < 60 else ''
         cards += f'''<a class="spot" href="{link}" target="_blank" rel="noopener">{image}<div><em>{escape(kind_of(p))}</em><b>{escape(bot.place_name(p))}</b>
@@ -462,7 +486,7 @@ def itinerary_tab():
         stops = ''
         for moment, p in day:
             link = escape(links.map_search(p['name'], bot.search_name()), quote=True)
-            thumb = f'<img src="{escape(p["photo"], quote=True)}" alt="" loading="lazy">' if p['photo'] else '<i></i>'
+            thumb = f'<img src="{escape(p["photo"], quote=True)}" alt="" title="{credit_title(p["photo"])}" loading="lazy">' if p['photo'] else '<i></i>'
             text = describe(p)
             stops += f'''<a class="stop" href="{link}" target="_blank" rel="noopener"><span>{escape(MOMENTS[bot.lang][moment])}</span>{thumb}
 <div><b>{escape(bot.place_name(p))}</b><p>{escape(text[:150] + ("..." if len(text) > 150 else ""))}</p></div></a>'''

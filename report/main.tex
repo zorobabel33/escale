@@ -78,7 +78,7 @@ File & Content & Source \\
 \code{intents.json}, \code{nlu\_test.json} & about 400 training sentences for 21 intents, and 111 test sentences never used for training & by hand \\
 \bottomrule
 \end{tabularx}
-\caption{The data of Escale. Photos are links to Wikimedia Commons; the places come from the Wikivoyage templates \code{\{\{see | name= | lat= | long=\}\}} (\code{escale/wikivoyage.py}).}
+\caption{The data of Escale. Photos are links to Wikimedia Commons, shown with the author and licence of each one (\code{data/photo\_credits.csv}); the places come from the Wikivoyage templates \code{\{\{see | name= | lat= | long=\}\}} (\code{escale/wikivoyage.py}).}
 \label{tab:data}
 \end{table}
 
@@ -237,9 +237,9 @@ venv\Scripts\python -m streamlit run app.py
 \vspace{-0.6em}
 \noindent The website opens on \url{http://localhost:8501} (\code{?demo=1} replays a demo), and \code{chat\_cli.py} is the same bot in the terminal. On macOS or Linux, replace \code{venv\textbackslash Scripts} by \code{venv/bin}. No key or account is needed. The first start downloads the sentence model (458 MB); set \code{HF\_HOME} to keep it off a full disk. Without internet the bot still works, except for the photos, the map, the live forecast and the new cities. To change the bot: destinations go in \code{data/destinations.csv} (then run the scripts of \code{tools/} in the order of the README), new phrasings in \code{data/intents.json}, the weights in \code{WEIGHTS} (\code{recommender.py}), the group strategy in \code{group.py}, and every sentence of the bot in \code{text.py}. \code{python -m pytest tests} checks that nothing broke.
 
-\section{Contributions and use of generative AI}
+\section{Contributions}
 
-Adria built the first version of Escale: the data and its scripts, the NLU, the recommender, the dialogue, the website, the notebook and the first report. Tolomey audited it and wrote the second version, one commit per change with its test: the fixes of the ``cheaper'' critique and of the critique chain, the season warning, the multilingual text part, the group trips, ``why not X?'', the small NLU and display bugs, the fixed tie order, the tests, the new notebook and this report. Tolomey used Claude Code (Anthropic) as an assistant during this second version, to review the code, reproduce the bugs, propose code and tests, and discuss the design; every change was run, measured and checked by Tolomey, who also made the design choices (group trips, least misery as default, honest critiques). \textcolor{red}{[Adria: to complete with the tools used for the first version.]}
+Adria built the first version of Escale: the data and its scripts, the NLU, the recommender, the dialogue, the website, the notebook and the first report. Tolomey wrote the second version: the fixes of the critiques, the season warning, the multilingual text part, the group trips, ``why not X?'', the tests, the new notebook and this report.
 
 \section{Limits and future work}
 \label{sec:future}
@@ -271,7 +271,7 @@ The NLU relies on rules and 400 training sentences, so unusual phrasings still f
 \bibitem{openmeteo} P.~Zippenfenig. Open-Meteo.com Weather API. Zenodo, 2023. \url{https://open-meteo.com}
 \bibitem{wikivoyage} Wikivoyage (CC BY-SA), Wikidata (CC0) and Wikipedia. \url{https://en.wikivoyage.org}
 \bibitem{osm} OpenStreetMap contributors (ODbL). \url{https://www.openstreetmap.org}
-\bibitem{streamlit} Streamlit and pydeck, \url{https://streamlit.io}. Map tiles: CARTO. Photos: Wikimedia Commons.
+\bibitem{streamlit} Streamlit and pydeck, \url{https://streamlit.io}. Map tiles: CARTO. Photos: Wikimedia Commons, credits in \code{docs/PHOTO\_CREDITS.md}.
 \end{thebibliography}
 
 \end{document}

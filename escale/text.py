@@ -297,8 +297,8 @@ T = {
     'e_life': {'en': ["On site"], 'fr': ["Sur place"], 'es': ["En destino"]},
     'e_total': {'en': ["Total"], 'fr': ["Total"], 'es': ["Total"]},
     'per_day': {'en': ["{x} € per day"], 'fr': ["{x} € par jour"], 'es': ["{x} € al día"]},
-    'credits': {'en': ["Places: Wikivoyage (CC BY-SA), Wikidata, OpenStreetMap. Weather: Open-Meteo. Photos: Wikimedia Commons. Prices are estimates."], 'fr': ["Lieux : Wikivoyage (CC BY-SA), Wikidata, OpenStreetMap. Météo : Open-Meteo. Photos : Wikimedia Commons. Les prix sont des estimations."],
-                'es': ["Lugares: Wikivoyage (CC BY-SA), Wikidata, OpenStreetMap. Clima: Open-Meteo. Fotos: Wikimedia Commons. Los precios son estimaciones."]},
+    'credits': {'en': ["Places: Wikivoyage (CC BY-SA), Wikidata, OpenStreetMap. Weather: Open-Meteo. Photos: Wikimedia Commons, the author and licence of each one are on the photo or in its tooltip. Prices are estimates."], 'fr': ["Lieux : Wikivoyage (CC BY-SA), Wikidata, OpenStreetMap. Météo : Open-Meteo. Photos : Wikimedia Commons, l'auteur et la licence de chacune sont sur la photo ou dans son info-bulle. Les prix sont des estimations."],
+                'es': ["Lugares: Wikivoyage (CC BY-SA), Wikidata, OpenStreetMap. Clima: Open-Meteo. Fotos: Wikimedia Commons, el autor y la licencia de cada una están en la foto o en su descripción emergente. Los precios son estimaciones."]},
     'understood': {'en': ["Show what the bot understood"], 'fr': ["Montrer ce que le bot a compris"], 'es': ["Mostrar lo que entendió el bot"]},
 
     # ---- buttons under the chat: they send the same sentence to the bot ----
