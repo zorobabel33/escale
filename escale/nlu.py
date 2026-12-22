@@ -22,7 +22,7 @@ from .group import find_members
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LANGS = ('en', 'fr', 'es')
 
-# words that people say -> taste. The three languages are mixed, they almost never conflict.
+# words that people say, and their taste. The three languages are mixed, they almost never conflict.
 # A star at the end means "and every word that starts like this".
 TASTE_WORDS = {
     'beach': 'beach* plage* playa* sea seaside mer mar ocean* sunbath* bronz* tomar-el-sol baign* swim* nager snorkel* island* ile* isla* lagoon* lagon* bord-de-mer farniente-au-soleil',
@@ -84,7 +84,7 @@ def normalize(text):
     text = unicodedata.normalize('NFD', text.lower()).encode('ascii', 'ignore').decode()
     text = re.sub(r'week[- ]end', 'weekend', text)
     text = re.sub(r"[^a-z0-9/.,;!?\-]+", ' ', text.replace("'", ' '))
-    text = re.sub(r'(?<=[a-z])-(?=[a-z])', ' ', text)       # "pouvez-vous" -> "pouvez vous"
+    text = re.sub(r'(?<=[a-z])-(?=[a-z])', ' ', text)       # "pouvez-vous" becomes "pouvez vous"
     return re.sub(r'\s+', ' ', text).strip()
 
 
@@ -175,7 +175,7 @@ class NLU:
         for dest, d in destinations.iterrows():
             for col in ('en', 'fr', 'es'):
                 name = normalize(d[col])
-                # "madeira", "algarve (lagos)" -> both "algarve" and "lagos"
+                # "madeira", "algarve (lagos)" give both "algarve" and "lagos"
                 for part in re.split(r'[()]', str(d[col])):
                     part = normalize(part)
                     if part and part not in ('espagne', 'colombie'):

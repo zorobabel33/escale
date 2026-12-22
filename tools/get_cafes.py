@@ -1,6 +1,6 @@
 # Adds more coffee shops from OpenStreetMap (Nominatim search, free, no key) because Wikivoyage
 # doesn't have many of them. I keep the cafes with the most complete description on the map.
-# Run once from the project folder: venv/bin/python tools/get_cafes.py  -> data/cafes.csv
+# Run once from the project folder: venv/bin/python tools/get_cafes.py  (writes data/cafes.csv)
 import os
 import time
 

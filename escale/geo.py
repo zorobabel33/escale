@@ -2,7 +2,7 @@
 
 import math
 
-# normalized name -> (airport code, latitude, longitude, name to show)
+# normalized name: (airport code, latitude, longitude, name to show)
 CITIES = {}
 for line in '''paris|PAR|48.86|2.35|Paris
 lyon|LYS|45.76|4.84|Lyon
@@ -58,7 +58,7 @@ buenos aires|BUE|-34.60|-58.38|Buenos Aires'''.splitlines():
     for n in names.split(','):
         CITIES[n] = (code, float(lat), float(lon), label)
 
-# code -> names in English, French and Spanish, then currency and language
+# code: names in English, French and Spanish, then currency and language
 COUNTRY = {}
 for line in '''PT|Portugal|Portugal|Portugal|EUR|Portuguese,portugais,portugués
 ES|Spain|Espagne|España|EUR|Spanish,espagnol,español
@@ -112,7 +112,7 @@ def simple(name):
     return name.replace('-', ' ')
 
 
-# every way to say a country -> code
+# every way to say a country, and its code
 COUNTRIES = {simple(c[k]): code for code, c in COUNTRY.items() for k in ('en', 'fr', 'es')}
 for word in ('maurice', 'mauritius', 'mauricio', 'malta', 'malte', 'singapore', 'singapour', 'singapur'):
     COUNTRIES.pop(word, None)         # they are destinations in my list

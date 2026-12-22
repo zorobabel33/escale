@@ -44,7 +44,7 @@ def api(site, params):
 
 
 def file_links(files, width):
-    # file name -> (link of the photo at the good size, width / height, author)
+    # file name: (link of the photo at the good size, width / height, author)
     out = {}
     files = list(dict.fromkeys(files))
     for k in range(0, len(files), 50):

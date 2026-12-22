@@ -8,7 +8,7 @@ LEVELS = {'budget': 1, 'mid-range': 2, 'splurge': 3}
 
 
 def clean(text):
-    text = re.sub(r'<!--.*?-->', '', text, flags=re.S)
+    text = re.sub(r'<!--.*?-{2}>', '', text, flags=re.S)
     text = re.sub(r'<ref.*?(/>|</ref>)', '', text, flags=re.S)
     text = re.sub(r'\[\[(?:File|Image):[^\]]*\]\]', '', text)
     text = re.sub(r'\[\[(?:[^|\]]*\|)?([^\]]*)\]\]', r'\1', text)
@@ -17,7 +17,7 @@ def clean(text):
     text = re.sub(r'\{\{[^{}]*\}\}', '', text)
     text = re.sub(r"'{2,}", '', text)
     text = re.sub(r'<[^>]+>', ' ', text)
-    text = text.replace('&nbsp;', ' ').replace('&mdash;', ', ').replace('&ndash;', '-').replace('—', ', ').replace('–', '-')
+    text = text.replace('&nbsp;', ' ').replace('&mdash;', ', ').replace('&ndash;', '-').replace('\u2014', ', ').replace('\u2013', '-')
     return re.sub(r'\s+', ' ', text).replace(' ,', ',').strip()
 
 

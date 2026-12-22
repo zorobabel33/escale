@@ -7,7 +7,7 @@ import numpy as np
 
 from .geo import distance
 
-# words in the name or the description -> tags of the place. The order is not important.
+# words in the name or the description, and the tags they give to the place. The order is not important.
 TAG_WORDS = {
     'coffee': r'coffee|cafe\b|café|caffè|espresso|roaster|tea ?house|tea ?room|patisserie|pastr|bakery|brunch|pastel',
     'history': r'cathedral|church|basilica|castle|fort(ress)?\b|palace|ruin|ancient|medieval|roman\b|century|historic|monument|mosque|synagogue|temple|shrine|abbey|monastery|old town|old city|city wall|tomb|memorial|archaeolog|medina|kasbah|citadel|pyramid',
@@ -29,7 +29,7 @@ INDOOR = re.compile(r'museum|museu|musée|museo|galler|cathedral|church|basilica
 
 BORING = re.compile(r'stadium|\bSV\b|\bFC\b|football club|arena|\bcenter court|estadio|stade\b|stadion|kaseya|festival|\bbank\b|citibank|finanz|exchange|atm\b|marathon|supermarket|carrefour|post office|university|airport|hospital', re.I)
 
-# kind of place -> kinds of listings where I look for it
+# kind of place: kinds of listings where I look for it
 KIND_TAGS = {'eat': 'food', 'drink': 'nightlife', 'buy': 'shopping'}
 
 

@@ -3,7 +3,7 @@
 # was empty, so this script adds famous places around the center with the Wikipedia "geosearch"
 # (articles that have coordinates near a point) and Wikidata (how famous, names in French and Spanish).
 # It also gives coordinates to the places of the guide that have a Wikidata id but no coordinates.
-# Run once after get_places.py: venv/bin/python tools/get_more_places.py  -> data/places_more.csv
+# Run once after get_places.py: venv/bin/python tools/get_more_places.py  (writes data/places_more.csv)
 # then run tools/build_places.py again.
 import os
 import re

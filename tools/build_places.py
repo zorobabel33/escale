@@ -1,6 +1,6 @@
 # Last step of the data: joins the places of Wikivoyage and the cafes of OpenStreetMap, gives
 # tags to each place ("coffee", "history"...), keeps the best ones and finds the links of their photos.
-# Run from the project folder: venv/bin/python tools/build_places.py  -> data/places.csv
+# Run from the project folder: venv/bin/python tools/build_places.py  (writes data/places.csv)
 import os
 import re
 import sys
