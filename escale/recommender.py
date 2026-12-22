@@ -113,6 +113,18 @@ class Recommender:
             heat = np.interp(t, [-6, 2, 9, 17, 26, 32, 38], [0.15, 0.35, 0.6, 1, 1, 0.6, 0.2])
         return 0.62 * heat + 0.23 * dry + 0.15 * sun
 
+    def good_season(self, dest, month, trip):
+        # rules of thumb from travel guides, written apart from the weather score above:
+        # the bot uses them to warn the user, the evaluation uses them to check the ideas
+        w = self.weather(dest, month)
+        if 'snow' in trip.likes:
+            return w['snow_cm'] >= 5 or (self.d.at[dest, 'snow'] >= 4 and month in (12, 1, 2, 3))
+        if 'beach' in trip.likes:
+            return w['tmax'] >= 24 and w['rain_days'] <= 10
+        if trip.climate == 'warm':
+            return w['tmax'] >= 22
+        return 12 <= w['tmax'] <= 32 and w['rain_days'] <= 14
+
     def taste_scores(self, trip):
         if not trip.likes:
             # I know nothing yet: a place with a bit of everything (see also open_tastes)

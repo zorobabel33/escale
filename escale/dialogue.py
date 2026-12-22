@@ -401,7 +401,38 @@ class TravelBot:
         lines = [f"- **{self.short_city(r['id'])}**: {self.reasons(r)}" for r in first]
         if self.lang == 'fr':
             lines = [x.replace('**: ', '** : ') for x in lines]
-        return text + '\n' + '\n'.join(lines) + self.look_right()
+        return text + '\n' + '\n'.join(lines) + self.season_warning() + self.look_right()
+
+    def season_warning(self):
+        # before the fix, a beach in February got 21 degrees without a word: now the bot says when the first
+        # idea fails the rule of thumb of the travel guides, and what would be better. Only for the trips where
+        # the weather is the point (beach, snow, warm), a city in winter is still a normal trip
+        t, first = self.trip, self.ideas[0]
+        kind = 'snow' if 'snow' in t.likes else 'beach' if 'beach' in t.likes else 'warm' if t.climate == 'warm' else None
+        month = int(first['month'])
+        if not kind or not t.months() or self.rec.good_season(first['id'], month, t):
+            return ''
+        w = self.rec.weather(first['id'], month)
+        # the answer shows rounded degrees: no warning when the gap is a few tenths ("not warm: 22°" would sound wrong)
+        if kind == 'warm' and round(w['tmax']) >= 22:
+            return ''
+        if kind == 'beach' and round(w['tmax']) >= 24:
+            if w['rain_days'] <= 10:
+                return ''
+            kind = 'rain'            # warm enough, but the rainy season
+        out = self.say('weak_' + kind, month=self.month_name(month), city=self.short_city(first['id']),
+                       t=round(w['tmax']), n=round(w['rain_days']))
+        # a better idea on the board, or else the good months for the first one
+        better = [r for r in self.ideas[1:] if self.rec.good_season(r['id'], int(r['month']), t)]
+        if better:
+            r = better[0]
+            out += ' ' + self.say('better_idea', city=self.short_city(r['id']), t=round(self.rec.weather(r['id'], int(r['month']))['tmax']))
+        else:
+            good = [m for m in range(1, 13) if self.rec.good_season(first['id'], m, t)]
+            if good:
+                best = max(good, key=lambda m: self.rec.weather_score(first['id'], m, t))
+                out += ' ' + self.say('better_month', month=self.month_name(best))
+        return '\n\n' + out
 
     def look_right(self):
         # I only say one time that the other ideas are on the right

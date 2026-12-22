@@ -146,14 +146,8 @@ def random_users(n=400, seed=0):
 
 def good_weather(rec, dest, trip):
     # rules of thumb from travel guides, written apart from the weather score of the model
-    w = rec.weather(dest, trip.month)
-    if 'snow' in trip.likes:
-        return w['snow_cm'] >= 5 or (rec.d.at[dest, 'snow'] >= 4 and trip.month in (12, 1, 2, 3))
-    if 'beach' in trip.likes:
-        return w['tmax'] >= 24 and w['rain_days'] <= 10
-    if trip.climate == 'warm':
-        return w['tmax'] >= 22
-    return 12 <= w['tmax'] <= 32 and w['rain_days'] <= 14
+    # (Recommender.good_season, the bot uses the same rules to warn the user)
+    return rec.good_season(dest, trip.month, trip)
 
 
 def check(rec, dest, trip):
