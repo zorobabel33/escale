@@ -380,7 +380,6 @@ def hotels_tab():
 
 def flights_tab():
     t, d = bot.trip, bot.d.loc[bot.dest]
-    km = bot.rec.km(bot.dest, t)
     known_airport = len(d['iata']) == 3
     cards = ''
     for name, build in links.FLIGHT_SITES.items():

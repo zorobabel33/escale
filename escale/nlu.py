@@ -9,7 +9,6 @@ import os
 import re
 import unicodedata
 from dataclasses import dataclass, field
-from datetime import date
 
 import numpy as np
 from sklearn.feature_extraction.text import TfidfVectorizer
@@ -279,7 +278,7 @@ class NLU:
                 for m in pattern.finditer(clause):
                     if taste == 'family' and re.search(r'(no|without|sans|sin) (kids|children|enfants|ninos)', clause):
                         continue
-                    if m.group(0) in ('mar', 'sol', 'mode', 'bar', 'rest', 'shop') and p.lang != 'es' and m.group(0) == 'mar':
+                    if m.group(0) == 'mar' and p.lang != 'es':        # "mar" is the sea only in Spanish
                         continue
                     before = clause[:m.start()]
                     # "je ne veux pas de plage", "not only beach" is not a refusal

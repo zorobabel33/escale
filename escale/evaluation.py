@@ -164,7 +164,7 @@ def check(rec, dest, trip):
            'weather': bool(good_weather(rec, dest, trip)),
            'budget': cost <= trip.budget if trip.budget else np.nan,
            'flight': not (trip.stay() <= 4 and hours > 4)}
-    values = [v for v in out.values() if v == v]
+    values = [v for v in out.values() if pd.notna(v)]          # NaN: no budget given
     out['all'] = all(values)
     return out
 
@@ -225,7 +225,7 @@ def check_hand_scores(destinations, places):
         for dest in destinations.index:
             df = places[dest]
             df = df[df['kind'] != 'sleep']
-            share.append(df['tags'].map(lambda tags: taste in tags).mean())
+            share.append(np.mean([taste in tags for tags in df['tags']]))
         rho, pvalue = spearmanr(destinations[taste], share)
         rows.append({'taste': taste, 'spearman': round(rho, 2), 'p-value': pvalue})
     return pd.DataFrame(rows).sort_values('spearman', ascending=False).reset_index(drop=True)

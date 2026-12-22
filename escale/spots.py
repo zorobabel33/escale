@@ -27,7 +27,7 @@ TAG_WORDS = {
 TAG_WORDS = {k: re.compile(v, re.I) for k, v in TAG_WORDS.items()}
 INDOOR = re.compile(r'museum|museu|musée|museo|galler|cathedral|church|basilica|aquarium|market hall|covered market|palace|opera|theat|library|\bspa\b|hammam|\bbaths?\b|mall\b|synagogue|coffee|café|cafe\b', re.I)
 
-BORING = re.compile(r'stadium|\bSV\b|\bFC\b|football club|arena|\bcenter court|estadio|stade\b|stadion|kaseya|festival|\bbank\b|citibank|finanz|exchange|atm\b|marathon|supermarket|carrefour|post office|university|marathon|airport|hospital', re.I)
+BORING = re.compile(r'stadium|\bSV\b|\bFC\b|football club|arena|\bcenter court|estadio|stade\b|stadion|kaseya|festival|\bbank\b|citibank|finanz|exchange|atm\b|marathon|supermarket|carrefour|post office|university|airport|hospital', re.I)
 
 # kind of place -> kinds of listings where I look for it
 KIND_TAGS = {'eat': 'food', 'drink': 'nightlife', 'buy': 'shopping'}

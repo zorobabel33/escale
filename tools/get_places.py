@@ -31,7 +31,7 @@ def api(url, params):
     if os.path.exists(path):
         with open(path, encoding='utf-8') as f:
             return json.load(f)
-    for attempt in range(8):
+    for _ in range(8):
         wait = 15
         try:
             r = SESSION.get(url, params={**params, 'format': 'json', 'formatversion': 2}, timeout=60)

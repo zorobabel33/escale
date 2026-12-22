@@ -6,17 +6,15 @@ import copy
 import re
 from datetime import date, timedelta
 
-import numpy as np
-
 from . import online
 from .data import load_climate, load_destinations, load_places
-from .dates import SEASON_MONTHS, default_start
-from .geo import CITIES, COUNTRY
+from .dates import default_start
+from .geo import COUNTRY
 from .nlu import NLU, TASTES, normalize
 from .outside import add_city
 from .recommender import Recommender, Trip, flight_hours, flight_price
 from .spots import Spots
-from .text import (IN_SEASON, LANG_NAMES, MONTH_NAMES, SEASON_NAMES, TASTE_NAMES, date_range, join, say, short_date)
+from .text import (IN_SEASON, MONTH_NAMES, SEASON_NAMES, TASTE_NAMES, date_range, join, say, short_date)
 
 YES = re.compile(r"^(yes|yeah|yep|sure|ok|okay|of course|why not|go|please|yes please|let s go|oui|ouais|ok oui|carrement|bien sur|vas y|d accord|volontiers|avec plaisir|pourquoi pas|allez|grave|si|claro|vale|por supuesto|dale|venga|porque no)( (please|s il te plait|stp|por favor|merci|thanks|gracias))?[ !.]*$")
 NO = re.compile(r"^(no|nope|nah|not really|no thanks|non|non merci|pas vraiment|bof|no gracias|para nada)[ !.]*$")
@@ -478,7 +476,7 @@ class TravelBot:
             return out
         km = self.rec.km(dest, t)
         if km < 450:
-            out.append(self.say('r_near', km=round(km, -1).__int__(), city=t.origin[0]))
+            out.append(self.say('r_near', km=int(round(km, -1)), city=t.origin[0]))
         else:
             out.append(self.say('r_flight', h=round(flight_hours(km)), city=t.origin[0]))
         if t.nights or t.budget:

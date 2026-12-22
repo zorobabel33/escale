@@ -69,7 +69,7 @@ def wikidata(ids):
         for q, e in data.get('entities', {}).items():
             claims = e.get('claims', {})
 
-            def value(p):
+            def value(p, claims=claims):
                 try:
                     return claims[p][0]['mainsnak']['datavalue']['value']
                 except (KeyError, IndexError):

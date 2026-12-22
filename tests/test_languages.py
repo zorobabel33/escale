@@ -26,7 +26,7 @@ def test_the_language_does_not_change_the_ideas(bot):
     assert bot.rec.sbert is not None, 'the multilingual model is not loaded'
     same = {'fr': [], 'es': []}
     for en, fr, es in WISHES:
-        (top_en, text_en), (top_fr, text_fr), (top_es, text_es) = top3(bot, en), top3(bot, fr), top3(bot, es)
+        (top_en, _), (top_fr, text_fr), (top_es, text_es) = top3(bot, en), top3(bot, fr), top3(bot, es)
         same['fr'].append(len(set(top_en) & set(top_fr)) / 3)
         same['es'].append(len(set(top_en) & set(top_es)) / 3)
         assert min(text_fr, text_es) > 0.2, f'the text part is empty in French or Spanish for {en!r}'
