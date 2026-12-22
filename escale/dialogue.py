@@ -26,12 +26,13 @@ SWITCH = {'en': r'\b(speak|talk|answer|switch|continue|parle|reponds|habla|respo
 
 
 class TravelBot:
-    def __init__(self, internet=True):
+    def __init__(self, internet=True, screen=True):
         self.destinations = load_destinations()
         self.nlu = NLU(self.destinations)
         self.rec = Recommender(self.destinations, load_climate())
         self.spots = Spots(load_places(), self.destinations)
         self.internet = internet
+        self.screen = screen          # False in the terminal: there is no board on the right to click
         self.lang = 'en'
         self.lang_chosen = False
         self.reset()
@@ -440,6 +441,10 @@ class TravelBot:
         if len(self.ideas) < 3 or 'board' in self.asked:
             return ''
         self.asked.add('board')
+        if not self.screen:
+            # in the terminal the other ideas are not visible, I name them
+            others = join([self.short_city(r['id']) for r in self.ideas[2:5]], self.lang)
+            return '\n\n' + self.say('more_in_terminal', x=others)
         return '\n\n' + self.say('more_on_board')
 
     def seasons_text(self):
