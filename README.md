@@ -45,6 +45,7 @@ The site opens on http://localhost:8501 (`http://localhost:8501/?demo=1` replays
 - `experiments/`: the scripts that chose the settings (group strategy, threshold of the text part, fidelity of "why not X?")
 - `notebooks/Escale_project.ipynb`: how each part works, with the tests and the results
 - `report/`: the report in LaTeX (upload the folder to Overleaf and compile with pdfLaTeX)
+- `slides/`: the slides of the oral (PowerPoint and PDF)
 - `tools/`: the scripts that made the files of `data/` (no need to run them again). Order: `get_climate.py`,
   `get_places.py`, `get_more_places.py`, `get_cafes.py`, `get_photos.py`, then `build_places.py`, then `get_photo_credits.py`; `build_guide_vectors.py` computes
   `data/guide_vectors.npz` (the vectors of the guides for the sentence model)
