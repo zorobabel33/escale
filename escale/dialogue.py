@@ -24,6 +24,10 @@ SWITCH = {'en': r'\b(speak|talk|answer|switch|continue|parle|reponds|habla|respo
           'es': r'\b(speak|talk|answer|switch|continue|parle|reponds|habla|responde)\b.*\b(spanish|espagnol|espanol)\b|^(en )?espanol( por favor)?$|^spanish( please)?$|^espagnol$'}
 
 
+# the limits that the critiques add to the trip
+LIMITS = ('max_cost', 'max_total', 'min_temp', 'max_temp', 'max_km', 'min_km', 'max_fame', 'min_fun')
+
+
 class TravelBot:
     def __init__(self, internet=True, screen=True):
         self.destinations = load_destinations()
@@ -370,8 +374,9 @@ class TravelBot:
     # ------------------------------------------------------------------
     # suggestions of destinations
     # ------------------------------------------------------------------
-    def suggest(self, skip=()):
-        """Fills the board with ideas and returns the sentence that presents them."""
+    def suggest(self, skip=(), fresh=()):
+        """Fills the board with ideas and returns the sentence that presents them.
+        fresh: the limits that the critique of this message just set (see criticize)."""
         t = self.trip
         self.dest = None
         intro = ''
@@ -383,12 +388,25 @@ class TravelBot:
                 self.ideas = [r for rows in self.seasons.values() for r in rows]
                 return self.seasons_text() + '\n\n' + self.ask_next()
         ranked = self.rank(skip)
-        if ranked.empty and t.max_total:
+        if t.max_total and not ranked.empty:
+            # a cheaper idea must still fit the wishes: "history and food" then "too expensive" gave
+            # Djerba alone, cheaper but good for neither
+            ranked = ranked[[self.still_fits(r) for r in ranked.to_dict('records')]]
+        if ranked.empty and t.max_total and 'max_total' in fresh:
             # nothing cheaper fits the other wishes: I say it and keep the same ideas,
             # instead of removing every limit and showing something more expensive
             t.max_total = None
             ranked = self.rank(())
             intro = self.say('no_cheaper') + ' '
+        elif ranked.empty and fresh:
+            # the new critique does not fit with the older ones ("cheaper" then "less touristy"):
+            # the last message wins, the older limits go
+            for limit in LIMITS:
+                if limit not in fresh:
+                    setattr(t, limit, None)
+            ranked = self.rank(skip)
+            if not ranked.empty:
+                intro = self.say('kept_new') + ' '
         if ranked.empty:
             # the limits of the critiques are too strict together, I remove them
             t.max_cost = t.max_total = t.min_temp = t.max_temp = t.max_km = t.min_km = t.max_fame = t.min_fun = None
@@ -617,11 +635,21 @@ class TravelBot:
             return self.say('q_' + q)
         return ''
 
+    def still_fits(self, row):
+        # strong (4 or 5) for one of the tastes, and a good season when the weather is the point of the trip
+        t, dest = self.trip, row['id']
+        if t.likes and max(self.d.at[dest, x] for x in t.likes) < 4:
+            return False
+        if (t.wants('beach') or t.wants('snow') or t.climate == 'warm') and t.months():
+            return bool(self.rec.good_season(dest, int(row['month']), t))
+        return True
+
     def criticize(self, critiques):
         t = self.trip
         focus = self.dest or (self.ideas[0]['id'] if self.ideas else None)
         before = [r['id'] for r in self.ideas[:2]] if not self.dest else [self.dest]
         month = t.month or (int(self.ideas[0]['month']) if self.ideas else date.today().month)
+        before_limits = {limit: getattr(t, limit) for limit in LIMITS}
         for c in critiques:
             if c == 'cheaper':
                 if focus:
@@ -648,7 +676,8 @@ class TravelBot:
             elif c == 'livelier' and 'nightlife' not in t.likes:
                 t.likes.append('nightlife')
                 t.min_fun = 4
-        return self.say('crit_' + critiques[0]) + ' ' + self.suggest(skip=before if focus else ())
+        fresh = {limit for limit in LIMITS if getattr(t, limit) is not None and getattr(t, limit) != before_limits[limit]}
+        return self.say('crit_' + critiques[0]) + ' ' + self.suggest(skip=before if focus else (), fresh=fresh)
 
     def others(self):
         shown = [self.dest] if self.dest else [r['id'] for r in self.ideas[:8 if self.view == 'seasons' else 3]]

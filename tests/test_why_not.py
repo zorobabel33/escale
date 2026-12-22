@@ -33,8 +33,8 @@ def test_lower_in_the_ranking_gives_the_two_biggest_gaps(bot):
 def test_removed_by_a_rule_says_which_rule(bot):
     _, answer = talk(bot, 'un week-end de 3 jours en mai à deux, on aime la culture', 'pourquoi pas New York ?')
     assert answer.startswith("J'ai écarté New York") and text.T['b_short_stay']['fr'][0].split('{')[1].split('}')[1] in answer
-    _, answer = talk(bot, 'a week of sun in February for two, 1500 euros', 'cheaper', 'why not Marrakech?')
-    assert 'cheaper' in answer and answer.startswith('I left Marrakech out')
+    _, answer = talk(bot, 'museums and art in October for two', 'cheaper', 'why not Venice?')
+    assert 'cheaper' in answer and answer.startswith('I left Venice out')
 
 
 def test_a_country_gives_its_best_destination(bot):
