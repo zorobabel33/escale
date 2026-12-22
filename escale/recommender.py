@@ -3,6 +3,7 @@
 # The score mixes: the tastes, the weather at the dates of the user, the budget,
 # the distance, and the similarity (TF-IDF) between the words of the user and the guide.
 
+import zlib
 from dataclasses import dataclass, field
 
 import numpy as np
@@ -64,6 +65,11 @@ class Trip:
 
     def stay(self):
         return self.nights or 5
+
+
+def tie_breaker(dest):
+    # the same number for a destination on every computer, between 0 and 1, unrelated to its features
+    return zlib.crc32(dest.encode()) / 2 ** 32
 
 
 def flight_hours(km):
@@ -297,8 +303,12 @@ class Recommender:
             if total and weights['budget']:
                 # over the budget: the more it costs, the more it goes down in the list
                 score -= 0.6 * np.clip(self.costs(dest, trip)['total'] / total - 1.1, 0, 1)
-            rows.append({'id': dest, 'score': score, 'month': best, **parts})
-        df = pd.DataFrame(rows, columns=['id', 'score', 'month', *WEIGHTS]).sort_values('score', ascending=False)
+            rows.append({'id': dest, 'score': score, 'month': best, **parts, 'tie': tie_breaker(dest)})
+        # equal scores are frequent when a part is removed (375 of the 400 users of "tastes only"). The default
+        # sort of pandas is not stable, so the order of the ties changed with its version, and the order of
+        # the file is not neutral either: a fixed pseudo-random order per destination
+        df = pd.DataFrame(rows, columns=['id', 'score', 'month', *WEIGHTS, 'tie'])
+        df = df.sort_values(['score', 'tie'], ascending=[False, True], kind='stable').drop(columns='tie')
         return (self.diversify(df, top) if variety else df.head(top)).reset_index(drop=True)
 
     def diversify(self, df, top):

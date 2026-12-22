@@ -92,7 +92,7 @@ class Spots:
         else:
             df = df[df['kind'].isin(['see', 'do'])]
             score = self.score(df, trip.likes, trip.dislikes)
-        return df.assign(score=score).sort_values('score', ascending=False).head(n).to_dict('records')
+        return df.assign(score=score).sort_values('score', ascending=False, kind='stable').head(n).to_dict('records')
 
     def available_tags(self, dest, least=3):
         df = self.of(dest)
@@ -108,7 +108,7 @@ class Spots:
         gap = (df['level'].replace(0, 2) - trip.level).abs()
         known = df['level'] > 0
         quality = 0.5 * known + 0.3 * (df['url'] != '') + 0.3 * (df['text'].str.len() > 60) + 0.2 * (df['photo'] != '')
-        return df.assign(score=quality - gap).sort_values('score', ascending=False).head(n).to_dict('records')
+        return df.assign(score=quality - gap).sort_values('score', ascending=False, kind='stable').head(n).to_dict('records')
 
     # ------------------------------------------------------------------
     # day by day plan
