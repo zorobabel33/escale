@@ -8,3 +8,7 @@ pydeck==0.9.4
 requests==2.34.2
 matplotlib==3.11.2
 jupyter==1.1.1
+# the text part of the recommender (multilingual SBERT, escale/meaning.py); without them the bot falls back to TF-IDF
+sentence-transformers==6.3.0
+transformers==5.27.1
+torch==2.16.0

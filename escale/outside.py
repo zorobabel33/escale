@@ -7,7 +7,7 @@ from urllib.parse import quote
 import numpy as np
 import pandas as pd
 
-from . import online
+from . import meaning, online
 from .nlu import TASTES
 from .spots import is_indoor, make_tags
 from .wikivoyage import intro, listings
@@ -139,6 +139,10 @@ def add_city(bot, name):
     rec.matrix = rec.d[TASTES].to_numpy(float) / 5
     from scipy.sparse import vstack
     rec.text = vstack([bot.rec.text, bot.rec.tfidf.transform([start + ' ' + body])]).tocsr()
+    if rec.sbert is not None:
+        new = meaning.guide_vectors(rec.sbert, start + ' ' + body)
+        rec.passages = np.vstack([bot.rec.passages, new])
+        rec.owner = np.concatenate([bot.rec.owner, np.full(len(new), len(bot.rec.d))])
     rec.fame = pd.concat([bot.rec.fame, pd.Series([0.5], index=[dest])])
     bot.rec = rec
     bot.spots = type(bot.spots)({**bot.spots.places, dest: places[COLUMNS]}, rec.d)

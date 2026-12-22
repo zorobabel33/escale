@@ -23,6 +23,9 @@ venv/bin/python -m pip install -r requirements.txt
 venv/bin/python -m streamlit run app.py
 ```
 
+The first start downloads the multilingual sentence model (about 460 MB, once). To keep it off the C: drive,
+set the environment variable `HF_HOME` (for example `D:\cache\huggingface`) before the first start.
+
 The site opens on http://localhost:8501 (`http://localhost:8501/?demo=1` replays a demo conversation).
 `python chat_cli.py` (with the venv python) is the same bot in the terminal.
 
@@ -31,6 +34,7 @@ The site opens on http://localhost:8501 (`http://localhost:8501/?demo=1` replays
 - `app.py`, `style.css`: the website
 - `escale/nlu.py`, `dates.py`, `geo.py`: understand the message (language, intent, dates, budget, tastes, places)
 - `escale/recommender.py`: choose the destinations
+- `escale/meaning.py`: compare the meaning of the wishes with the travel guides, in any language (multilingual SBERT)
 - `escale/spots.py`: choose the places and build the plan of each day
 - `escale/links.py`: the links to the booking sites with the filters
 - `escale/dialogue.py`, `text.py`: the conversation and the sentences
@@ -39,7 +43,8 @@ The site opens on http://localhost:8501 (`http://localhost:8501/?demo=1` replays
 - `notebooks/Escale_project.ipynb`: how each part works, with the tests and the results
 - `report/`: the report in LaTeX (upload the folder to Overleaf and compile with pdfLaTeX)
 - `tools/`: the scripts that made the files of `data/` (no need to run them again). Order: `get_climate.py`,
-  `get_places.py`, `get_more_places.py`, `get_cafes.py`, `get_photos.py`, then `build_places.py`
+  `get_places.py`, `get_more_places.py`, `get_cafes.py`, `get_photos.py`, then `build_places.py`; `build_guide_vectors.py` computes
+  `data/guide_vectors.npz` (the vectors of the guides for the sentence model)
 
 ## Good to know
 

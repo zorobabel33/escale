@@ -296,10 +296,11 @@ class TravelBot:
             t.bad_zones += p.refused_zones
             t.zones = [z for z in t.zones if z not in p.refused_zones]
             changed.append(self.say('no_x', x=join([self.zone_name(z) for z in p.refused_zones], self.lang)))
-        # the words of the user, for the comparison with the travel guides. The guides are in
-        # English so this part helps less in French and Spanish, the tastes do most of the work.
-        if self.lang == 'en' and (p.likes or p.intent == 'wish') and not p.dislikes:
-            t.words = (t.words + ' ' + p.norm)[-300:]
+        # the words of the user, for the comparison with the travel guides. Before, only in English
+        # (the guides are in English and TF-IDF needs the same words): the same wish gave other
+        # cities in French. The multilingual model compares the meaning, so every language counts.
+        if (p.likes or p.intent == 'wish') and not p.dislikes:
+            t.words = (t.words + ' ' + p.text)[-300:]
         return changed
 
     def zone_name(self, zone):

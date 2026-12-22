@@ -9,6 +9,7 @@ import numpy as np
 import pandas as pd
 from sklearn.feature_extraction.text import TfidfVectorizer
 
+from . import meaning
 from .dates import SEASON_MONTHS
 from .geo import distance, in_zone
 from .nlu import TASTES
@@ -39,7 +40,7 @@ class Trip:
     zones: list = field(default_factory=list)
     bad_zones: list = field(default_factory=list)
     refused: list = field(default_factory=list)
-    words: str = ''                  # free words of the user, for the TF-IDF part
+    words: str = ''                  # free words of the user, compared with the travel guides (text part)
     # limits that come from the critiques ("cheaper", "warmer"...)
     max_cost: float = None
     max_total: float = None          # "cheaper": the whole trip (flights included) must cost less than what was shown
@@ -81,8 +82,20 @@ class Recommender:
         self.matrix = destinations[TASTES].to_numpy(float) / 5
         self.tfidf = TfidfVectorizer(stop_words='english', sublinear_tf=True, min_df=2, max_df=0.7, ngram_range=(1, 2))
         self.text = self.tfidf.fit_transform(destinations['intro'] + ' ' + destinations['text'])
+        # the text part compares the meaning (multilingual SBERT, see meaning.py); TF-IDF stays as a
+        # fallback when the model or the vectors of the guides are missing
+        found = meaning.load_vectors(list(destinations.index))
+        self.passages, self.owner = found or (None, None)
+        # loading the model takes about 10 s (torch): it is done in the background, so the bot starts at once
+        self.loader = meaning.Loader() if found else None
+        self.query_vectors = {}
         # a destination with a long guide is a famous one, I use it for "less touristy"
         self.fame = destinations['text'].str.len().rank(pct=True)
+
+    @property
+    def sbert(self):
+        # the sentence model, waiting for the end of the loading if needed; None means TF-IDF
+        return self.loader.model() if self.loader else None
 
     # ------------------------------------------------------------------
     def weather(self, dest, month):
@@ -235,6 +248,21 @@ class Recommender:
                 return False
         return True
 
+    def text_scores(self, words):
+        # between 0 and 1 for each destination: the closest guide gets 1
+        if self.sbert is not None:
+            if words not in self.query_vectors:
+                self.query_vectors[words] = meaning.encode(self.sbert, [words])[0]
+            s = meaning.scores(self.query_vectors[words], self.passages, self.owner, len(self.d))
+            # the similarities of meaning are all between about 0.3 and 0.7. Stretched from the minimum,
+            # 40% of the guides were above 0.7 and the text part did not separate anything: only the guides
+            # closer than the median get points, like TF-IDF where most guides share no word with the user
+            # (experiments/measure_languages.py: the same top 3 as in English for 87% in French, 97% in Spanish)
+            median = np.median(s)
+            return np.clip((s - median) / (s.max() - median), 0, 1) if s.max() > median else np.zeros(len(self.d))
+        s = (self.text @ self.tfidf.transform([words]).T).toarray().ravel()
+        return s / s.max() if s.max() > 0 else s
+
     def rank(self, trip, month=None, top=8, variety=True, weights=None):
         # weights can be changed to test the model without one part (see evaluation.py)
         weights = weights or WEIGHTS
@@ -242,8 +270,7 @@ class Recommender:
         taste = self.taste_scores(trip)
         words = np.zeros(len(self.d))
         if trip.words:
-            words = (self.text @ self.tfidf.transform([trip.words]).T).toarray().ravel()
-            words = words / words.max() if words.max() > 0 else words
+            words = self.text_scores(trip.words)
         rows = []
         for k, dest in enumerate(self.d.index):
             best = max(months, key=lambda m: self.weather_score(dest, m, trip)) if months else None
