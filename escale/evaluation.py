@@ -5,6 +5,7 @@
 # 3. the day by day plans: are the places of a day close, and are the museums on the rainy days?
 # 4. the cities that are not in our list, added during the chat
 
+import copy
 import json
 import os
 import random
@@ -15,6 +16,7 @@ import numpy as np
 import pandas as pd
 from scipy.stats import spearmanr
 
+from . import group as group_module
 from .data import DATA
 from .geo import distance
 from .nlu import LANGS, SMALL_WORDS, TASTES, normalize
@@ -204,6 +206,59 @@ def evaluate_recommender(rec, users, top=3):
     table = df.groupby('model', sort=False)[['tastes', 'weather', 'budget', 'flight', 'all']].mean()
     table['different destinations'] = [len(set(shown[m])) for m in table.index]
     table['fame (0 to 1)'] = [np.mean([rec.fame[d] for d in shown[m]]) for m in table.index]
+    return table, df
+
+
+# ----------------------------------------------------------------------
+# 2b. groups: several people who do not want the same thing
+# ----------------------------------------------------------------------
+GROUP_TASTES = [t for t in TASTE_CHOICES if t not in ('snow', 'family')]     # family and snow are for the whole group
+
+
+def random_groups(n=300, seed=0):
+    """Fake groups of 2 to 4 friends: a month, one or two tastes for each member, sometimes a budget."""
+    rng = random.Random(seed)
+    groups = []
+    while len(groups) < n:
+        size = rng.choice([2, 3, 3, 4])
+        members = [{'name': f'm{k}', 'likes': rng.sample(GROUP_TASTES, rng.choice([1, 1, 2])), 'dislikes': []} for k in range(size)]
+        if len({tuple(sorted(m['likes'])) for m in members}) < 2:
+            continue                       # everybody wants the same: not a group problem
+        t = Trip(month=rng.randint(1, 12), nights=rng.choice([3, 4, 5, 7, 7, 10]), adults=size, members=members,
+                 likes=list(dict.fromkeys(x for m in members for x in m['likes'])))
+        if rng.random() < 0.6:
+            t.budget = rng.choice([600, 800, 1000, 1500]) * size
+        groups.append(t)
+    return groups
+
+
+def member_happiness(rec, dest, member):
+    # with the hand scores (0 to 5) of the tastes of this member: mean of his tastes, and "served" if one is 4 or 5
+    scores = [rec.d.at[dest, t] for t in member['likes']]
+    return np.mean(scores) / 5, max(scores) >= 4
+
+
+def evaluate_groups(rec, groups, top=3):
+    """Each strategy against the old behaviour (all the tastes of the group in one profile)."""
+    rows = []
+    for name in ('one merged profile', *group_module.STRATEGIES):
+        for k, g in enumerate(groups):
+            if name == 'one merged profile':
+                trip = copy.copy(g)
+                trip.members = []
+            else:
+                trip = copy.copy(g)
+                trip.strategy = name
+            for rank, dest in enumerate(rec.rank(trip, top=top)['id']):
+                happy = [member_happiness(rec, dest, m) for m in g.members]
+                cost = rec.costs(dest, g)['total']
+                rows.append({'strategy': name, 'group': k, 'rank': rank, 'dest': dest,
+                             'mean happiness': np.mean([h for h, _ in happy]), 'least happy member': min(h for h, _ in happy),
+                             'everyone served': all(s for _, s in happy), 'weather': bool(rec.good_season(dest, g.month, g)),
+                             'budget': cost <= g.budget if g.budget else np.nan})
+    df = pd.DataFrame(rows)
+    table = df.groupby('strategy', sort=False)[['mean happiness', 'least happy member', 'everyone served', 'weather', 'budget']].mean()
+    table['different destinations'] = df.groupby('strategy', sort=False)['dest'].nunique()
     return table, df
 
 

@@ -81,6 +81,7 @@ def what_i_understood(b):
     details = {'language': p.lang, 'intent': f'{p.intent} ({p.confidence:.2f})', 'tab': p.ask, 'dates': {k: str(v) for k, v in p.dates.items()},
                'likes': p.likes, 'dislikes': p.dislikes, 'climate': p.climate, 'budget': p.budget and f'{p.budget} {p.budget_unit}', 'adults': p.adults,
                'children': p.children, 'destinations': p.destinations, 'zones': p.countries + p.regions, 'from': p.origin and p.origin[0], 'critiques': p.critiques,
+               'group': '; '.join(f"{m['name']}: {', '.join(m['likes'])}" for m in p.members),
                'not': p.refused + p.refused_zones, 'max flight': p.max_hours and f'{p.max_hours:g} h'}
     return ' | '.join(f'{k}: {v}' for k, v in details.items() if v)
 

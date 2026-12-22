@@ -10,6 +10,7 @@ from . import online
 from .data import load_climate, load_destinations, load_places
 from .dates import default_start
 from .geo import COUNTRY
+from .group import find_members
 from .nlu import NLU, TASTES, normalize
 from .outside import add_city
 from .recommender import Recommender, Trip, flight_hours, flight_price
@@ -155,6 +156,9 @@ class TravelBot:
             return self.say('ok_no')
 
         changed = self.remember(p)
+        if p.members and not p.destinations and not p.critiques:
+            # I say what I understood for each one, so a mistake can be corrected at once
+            return self.say('group_ok', who=self.members_text()) + ' ' + self.suggest()
 
         # 1. the user talks about one or several precise destinations
         if p.refused:
@@ -269,6 +273,22 @@ class TravelBot:
             t.climate = p.climate
             t.min_temp = t.max_temp = None
             changed.append(self.say('c_' + p.climate))
+        if len(t.members) >= 2 and p.likes and not p.members:
+            one = find_members(self.nlu, p, minimum=1)
+            for m in t.members:
+                for x in one:
+                    if x['name'] == m['name']:
+                        m['likes'] = list(dict.fromkeys(m['likes'] + x['likes']))
+                if not one:
+                    # nobody named: the whole group
+                    m['likes'] = list(dict.fromkeys(m['likes'] + p.likes))
+        if p.members:
+            # a group with different wishes: the same name again replaces its tastes, a new name is added
+            known = {m['name']: m for m in t.members}
+            known.update({m['name']: m for m in p.members})
+            t.members = list(known.values())
+            if not t.people_known and not p.adults:
+                t.adults, t.people_known = len(t.members), True
         if p.adults or p.children:
             t.adults = p.adults or t.adults
             t.children = p.children or (0 if p.adults else t.children)
@@ -332,7 +352,11 @@ class TravelBot:
             out.append(self.say(f'l_{t.level}'))
         if t.origin_known:
             out.append(self.say('from_city', x=t.origin[0]))
-        out += [TASTE_NAMES[self.lang][x] for x in t.likes]
+        if len(t.members) >= 2:
+            colon = ' : ' if self.lang == 'fr' else ': '
+            out += [f"{self.member_name(m)}{colon}{self.tastes(m['likes'][:2])}" for m in t.members]
+        else:
+            out += [TASTE_NAMES[self.lang][x] for x in t.likes]
         out += [self.say('no_x', x=TASTE_NAMES[self.lang][x]) for x in t.dislikes]
         if t.climate:
             out.append(self.say('c_' + t.climate))
@@ -408,7 +432,7 @@ class TravelBot:
         # idea fails the rule of thumb of the travel guides, and what would be better. Only for the trips where
         # the weather is the point (beach, snow, warm), a city in winter is still a normal trip
         t, first = self.trip, self.ideas[0]
-        kind = 'snow' if 'snow' in t.likes else 'beach' if 'beach' in t.likes else 'warm' if t.climate == 'warm' else None
+        kind = 'snow' if t.wants('snow') else 'beach' if t.wants('beach') else 'warm' if t.climate == 'warm' else None
         month = int(first['month'])
         if not kind or not t.months() or self.rec.good_season(first['id'], month, t):
             return ''
@@ -456,6 +480,20 @@ class TravelBot:
                 lines.append(self.say('season_one', season=SEASON_NAMES[self.lang][season], a=names[0]))
         return '\n'.join(lines)
 
+    def member_name(self, m, after=False):
+        if m['name'] != 'me':
+            return m['name']
+        return self.say('me_after' if after else 'me_subject')
+
+    def members_text(self):
+        colon = ' : ' if self.lang == 'fr' else ': '
+        return '; '.join(f"{self.member_name(m)}{colon}{self.tastes(m['likes'][:2])}" for m in self.trip.members)
+
+    def member_reason(self, d, m):
+        # what this member gets there: the best of his tastes, with the score of the guide (0 to 5)
+        best = max(m['likes'], key=lambda x: d[x])
+        return self.say('r_member', taste=TASTE_NAMES[self.lang][best], n=int(d[best]), who=self.member_name(m, after=True))
+
     def reasons(self, row, short=False):
         # why this destination: weather, tastes, distance and price
         dest, t = row['id'], self.trip
@@ -470,7 +508,9 @@ class TravelBot:
         if not t.likes:
             possible = self.rec.open_tastes(dest, int(row['month']))
             mine = sorted([x for x in TASTES if possible[x] >= 4], key=lambda x: -possible[x])[:2]
-        if mine:
+        if len(t.members) >= 2:
+            out.append(join([self.member_reason(d, m) for m in t.members], self.lang))
+        elif mine:
             out.append(self.say('r_taste', x=self.tastes(mine[:3])))
         if short:
             return out

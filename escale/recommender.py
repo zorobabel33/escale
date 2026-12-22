@@ -10,7 +10,7 @@ import numpy as np
 import pandas as pd
 from sklearn.feature_extraction.text import TfidfVectorizer
 
-from . import meaning
+from . import group, meaning
 from .dates import SEASON_MONTHS
 from .geo import distance, in_zone
 from .nlu import TASTES
@@ -51,6 +51,9 @@ class Trip:
     min_km: float = None
     max_fame: float = None
     min_fun: int = None
+    # a group with different wishes: [{'name', 'likes', 'dislikes'}, ...] (group.py), empty for one profile
+    members: list = field(default_factory=list)
+    strategy: str = group.DEFAULT
 
     @property
     def people(self):
@@ -65,6 +68,13 @@ class Trip:
 
     def stay(self):
         return self.nights or 5
+
+    def wants(self, taste):
+        # beach and snow change the weather that is good and remove some places. In a group, only when at least
+        # half of the members want it: one beach lover must not send three museum lovers to a beach in July
+        if len(self.members) >= 2:
+            return sum(taste in m['likes'] for m in self.members) * 2 >= len(self.members)
+        return taste in self.likes
 
 
 def tie_breaker(dest):
@@ -116,12 +126,12 @@ class Recommender:
         t = w['tmax']
         dry = 1 - min(1, w['rain_days'] / 22)
         sun = min(1, w['sun_hours'] / 10)
-        if 'snow' in trip.likes and trip.climate != 'warm':
+        if trip.wants('snow') and trip.climate != 'warm':
             # the weather station is in the valley, the ski slopes have snow all the winter
             slopes = 0.75 if month in (12, 1, 2, 3) and self.d.at[dest, 'snow'] >= 4 else 0
             snow = max(slopes, min(1, w['snow_cm'] / 35))
             return 0.75 * snow + 0.25 * (t < 6)
-        if 'beach' in trip.likes:
+        if trip.wants('beach'):
             heat = np.interp(t, [17, 21, 25, 32, 37, 42], [0, 0.35, 0.95, 1, 0.65, 0.25])
         elif trip.climate == 'warm':
             heat = np.interp(t, [14, 19, 23, 31, 36, 42], [0, 0.5, 1, 1, 0.6, 0.2])
@@ -136,25 +146,35 @@ class Recommender:
         # rules of thumb from travel guides, written apart from the weather score above:
         # the bot uses them to warn the user, the evaluation uses them to check the ideas
         w = self.weather(dest, month)
-        if 'snow' in trip.likes:
+        if trip.wants('snow'):
             return w['snow_cm'] >= 5 or (self.d.at[dest, 'snow'] >= 4 and month in (12, 1, 2, 3))
-        if 'beach' in trip.likes:
+        if trip.wants('beach'):
             return w['tmax'] >= 24 and w['rain_days'] <= 10
         if trip.climate == 'warm':
             return w['tmax'] >= 22
         return 12 <= w['tmax'] <= 32 and w['rain_days'] <= 14
 
     def taste_scores(self, trip):
-        if not trip.likes:
+        if len(trip.members) >= 2:
+            # a group: one score for each member, then one for the group (group.aggregate)
+            return group.aggregate(self.member_scores(trip), trip.strategy)
+        return self.taste_vector(trip.likes, trip.dislikes)
+
+    def member_scores(self, trip):
+        # one column per member of the group, between 0 and 1
+        return np.column_stack([self.taste_vector(m['likes'], m['dislikes']) for m in trip.members])
+
+    def taste_vector(self, likes, dislikes):
+        if not likes:
             # I know nothing yet: a place with a bit of everything (see also open_tastes)
             base = np.sort(self.matrix, axis=1)[:, -5:].mean(axis=1)
         else:
-            user = np.array([1.0 if t in trip.likes else 0.0 for t in TASTES])
+            user = np.array([1.0 if t in likes else 0.0 for t in TASTES])
             # the mean says if it is strong everywhere, the minimum avoids a city that forgets one wish
             chosen = self.matrix[:, user > 0]
             base = 0.6 * chosen.mean(axis=1) + 0.4 * chosen.min(axis=1)
-        if trip.dislikes:
-            bad = self.matrix[:, [TASTES.index(t) for t in trip.dislikes]]
+        if dislikes:
+            bad = self.matrix[:, [TASTES.index(t) for t in dislikes]]
             base = base - 0.35 * bad.mean(axis=1)
         return np.clip(base, 0, 1)
 
@@ -244,7 +264,7 @@ class Recommender:
             return False
         if trip.min_fun and d['nightlife'] < trip.min_fun:
             return False
-        if 'snow' in trip.likes and d['snow'] < 3 or 'beach' in trip.likes and d['beach'] < 3:
+        if trip.wants('snow') and d['snow'] < 3 or trip.wants('beach') and d['beach'] < 3:
             return False
         if trip.stay() <= 4 and flight_hours(km) > 5.5 and not trip.zones and not trip.min_km:
             return False

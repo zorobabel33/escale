@@ -17,6 +17,7 @@ from sklearn.pipeline import FeatureUnion, Pipeline
 
 from .dates import NUMBERS, read_dates, to_int
 from .geo import CITIES, COUNTRIES, REGION_WORDS
+from .group import find_members
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LANGS = ('en', 'fr', 'es')
@@ -136,6 +137,7 @@ class Parse:
     critiques: list = field(default_factory=list)
     max_hours: float = None          # "5 hours of flight maximum"
     position: int = None             # "the second one"
+    members: list = field(default_factory=list)   # a group: who wants what (group.py)
 
     def has_details(self):
         return bool(self.dates or self.likes or self.dislikes or self.climate or self.budget or self.level or self.adults
@@ -407,6 +409,7 @@ class NLU:
         self.find_tastes(p)
         self.find_budget(p)
         self.find_people(p)
+        p.members = find_members(self, p)
         p.critiques = [k for k, pattern in CRITIQUES.items() if re.search(pattern, p.norm)]
         for intent, pattern in ASKS:
             if re.search(pattern, p.norm):
