@@ -107,6 +107,8 @@ T = {
                     'es': ["{city} encaja mejor para eso ({t}°)."]},
     'better_month': {'en': ["There, {month} would be much better."], 'fr': ["Là-bas, {month} serait bien mieux."],
                      'es': ["Allí, {month} sería mucho mejor."]},
+    'story_not_loaded': {'fr': ["Je n'ai pas pu charger l'histoire en français : voici le début du guide, en anglais."],
+                         'es': ["No pude cargar la historia en español: aquí tienes el principio de la guía, en inglés."]},
     'guide_in_english': {'fr': ["Sans internet, je n'ai pas l'histoire en français : voici le début du guide, en anglais."],
                          'es': ["Sin internet no tengo la historia en español: aquí tienes el principio de la guía, en inglés."]},
     'more_in_terminal': {'en': ["Other ideas: {x}. Say a name to see it."], 'fr': ["Autres idées : {x}. Dis un nom pour la voir."],

@@ -72,7 +72,7 @@ class TravelBot:
 
     def say(self, key, **values):
         text = say(key, self.lang, **values)
-        # "1 days" -> "1 day"
+        # "1 days" becomes "1 day"
         return re.sub(r'(?<![\d.,])1 (day|jour|día|hour|heure|hora|night|nuit|noche)s\b', r'1 \1', text)
 
     def city(self, dest=None):
@@ -80,7 +80,7 @@ class TravelBot:
         return name
 
     def short_city(self, dest=None):
-        # "Iceland (Reykjavik)" -> "Iceland"
+        # "Iceland (Reykjavik)" becomes "Iceland"
         return self.city(dest).split(' (')[0]
 
     def search_name(self, dest=None):
@@ -849,13 +849,15 @@ class TravelBot:
             text = story['text']
             if len(text) > 520:
                 text = text[:520].rsplit('. ', 1)[0] + '.'
-            return text.replace('—', ',') + ' ' + self.say('about_more', url=story['url'])
+            return text.replace('\u2014', ',') + ' ' + self.say('about_more', url=story['url'])
         # the guide can start with a note like ": Not to be confused with Alanya..."
         intro = re.sub(r'^\s*:[^.]*\.\s*', '', d['intro'])
         intro = intro[:500].rsplit('. ', 1)[0] + '.'
-        # without internet there is no Wikipedia page in French or Spanish: the guide is in English, I say it
-        # instead of switching to English without a word
-        return intro if self.lang == 'en' else self.say('guide_in_english') + '\n\n' + intro
+        # no Wikipedia page in French or Spanish (no internet, or the request failed): the guide is in English,
+        # I say it instead of switching to English without a word
+        if self.lang == 'en':
+            return intro
+        return self.say('story_not_loaded' if self.internet else 'guide_in_english') + '\n\n' + intro
 
     def tab_practical(self, p=None):
         c = COUNTRY.get(self.d.at[self.dest, 'country'])
