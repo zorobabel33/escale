@@ -50,6 +50,7 @@ NO_COLD = r"(not (?:too )?cold|pas (?:trop )?froid|no (?:muy |demasiado )?(?:fri
 
 NEGATION = re.compile(r"\b(no|not|don t|dont|doesn t|isn t|without|never|hate|hates|dislike|avoid|avoiding|except|pas|sans|deteste|detestons|aucun|aucune|eviter|evite|ni|"
                       r"sauf|odio|odiamos|sin|nada|evitar|nunca|excepto|tired of|fed up with|bored of|marre)\b")
+WHY_NOT = r"\b(?:why not|why don t you (?:suggest|propose)|pourquoi pas|pourquoi (?:tu )?(?:ne )?(?:proposes?|conseilles?) pas|por que no)"
 CLAUSE = re.compile(r"(?:[,;.!?]+|\bbut\b|\bmais\b|\bpero\b|\bhowever\b|\bpar contre\b|\bplutot\b|\brather\b|\binstead\b|\bsino\b|\bi (?:love|like|want|prefer)\b|\bj (?:aime|adore|veux|prefere)\b|\bme (?:gusta|encanta)\b)")
 
 # critiques of the destination on screen: each one changes the next search
@@ -138,6 +139,7 @@ class Parse:
     max_hours: float = None          # "5 hours of flight maximum"
     position: int = None             # "the second one"
     members: list = field(default_factory=list)   # a group: who wants what (group.py)
+    why_not: bool = False            # "why not Rome?": a question about a place, not a refusal
 
     def has_details(self):
         return bool(self.dates or self.likes or self.dislikes or self.climate or self.budget or self.level or self.adults
@@ -210,6 +212,10 @@ class NLU:
 
         def negative(start):
             before = re.split(r' , | but | mais | pero ', t[:start])[-1]
+            # "why not Rome?" was read as a refusal: the bot answered "Okay, I forget Rome"
+            if re.search(WHY_NOT + r'(?: (?:the|la|le|les|el|los|las|l))? *$', before):
+                p.why_not = True
+                return False
             before = re.sub(r'\b(pas|not|no) (trop |too |muy )?(chere?s?|expensive|caro|loin|far|lejos)\b', ' ', before)     # "hotel pas cher a Prague"
             return bool(NEGATION.search(' '.join(before.split()[-7:])))
 

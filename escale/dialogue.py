@@ -9,11 +9,11 @@ from datetime import date, timedelta
 from . import online
 from .data import load_climate, load_destinations, load_places
 from .dates import default_start
-from .geo import COUNTRY
+from .geo import COUNTRY, in_zone
 from .group import find_members
 from .nlu import NLU, TASTES, normalize
 from .outside import add_city
-from .recommender import Recommender, Trip, flight_hours, flight_price
+from .recommender import WEIGHTS, Recommender, Trip, flight_hours, flight_price
 from .spots import Spots
 from .text import (IN_SEASON, MONTH_NAMES, SEASON_NAMES, TASTE_NAMES, date_range, join, say, short_date)
 
@@ -155,6 +155,9 @@ class TravelBot:
         if NO.match(p.norm):
             return self.say('ok_no')
 
+        if p.why_not and (p.destinations or p.countries) and (self.ideas or self.dest):
+            # "why not Rome?": a question about the ranking, nothing changes in the trip
+            return self.why_not(p)
         changed = self.remember(p)
         if p.members and not p.destinations and not p.critiques:
             # I say what I understood for each one, so a mistake can be corrected at once
@@ -480,6 +483,79 @@ class TravelBot:
                 lines.append(self.say('season_one', season=SEASON_NAMES[self.lang][season], a=names[0]))
         return '\n'.join(lines)
 
+    # ------------------------------------------------------------------
+    # "why not X?": the hard rule that removes it, or the parts of the score where it loses
+    # ------------------------------------------------------------------
+    def why_not(self, p):
+        t = self.trip
+        if p.destinations:
+            dest = p.destinations[0]
+        else:
+            # a country: its best destination for this trip, or the first one if none is allowed
+            ranked = self.rec.rank(t, top=len(self.d), variety=False)
+            inside = [x for x in self.d.index if any(in_zone(x, self.d.loc[x], z) for z in p.countries)]
+            if not inside:
+                return self.say('city_unknown', x=p.text, ideas=self.ideas_text())
+            ranked_inside = [x for x in ranked['id'] if x in inside]
+            dest = ranked_inside[0] if ranked_inside else inside[0]
+        shown = [r['id'] for r in self.ideas]
+        if dest in shown[:2]:
+            return self.say('wn_shown', city=self.short_city(dest), k=shown.index(dest) + 1)
+        months = t.months()
+        month = max(months, key=lambda m: self.rec.weather_score(dest, m, t)) if months else None
+        blocked = self.rec.blockers(dest, t, month)
+        if blocked:
+            why = join([self.blocker_text(x, dest, month) for x in blocked[:2]], self.lang)
+            answer = self.say('wn_blocked', city=self.short_city(dest), why=why)
+        else:
+            ranked = self.rec.rank(t, top=len(self.d), variety=False)
+            row = ranked[ranked['id'] == dest].iloc[0]
+            first = self.ideas[0] if self.ideas else ranked.iloc[0]
+            why = join([self.gap_text(part, row, first) for part in self.gaps(row, first)[:2]], self.lang)
+            answer = self.say('wn_lower', city=self.short_city(dest), k=int(ranked.index[ranked['id'] == dest][0]) + 1,
+                              n=len(ranked), first=self.short_city(first['id']), why=why)
+        self.offer = 'show:' + dest
+        return answer + ' ' + self.say('wn_offer')
+
+    def gaps(self, row, first):
+        # where the first idea wins, in points of score (weights of the recommender and the penalties)
+        lost = {part: WEIGHTS[part] * (first[part] - row[part]) for part in WEIGHTS}
+        lost['weather'] += row['penalty_weather'] - first['penalty_weather']
+        lost['budget'] += row['penalty_budget'] - first['penalty_budget']
+        return [part for part, v in sorted(lost.items(), key=lambda x: -x[1]) if v > 0.005] or ['taste']
+
+    def gap_text(self, part, row, first):
+        a, b, t = row['id'], first['id'], self.trip
+        other = self.short_city(b)
+        if part == 'weather':
+            if t.wants('snow'):
+                return self.say('g_snow', first=other)
+            ma, mb = int(row['month']), int(first['month'])
+            return self.say('g_weather', t=round(self.rec.weather(a, ma)['tmax']), month=self.month_name(ma),
+                            t1=round(self.rec.weather(b, mb)['tmax']), first=other)
+        if part == 'budget':
+            return self.say('g_budget', c=f"{self.rec.costs(a, t)['total']:.0f}", c1=f"{self.rec.costs(b, t)['total']:.0f}", first=other)
+        if part == 'distance':
+            return self.say('g_distance', h=round(flight_hours(self.rec.km(a, t))), h1=round(flight_hours(self.rec.km(b, t))), first=other)
+        if part == 'text':
+            return self.say('g_text')
+        # tastes: the wish (and the member, in a group) where the difference is the biggest
+        people = t.members if len(t.members) >= 2 else [{'name': None, 'likes': t.likes or list(TASTES)}]
+        drop, taste, who = max((self.d.at[b, x] - self.d.at[a, x], x, m) for m in people for x in m['likes'])
+        values = {'taste': TASTE_NAMES[self.lang][taste], 'n': int(self.d.at[a, taste]), 'n1': int(self.d.at[b, taste]), 'first': other}
+        if who['name']:
+            return self.say('g_taste_who', who=self.member_name(who, after=True), **values)
+        return self.say('g_taste', **values)
+
+    def blocker_text(self, reason, dest, month):
+        t, d = self.trip, self.d.loc[dest]
+        km = self.rec.km(dest, t)
+        values = {'cost': f"{self.rec.costs(dest, t)['total']:.0f}", 'h': round(flight_hours(km)), 'n': t.stay(),
+                  'snow': int(d['snow']), 'beach': int(d['beach']), 'fun': int(d['nightlife'])}
+        if month:
+            values.update(t_=round(self.rec.weather(dest, month)['tmax']), month=self.month_name(month))
+        return self.say('b_' + reason, **values)
+
     def member_name(self, m, after=False):
         if m['name'] != 'me':
             return m['name']
@@ -767,6 +843,8 @@ class TravelBot:
     # small talk
     # ------------------------------------------------------------------
     def on_yes(self, offer):
+        if offer and offer.startswith('show:'):
+            return self.choose(offer[5:])          # after "why not X?": "yes, show it"
         if self.view != 'trip' and self.ideas:
             return self.choose(self.ideas[0]['id'])
         return getattr(self, 'tab_' + (offer or 'activities'))(None)

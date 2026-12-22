@@ -246,33 +246,46 @@ class Recommender:
 
     # ------------------------------------------------------------------
     def allowed(self, dest, trip, month=None):
-        d = self.d.loc[dest]
-        if dest in trip.refused or any(in_zone(dest, d, z) for z in trip.bad_zones):
-            return False
-        if trip.zones and not any(in_zone(dest, d, z) for z in trip.zones):
-            return False
+        return not self.blockers(dest, trip, month, first_only=True)
+
+    def blockers(self, dest, trip, month=None, first_only=False):
+        """The hard rules that remove this destination, in this order (empty list: allowed).
+        The ranking stops at the first one, "why not X?" (dialogue.py) needs all of them."""
+        d, out = self.d.loc[dest], []
+
+        def found(reason):
+            out.append(reason)
+            return first_only
+
+        if (dest in trip.refused or any(in_zone(dest, d, z) for z in trip.bad_zones)) and found('refused'):
+            return out
+        if trip.zones and not any(in_zone(dest, d, z) for z in trip.zones) and found('zone'):
+            return out
         km = self.km(dest, trip)
-        if km < 60:
-            return False              # the user lives there
-        if trip.max_cost and d['cost'] >= trip.max_cost:
-            return False
-        if trip.max_total and self.costs(dest, trip)['total'] >= trip.max_total:
-            return False
-        if trip.max_km and km >= trip.max_km or trip.min_km and km <= trip.min_km:
-            return False
-        if trip.max_fame and self.fame[dest] >= trip.max_fame:
-            return False
-        if trip.min_fun and d['nightlife'] < trip.min_fun:
-            return False
-        if trip.wants('snow') and d['snow'] < 3 or trip.wants('beach') and d['beach'] < 3:
-            return False
-        if trip.stay() <= 4 and flight_hours(km) > 5.5 and not trip.zones and not trip.min_km:
-            return False
+        if km < 60 and found('home'):              # the user lives there
+            return out
+        if (trip.max_cost and d['cost'] >= trip.max_cost or trip.max_total and self.costs(dest, trip)['total'] >= trip.max_total) \
+                and found('cost'):
+            return out
+        if trip.max_km and km >= trip.max_km and found('far'):
+            return out
+        if trip.min_km and km <= trip.min_km and found('near'):
+            return out
+        if trip.max_fame and self.fame[dest] >= trip.max_fame and found('famous'):
+            return out
+        if trip.min_fun and d['nightlife'] < trip.min_fun and found('quiet'):
+            return out
+        if trip.wants('snow') and d['snow'] < 3 and found('no_snow'):
+            return out
+        if trip.wants('beach') and d['beach'] < 3 and found('no_beach'):
+            return out
+        if trip.stay() <= 4 and flight_hours(km) > 5.5 and not trip.zones and not trip.min_km and found('short_stay'):
+            return out
         if month:
             t = self.weather(dest, month)['tmax']
-            if trip.min_temp is not None and t < trip.min_temp or trip.max_temp is not None and t > trip.max_temp:
-                return False
-        return True
+            if (trip.min_temp is not None and t < trip.min_temp or trip.max_temp is not None and t > trip.max_temp) and found('temp'):
+                return out
+        return out
 
     def text_scores(self, words):
         # between 0 and 1 for each destination: the closest guide gets 1
@@ -317,17 +330,21 @@ class Recommender:
             parts = {'taste': liked, 'weather': weather, 'budget': self.budget_score(dest, trip),
                      'distance': self.distance_score(dest, trip), 'text': words[k]}
             score = sum(weights[p] * v for p, v in parts.items())
+            # the penalties are kept apart, so "why not X?" can say which part costs the most
+            penalty = {'weather': 0.0, 'budget': 0.0}
             if months and weather < 0.45 and weights['weather']:
-                score -= 0.5 * (0.45 - weather)          # bad weather is a real problem
+                penalty['weather'] = 0.5 * (0.45 - weather)          # bad weather is a real problem
             total = self.total_budget(trip)
             if total and weights['budget']:
                 # over the budget: the more it costs, the more it goes down in the list
-                score -= 0.6 * np.clip(self.costs(dest, trip)['total'] / total - 1.1, 0, 1)
-            rows.append({'id': dest, 'score': score, 'month': best, **parts, 'tie': tie_breaker(dest)})
+                penalty['budget'] = 0.6 * np.clip(self.costs(dest, trip)['total'] / total - 1.1, 0, 1)
+            score -= penalty['weather'] + penalty['budget']
+            rows.append({'id': dest, 'score': score, 'month': best, **parts, 'tie': tie_breaker(dest),
+                         'penalty_weather': penalty['weather'], 'penalty_budget': penalty['budget']})
         # equal scores are frequent when a part is removed (375 of the 400 users of "tastes only"). The default
         # sort of pandas is not stable, so the order of the ties changed with its version, and the order of
         # the file is not neutral either: a fixed pseudo-random order per destination
-        df = pd.DataFrame(rows, columns=['id', 'score', 'month', *WEIGHTS, 'tie'])
+        df = pd.DataFrame(rows, columns=['id', 'score', 'month', *WEIGHTS, 'tie', 'penalty_weather', 'penalty_budget'])
         df = df.sort_values(['score', 'tie'], ascending=[False, True], kind='stable').drop(columns='tie')
         return (self.diversify(df, top) if variety else df.head(top)).reset_index(drop=True)
 
