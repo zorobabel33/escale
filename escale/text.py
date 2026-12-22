@@ -104,6 +104,8 @@ T = {
                     'es': ["{city} encaja mejor para eso ({t}°)."]},
     'better_month': {'en': ["There, {month} would be much better."], 'fr': ["Là-bas, {month} serait bien mieux."],
                      'es': ["Allí, {month} sería mucho mejor."]},
+    'guide_in_english': {'fr': ["Sans internet, je n'ai pas l'histoire en français : voici le début du guide, en anglais."],
+                         'es': ["Sin internet no tengo la historia en español: aquí tienes el principio de la guía, en inglés."]},
     'nothing': {'en': ["I have nothing for this combination. Can you change the region or one of the wishes?"], 'fr': ["Je n'ai rien pour cette combinaison. Tu peux changer la région ou une des envies ?"],
                 'es': ["No tengo nada para esta combinación. ¿Puedes cambiar la región o alguno de los gustos?"]},
     'r_weather': {'en': ["{t}° in {month}"], 'fr': ["{t}° en {month}"], 'es': ["{t}° en {month}"]},
